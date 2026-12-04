@@ -13,13 +13,13 @@
     gap: 32px;
 }
 
-.profile_user_left {
+.profile_section_user_left {
     display: flex;
     align-items: center;
     gap: 24px;
 }
 
-.profile_avatar_box {
+.profile_section_avatar_box {
     width: 72px;
     height: 72px;
     border-radius: 50%;
@@ -31,54 +31,54 @@
     padding: 4px;
 }
 
-.profile_avatar_box img {
+.profile_section_avatar_box img {
     width: 100%;
     height: 100%;
     border-radius: 50%;
     object-fit: cover;
 }
 
-.profile_name_box {
+.profile_section_name_box {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-.profile_user_name {
+.profile_section_user_name {
     font-size: 24px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-dop-accent);
 }
 
-.profile_suite_tag {
+.profile_section_suite_tag {
     font-size: 13px;
     font-family: var(--font-semibold), sans-serif;
     color: #6E6E73;
 }
 
-.profile_suite_tag strong {
+.profile_section_suite_tag strong {
     color: var(--color-base-accent);
 }
 
-.profile_finance_right {
+.profile_section_finance_right {
     display: flex;
     align-items: center;
     gap: 24px;
 }
 
-.balance_block {
+.profile_section_balance_block {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 4px;
 }
 
-.balance_label {
+.profile_section_balance_label {
     font-size: 13px;
     color: #BEBEBE;
 }
 
-.balance_amount {
+.profile_section_balance_amount {
     font-size: 26px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-dop-accent);
@@ -91,7 +91,7 @@
     margin-bottom: 36px;
 }
 
-.stat_metric_card {
+.profile_section_stat_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
     border-radius: 14px;
@@ -102,13 +102,13 @@
     gap: 8px;
 }
 
-.stat_metric_num {
+.profile_section_stat_num {
     font-size: 32px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-dop-accent);
 }
 
-.stat_metric_title {
+.profile_section_stat_title {
     font-size: 14px;
     color: #6E6E73;
 }
@@ -120,7 +120,7 @@
     margin-bottom: 60px;
 }
 
-.parcels_panel {
+.profile_section_parcels_panel {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
     border-radius: 20px;
@@ -131,13 +131,13 @@
     gap: 24px;
 }
 
-.panel_top_row {
+.profile_section_panel_top_row {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.panel_title {
+.profile_section_panel_title {
     font-size: 20px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-dop-accent);
@@ -158,13 +158,13 @@
     background-color: #F8F8F9;
 }
 
-.parcel_info_left {
+.profile_section_parcel_info_left {
     display: flex;
     align-items: center;
     gap: 16px;
 }
 
-.parcel_icon {
+.profile_section_parcel_icon {
     width: 44px;
     height: 44px;
     border-radius: 8px;
@@ -174,18 +174,18 @@
     justify-content: center;
 }
 
-.parcel_icon img {
+.profile_section_parcel_icon img {
     width: 24px;
     height: 24px;
 }
 
-.warehouse_addresses_sidebar {
+.profile_section_warehouse_sidebar {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-.warehouse_mini_card {
+.profile_section_warehouse_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
     border-radius: 14px;
@@ -196,7 +196,7 @@
     gap: 14px;
 }
 
-.copy_btn {
+.profile_section_copy_button {
     height: 38px;
     background: var(--color-dop);
     border: none;
@@ -208,7 +208,7 @@
     transition: 0.3s;
 }
 
-.copy_btn:hover {
+.profile_section_copy_button:hover {
     background-color: rgba(255, 119, 222, 0.12);
     color: var(--color-base-accent);
 }
