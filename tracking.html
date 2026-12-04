@@ -37,41 +37,41 @@
 <main>
     
     <section class="tracking_search_section">
-        <div class="tracking_search_wrapper">
-            <span class="badge badge-accent tracking_section_badge">Живой трекинг посылок 24/7</span>
-            <h1 class="hero_title tracking_section_title">Где сейчас ваша посылка?</h1>
+        <div class="tracking_section_search_wrapper">
+            <span class="tracking_section_badge">Живой трекинг посылок 24/7</span>
+            <h1 class="tracking_section_title">Где сейчас ваша посылка?</h1>
             <p class="tracking_section_subtitle">
                 Введите номер отправления MultiTrans или входящий трек зарубежной службы доставки (USPS, FedEx, UPS, DHL, SF Express).
             </p>
 
             <form class="tracking_search_form" onsubmit="event.preventDefault(); document.getElementById('tracking-result').scrollIntoView({behavior: 'smooth'});">
                 <input type="text" id="track-input" class="input_field" value="MT84920US" placeholder="Например: MT84920US или 9400111899223344" required>
-                <button type="submit" class="btn-primary tracking_section_search_button">Найти</button>
+                <button type="submit" class="tracking_section_search_button">Найти</button>
             </form>
 
-            <div class="tracking_quick_tracks">
+            <div class="tracking_section_quick_tracks">
                 <span>Быстрый просмотр примеров:</span>
-                <span class="track_chip" onclick="document.getElementById('track-input').value = 'MT84920US';"><img src="src/img/america-flag.png" class="flag_icon_sm" alt="США"> MT84920US (США)</span>
-                <span class="track_chip" onclick="document.getElementById('track-input').value = 'CN55291RU';"><img src="src/img/china_price_flag.png" class="flag_icon_sm" alt="Китай"> CN55291RU (Китай)</span>
-                <span class="track_chip" onclick="document.getElementById('track-input').value = 'IN10482RU';"><img src="src/img/india_price_flag.png" class="flag_icon_sm" alt="Индия"> IN10482RU (Индия)</span>
+                <span class="tracking_section_track_chip" onclick="document.getElementById('track-input').value = 'MT84920US';"><img src="src/img/america-flag.png" class="flag_icon_sm" alt="США"> MT84920US (США)</span>
+                <span class="tracking_section_track_chip" onclick="document.getElementById('track-input').value = 'CN55291RU';"><img src="src/img/china_price_flag.png" class="flag_icon_sm" alt="Китай"> CN55291RU (Китай)</span>
+                <span class="tracking_section_track_chip" onclick="document.getElementById('track-input').value = 'IN10482RU';"><img src="src/img/india_price_flag.png" class="flag_icon_sm" alt="Индия"> IN10482RU (Индия)</span>
             </div>
         </div>
     </section>
 
-    <div id="tracking-result" class="tracking_result_container">
+    <div id="tracking-result" class="tracking_section_result_container">
         
-        <div class="tracking_main_card">
-            <div class="tracking_header_info">
+        <div class="tracking_section_main_card">
+            <div class="tracking_section_header_info">
                 <div>
-                    <div class="tracking_title_sub">Номер отправления</div>
-                    <div class="tracking_code">
+                    <div class="tracking_section_title_sub">Номер отправления</div>
+                    <div class="tracking_section_code">
                         <span>MT84920US</span>
-                        <button class="btn_copy" onclick="navigator.clipboard.writeText('MT84920US'); alert('Трек-номер скопирован в буфер обмена!');">Копировать</button>
+                        <button class="tracking_section_copy_button" onclick="navigator.clipboard.writeText('MT84920US'); alert('Трек-номер скопирован в буфер обмена!');">Копировать</button>
                     </div>
                 </div>
 
                 <div class="tracking_section_status_wrap">
-                    <span class="badge badge-accent tracking_section_status">
+                    <span class="tracking_section_status">
                         Таможенное оформление (РФ)
                     </span>
                     <div class="tracking_section_status_text">
@@ -80,112 +80,112 @@
                 </div>
             </div>
 
-            <div class="tracking_metrics_grid">
+            <div class="tracking_section_metrics_grid">
                 <div>
-                    <div class="metric_item_label">Маршрут</div>
-                    <div class="metric_item_val">Делавэр (США) → Москва</div>
+                    <div class="tracking_section_metric_label">Маршрут</div>
+                    <div class="tracking_section_metric_val">Делавэр (США) → Москва</div>
                 </div>
                 <div>
-                    <div class="metric_item_label">Вес груза</div>
-                    <div class="metric_item_val">1.45 кг</div>
+                    <div class="tracking_section_metric_label">Вес груза</div>
+                    <div class="tracking_section_metric_val">1.45 кг</div>
                 </div>
                 <div>
-                    <div class="metric_item_label">Служба по РФ</div>
-                    <div class="metric_item_val">СДЭК Экспресс</div>
+                    <div class="tracking_section_metric_label">Служба по РФ</div>
+                    <div class="tracking_section_metric_val">СДЭК Экспресс</div>
                 </div>
                 <div>
-                    <div class="metric_item_label">Получатель</div>
-                    <div class="metric_item_val">Александр В. (Suite #84920)</div>
+                    <div class="tracking_section_metric_label">Получатель</div>
+                    <div class="tracking_section_metric_val">Александр В. (Suite #84920)</div>
                 </div>
             </div>
 
             <h3 class="tracking_section_card_title">Этапы перемещения</h3>
-            <div class="tracking_steps_bar">
-                <div class="tracking_steps_bar_fill"></div>
+            <div class="tracking_section_steps_bar">
+                <div class="tracking_section_steps_bar_fill"></div>
 
-                <div class="step_node done">
-                    <div class="step_circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-                    <div class="step_name">Принято на складе</div>
-                    <div class="step_date">18 ноя, 14:20</div>
+                <div class="tracking_section_step_node done">
+                    <div class="tracking_section_step_circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    <div class="tracking_section_step_name">Принято на складе</div>
+                    <div class="tracking_section_step_date">18 ноя, 14:20</div>
                 </div>
 
-                <div class="step_node done">
-                    <div class="step_circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-                    <div class="step_name">Упаковка и фото</div>
-                    <div class="step_date">19 ноя, 09:15</div>
+                <div class="tracking_section_step_node done">
+                    <div class="tracking_section_step_circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    <div class="tracking_section_step_name">Упаковка и фото</div>
+                    <div class="tracking_section_step_date">19 ноя, 09:15</div>
                 </div>
 
-                <div class="step_node done">
-                    <div class="step_circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
-                    <div class="step_name">Вылет рейса</div>
-                    <div class="step_date">20 ноя, 23:40</div>
+                <div class="tracking_section_step_node done">
+                    <div class="tracking_section_step_circle"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                    <div class="tracking_section_step_name">Вылет рейса</div>
+                    <div class="tracking_section_step_date">20 ноя, 23:40</div>
                 </div>
 
-                <div class="step_node active">
-                    <div class="step_circle">4</div>
-                    <div class="step_name">Таможня РФ</div>
-                    <div class="step_date">22 ноя, 16:10</div>
+                <div class="tracking_section_step_node active">
+                    <div class="tracking_section_step_circle">4</div>
+                    <div class="tracking_section_step_name">Таможня РФ</div>
+                    <div class="tracking_section_step_date">22 ноя, 16:10</div>
                 </div>
 
-                <div class="step_node pending">
-                    <div class="step_circle">5</div>
-                    <div class="step_name">Доставка по РФ</div>
-                    <div class="step_date">Ожидается</div>
+                <div class="tracking_section_step_node pending">
+                    <div class="tracking_section_step_circle">5</div>
+                    <div class="tracking_section_step_name">Доставка по РФ</div>
+                    <div class="tracking_section_step_date">Ожидается</div>
                 </div>
 
-                <div class="step_node pending">
-                    <div class="step_circle">6</div>
-                    <div class="step_name">Пункт выдачи</div>
-                    <div class="step_date">Ожидается</div>
+                <div class="tracking_section_step_node pending">
+                    <div class="tracking_section_step_circle">6</div>
+                    <div class="tracking_section_step_name">Пункт выдачи</div>
+                    <div class="tracking_section_step_date">Ожидается</div>
                 </div>
             </div>
 
             <h3 class="tracking_section_history_title">Подробная история статусов</h3>
-            <div class="timeline_log">
-                <div class="timeline_entry highlight">
-                    <div class="entry_date">22 ноября 2026, 16:10</div>
-                    <div class="entry_title">Прибыло в международный транзитный аэропорт Шереметьево (SVO)</div>
-                    <div class="entry_location">Груз передан уполномоченному таможенному брокеру для оформления.</div>
+            <div class="tracking_section_timeline_log">
+                <div class="tracking_section_timeline_entry highlight">
+                    <div class="tracking_section_entry_date">22 ноября 2026, 16:10</div>
+                    <div class="tracking_section_entry_title">Прибыло в международный транзитный аэропорт Шереметьево (SVO)</div>
+                    <div class="tracking_section_entry_location">Груз передан уполномоченному таможенному брокеру для оформления.</div>
                 </div>
 
-                <div class="timeline_entry">
-                    <div class="entry_date">21 ноября 2026, 04:30</div>
-                    <div class="entry_title">Транзитный перегруз рейса в международном хабе</div>
-                    <div class="entry_location">Франкфурт (FRA) • Борт подготовлен к вылету в Россию.</div>
+                <div class="tracking_section_timeline_entry">
+                    <div class="tracking_section_entry_date">21 ноября 2026, 04:30</div>
+                    <div class="tracking_section_entry_title">Транзитный перегруз рейса в международном хабе</div>
+                    <div class="tracking_section_entry_location">Франкфурт (FRA) • Борт подготовлен к вылету в Россию.</div>
                 </div>
 
-                <div class="timeline_entry">
-                    <div class="entry_date">20 ноября 2026, 23:40</div>
-                    <div class="entry_title">Международный вылет грузового рейса MT-942</div>
-                    <div class="entry_location">Нью-Йорк (JFK) • Отправка из США в сторону ЕС/СНГ.</div>
+                <div class="tracking_section_timeline_entry">
+                    <div class="tracking_section_entry_date">20 ноября 2026, 23:40</div>
+                    <div class="tracking_section_entry_title">Международный вылет грузового рейса MT-942</div>
+                    <div class="tracking_section_entry_location">Нью-Йорк (JFK) • Отправка из США в сторону ЕС/СНГ.</div>
                 </div>
 
-                <div class="timeline_entry">
-                    <div class="entry_date">19 ноября 2026, 17:30</div>
-                    <div class="entry_title">Партия сформирована и опломбирована</div>
-                    <div class="entry_location">Склад New Castle, Delaware (USA) • Передано авиаперевозчику.</div>
+                <div class="tracking_section_timeline_entry">
+                    <div class="tracking_section_entry_date">19 ноября 2026, 17:30</div>
+                    <div class="tracking_section_entry_title">Партия сформирована и опломбирована</div>
+                    <div class="tracking_section_entry_location">Склад New Castle, Delaware (USA) • Передано авиаперевозчику.</div>
                 </div>
 
-                <div class="timeline_entry">
-                    <div class="entry_date">19 ноября 2026, 09:15</div>
-                    <div class="entry_title">Консолидация, взвешивание и фотофиксация товаров</div>
-                    <div class="entry_location">Склад New Castle, Delaware (USA) • 3 фото добавлены в личный кабинет.</div>
+                <div class="tracking_section_timeline_entry">
+                    <div class="tracking_section_entry_date">19 ноября 2026, 09:15</div>
+                    <div class="tracking_section_entry_title">Консолидация, взвешивание и фотофиксация товаров</div>
+                    <div class="tracking_section_entry_location">Склад New Castle, Delaware (USA) • 3 фото добавлены в личный кабинет.</div>
                 </div>
 
-                <div class="timeline_entry">
-                    <div class="entry_date">18 ноября 2026, 14:20</div>
-                    <div class="entry_title">Входящее отправление получено от курьера FedEx</div>
-                    <div class="entry_location">Входящий трек магазина: 782910482190 • Идентификатор ячейки: #MT-84920.</div>
+                <div class="tracking_section_timeline_entry">
+                    <div class="tracking_section_entry_date">18 ноября 2026, 14:20</div>
+                    <div class="tracking_section_entry_title">Входящее отправление получено от курьера FedEx</div>
+                    <div class="tracking_section_entry_location">Входящий трек магазина: 782910482190 • Идентификатор ячейки: #MT-84920.</div>
                 </div>
             </div>
         </div>
 
-        <div class="tracking_sidebar">
+        <div class="tracking_section_sidebar">
             
-            <div class="parcel_contents_card">
+            <div class="tracking_section_contents_card">
                 <div class="tracking_section_history_header">
                     <h3 class="tracking_section_history_header_title">Содержимое посылки</h3>
-                    <span class="badge badge-neutral">2 товара</span>
+                    <span class="tracking_section_count_badge">2 товара</span>
                 </div>
 
                 <div class="parcel_item">
@@ -212,19 +212,19 @@
                 </div>
             </div>
 
-            <div class="card tracking_section_info">
+            <div class="tracking_section_info">
                 <h3 class="tracking_section_info_title">Пункт получения в РФ</h3>
                 <p class="tracking_section_info_text">СДЭК: Москва, ул. Тверская, 12, стр. 1</p>
                 <p class="tracking_section_info_note">Режим работы: Ежедневно с 10:00 до 21:00</p>
                 <p class="tracking_section_info_note">Срок бесплатного хранения в ПВЗ: 14 дней</p>
             </div>
 
-            <div class="card tracking_section_help">
+            <div class="tracking_section_help">
                 <h3 class="tracking_section_help_title">Вопрос по трекингу?</h3>
                 <p class="tracking_section_help_text">
                     Если посылка задержалась на таможне или статус не обновлялся более 3 дней, напишите нашему логисту.
                 </p>
-                <a href="faq.html" class="btn-outline-white tracking_section_help_button">
+                <a href="faq.html" class="tracking_section_help_button">
                     Частые вопросы по доставке
                 </a>
             </div>
