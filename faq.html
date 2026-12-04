@@ -38,40 +38,40 @@
     
     <section class="faq_header_section">
         <div class="faq_section_header_container">
-            <span class="badge badge-accent faq_section_badge">Справочный центр</span>
-            <h1 class="hero_title faq_section_title">Часто задаваемые вопросы</h1>
+            <span class="faq_section_badge">Справочный центр</span>
+            <h1 class="faq_section_title">Часто задаваемые вопросы</h1>
             <p class="faq_section_subtitle">
                 Собрали ответы на самые важные вопросы о покупках за рубежом, таможенных лимитах, оплате картами банков РФ и складских услугах.
             </p>
 
-            <div class="faq_search_box">
-                <span class="faq_search_icon">
+            <div class="faq_section_search_box">
+                <span class="faq_section_search_icon">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                 </span>
-                <input type="text" id="faq-search" class="faq_search_input" placeholder="Поиск по вопросам: например, пошлина, лимит, выкуп картой, запрещенные товары..." oninput="filterFaq()">
+                <input type="text" id="faq-search" class="faq_section_search_input" placeholder="Поиск по вопросам: например, пошлина, лимит, выкуп картой, запрещенные товары..." oninput="filterFaq()">
             </div>
         </div>
     </section>
 
     <div class="faq_section_container">
-        <div class="faq_nav_pills">
-            <span class="faq_pill active" onclick="setCategory('all', this)">Все вопросы</span>
-            <span class="faq_pill" onclick="setCategory('customs', this)">Таможня и пошлины</span>
-            <span class="faq_pill" onclick="setCategory('buyout', this)">Выкуп и оплата</span>
-            <span class="faq_pill" onclick="setCategory('shipping', this)">Сроки и трекинг</span>
-            <span class="faq_pill" onclick="setCategory('prohibited', this)">Ограничения</span>
-            <span class="faq_pill" onclick="setCategory('warehouse', this)">Склад и упаковка</span>
+        <div class="faq_section_nav_pills">
+            <span class="faq_section_pill active" onclick="setCategory('all', this)">Все вопросы</span>
+            <span class="faq_section_pill" onclick="setCategory('customs', this)">Таможня и пошлины</span>
+            <span class="faq_section_pill" onclick="setCategory('buyout', this)">Выкуп и оплата</span>
+            <span class="faq_section_pill" onclick="setCategory('shipping', this)">Сроки и трекинг</span>
+            <span class="faq_section_pill" onclick="setCategory('prohibited', this)">Ограничения</span>
+            <span class="faq_section_pill" onclick="setCategory('warehouse', this)">Склад и упаковка</span>
         </div>
     </div>
 
-    <div class="faq_container" id="faq-list">
+    <div class="faq_section_list" id="faq-list">
         
-        <div class="faq_card open" data-category="customs">
-            <div class="faq_question" onclick="toggleFaq(this)">
-                <span class="faq_question_text">Какой беспошлинный лимит действует на посылки в 2026 году?</span>
-                <span class="faq_chevron">▼</span>
+        <div class="faq_section_card open" data-category="customs">
+            <div class="faq_section_question" onclick="toggleFaq(this)">
+                <span class="faq_section_question_text">Какой беспошлинный лимит действует на посылки в 2026 году?</span>
+                <span class="faq_section_chevron">▼</span>
             </div>
-            <div class="faq_answer">
+            <div class="faq_section_answer">
                 <p>
                     Беспошлинный порог для ввоза товаров для личного пользования в страны ЕАЭС составляет <strong>200 евро и 31 кг</strong> на одно почтовое отправление.
                 </p>
@@ -81,12 +81,12 @@
             </div>
         </div>
 
-        <div class="faq_card" data-category="buyout">
-            <div class="faq_question" onclick="toggleFaq(this)">
-                <span class="faq_question_text">Как оплатить товар, если зарубежный магазин не принимает карты РФ?</span>
-                <span class="faq_chevron">▼</span>
+        <div class="faq_section_card" data-category="buyout">
+            <div class="faq_section_question" onclick="toggleFaq(this)">
+                <span class="faq_section_question_text">Как оплатить товар, если зарубежный магазин не принимает карты РФ?</span>
+                <span class="faq_section_chevron">▼</span>
             </div>
-            <div class="faq_answer">
+            <div class="faq_section_answer">
                 <p>
                     Для этого у нас работает услуга <a class="faq_section_link" href="order.html">«Выкуп товаров»</a>. Вам не нужно оформлять зарубежные банковские карты:
                 </p>
@@ -99,12 +99,12 @@
             </div>
         </div>
 
-        <div class="faq_card" data-category="shipping">
-            <div class="faq_question" onclick="toggleFaq(this)">
-                <span class="faq_question_text">Сколько времени занимает доставка из США, Китая и Индии?</span>
-                <span class="faq_chevron">▼</span>
+        <div class="faq_section_card" data-category="shipping">
+            <div class="faq_section_question" onclick="toggleFaq(this)">
+                <span class="faq_section_question_text">Сколько времени занимает доставка из США, Китая и Индии?</span>
+                <span class="faq_section_chevron">▼</span>
             </div>
-            <div class="faq_answer">
+            <div class="faq_section_answer">
                 <p>Ориентировочные сроки доставки с момента отправки со склада:</p>
                 <ul>
                     <li><strong>США (Делавэр) → Москва:</strong> 8–14 рабочих дней (прямые еженедельные грузовые авиарейсы).</li>
@@ -115,12 +115,12 @@
             </div>
         </div>
 
-        <div class="faq_card" data-category="prohibited">
-            <div class="faq_question" onclick="toggleFaq(this)">
-                <span class="faq_question_text">Какие товары запрещено отправлять через сервис?</span>
-                <span class="faq_chevron">▼</span>
+        <div class="faq_section_card" data-category="prohibited">
+            <div class="faq_section_question" onclick="toggleFaq(this)">
+                <span class="faq_section_question_text">Какие товары запрещено отправлять через сервис?</span>
+                <span class="faq_section_chevron">▼</span>
             </div>
-            <div class="faq_answer">
+            <div class="faq_section_answer">
                 <p>В соответствии с таможенными регламентами и правилами авиаперевозок строго запрещены к пересылке:</p>
                 <ul>
                     <li>Любые виды оружия, патроны, составные части оружия, страйкбольные приводы и прицелы.</li>
@@ -134,12 +134,12 @@
             </div>
         </div>
 
-        <div class="faq_card" data-category="warehouse">
-            <div class="faq_question" onclick="toggleFaq(this)">
-                <span class="faq_question_text">Сколько времени посылки могут храниться на складе?</span>
-                <span class="faq_chevron">▼</span>
+        <div class="faq_section_card" data-category="warehouse">
+            <div class="faq_section_question" onclick="toggleFaq(this)">
+                <span class="faq_section_question_text">Сколько времени посылки могут храниться на складе?</span>
+                <span class="faq_section_chevron">▼</span>
             </div>
-            <div class="faq_answer">
+            <div class="faq_section_answer">
                 <p>
                     Все входящие посылки хранятся на наших складах <strong>бесплатно в течение 45 календарных дней</strong>.
                 </p>
@@ -149,12 +149,12 @@
             </div>
         </div>
 
-        <div class="faq_card" data-category="warehouse">
-            <div class="faq_question" onclick="toggleFaq(this)">
-                <span class="faq_question_text">Как проверить качество и размер до отправки в Россию?</span>
-                <span class="faq_chevron">▼</span>
+        <div class="faq_section_card" data-category="warehouse">
+            <div class="faq_section_question" onclick="toggleFaq(this)">
+                <span class="faq_section_question_text">Как проверить качество и размер до отправки в Россию?</span>
+                <span class="faq_section_chevron">▼</span>
             </div>
-            <div class="faq_answer">
+            <div class="faq_section_answer">
                 <p>
                     В личном кабинете при формировании посылки вы можете выбрать услугу «Фотофиксация». Наш сотрудник аккуратно вскроет заводскую упаковку и сделает 3 детальных снимка: лейблы с размером, общий вид изделия и подошву/фурнитуру.
                 </p>
@@ -164,19 +164,19 @@
             </div>
         </div>
 
-        <div class="faq_card" data-category="shipping">
-            <div class="faq_question" onclick="toggleFaq(this)">
-                <span class="faq_question_text">Что будет, если посылка потеряется или повредится в пути?</span>
-                <span class="faq_chevron">▼</span>
+        <div class="faq_section_card" data-category="shipping">
+            <div class="faq_section_question" onclick="toggleFaq(this)">
+                <span class="faq_section_question_text">Что будет, если посылка потеряется или повредится в пути?</span>
+                <span class="faq_section_chevron">▼</span>
             </div>
-            <div class="faq_answer">
+            <div class="faq_section_answer">
                 <p>
                     Базовая страховка до $100 уже включена в стоимость каждого тарифа. Для дорогостоящей электроники и брендовых вещей мы рекомендуем оформить полную расширенную страховку (стоимость 2.5% от заявленной стоимости). Она компенсирует 100% стоимости товара и пересылки в случае повреждения коробки или утраты рейса.
                 </p>
             </div>
         </div>
 
-        <div class="faq_support_card">
+        <div class="faq_section_support_card">
             <div>
                 <h3 class="faq_section_support_title">Не нашли ответ на свой вопрос?</h3>
                 <p class="faq_section_support_text">
@@ -184,8 +184,8 @@
                 </p>
             </div>
             <div class="faq_section_support_actions">
-                <a href="#" class="btn-primary faq_section_support_button">Написать в MAX</a>
-                <a href="tel:+78005553535" class="btn-outline-white faq_section_support_button_outline">+7 (800) 555-35-35</a>
+                <a href="#" class="faq_section_support_button">Написать в MAX</a>
+                <a href="tel:+78005553535" class="faq_section_support_button_outline">+7 (800) 555-35-35</a>
             </div>
         </div>
     </div>
@@ -241,11 +241,11 @@ function toggleFaq(questionElem) {
 }
 
 function setCategory(category, pillElem) {
-    var pills = document.querySelectorAll('.faq_pill');
+    var pills = document.querySelectorAll('.faq_section_pill');
     pills.forEach(function(p) { p.classList.remove('active'); });
     pillElem.classList.add('active');
 
-    var cards = document.querySelectorAll('.faq_card');
+    var cards = document.querySelectorAll('.faq_section_card');
     cards.forEach(function(card) {
         if (category === 'all' || card.getAttribute('data-category') === category) {
             card.style.display = 'block';
@@ -257,7 +257,7 @@ function setCategory(category, pillElem) {
 
 function filterFaq() {
     var query = document.getElementById('faq-search').value.toLowerCase().trim();
-    var cards = document.querySelectorAll('.faq_card');
+    var cards = document.querySelectorAll('.faq_section_card');
     cards.forEach(function(card) {
         var text = card.innerText.toLowerCase();
         if (!query || text.indexOf(query) !== -1) {
