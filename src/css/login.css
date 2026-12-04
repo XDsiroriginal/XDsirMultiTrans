@@ -4,7 +4,7 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-color: var(--color-bg-subtle);
+    background-color: #F8F8F9;
 }
 
 .auth_header {
@@ -14,7 +14,7 @@
     justify-content: space-between;
     align-items: center;
     background-color: #FFFFFF;
-    border-bottom: var(--border-hairline);
+    border-bottom: 1px solid #EAEAEA;
 }
 
 .back_link {
@@ -23,11 +23,11 @@
     gap: 8px;
     font-size: 14px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
 }
 
 .back_link:hover {
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .auth_main {
@@ -42,10 +42,10 @@
     width: 100%;
     max-width: 480px;
     background: #FFFFFF;
-    border: var(--border-hairline);
-    border-radius: var(--radius-lg);
+    border: 1px solid #EAEAEA;
+    border-radius: 20px;
     padding: 44px 40px;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     gap: 28px;
@@ -61,12 +61,12 @@
 .auth_title {
     font-size: 28px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .auth_subtitle {
     font-size: 15px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
 }
 
 .auth_form {
@@ -84,7 +84,7 @@
 .form_label {
     font-size: 13px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .divider_row {
@@ -97,12 +97,12 @@
 .divider_line {
     flex: 1;
     height: 1px;
-    background-color: var(--color-bg-surface);
+    background-color: var(--color-dop);
 }
 
 .divider_text {
     font-size: 13px;
-    color: var(--color-text-muted);
+    color: #BEBEBE;
 }
 
 .social_auth_row {
@@ -113,8 +113,8 @@
 
 .social_btn {
     height: 46px;
-    border-radius: var(--radius-sm);
-    border: var(--border-hairline);
+    border-radius: 8px;
+    border: 1px solid #EAEAEA;
     background-color: #FFFFFF;
     display: flex;
     align-items: center;
@@ -122,13 +122,13 @@
     gap: 10px;
     font-size: 14px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .social_btn:hover {
-    background-color: var(--color-bg-subtle);
+    background-color: #F8F8F9;
     border-color: #DCDCE0;
 }
 
@@ -141,11 +141,11 @@
 .auth_switch {
     text-align: center;
     font-size: 14px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
 }
 
 .auth_switch a {
-    color: var(--color-accent);
+    color: var(--color-base-accent);
     font-family: var(--font-semibold), sans-serif;
 }
 
@@ -158,14 +158,14 @@
     align-items: flex-start;
     gap: 10px;
     font-size: 13px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     cursor: pointer;
     line-height: 1.4;
 }
 
 .checkbox_label input {
     margin-top: 2px;
-    accent-color: var(--color-accent);
+    accent-color: var(--color-base-accent);
 }
 
 .main_content_login_row {
@@ -176,7 +176,7 @@
 
 .main_content_login_link {
     font-size: 12px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
 }
 
 .main_content_login_button {

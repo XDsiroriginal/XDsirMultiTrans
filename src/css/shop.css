@@ -3,17 +3,17 @@
 .page_header_banner {
     padding: 60px 0 40px;
     text-align: center;
-    background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg-subtle) 100%);
-    border-bottom: var(--border-hairline);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8F8F9 100%);
+    border-bottom: 1px solid #EAEAEA;
     margin-bottom: 60px;
 }
 
 .shop_filter_bar {
     background: #FFFFFF;
-    border: var(--border-hairline);
-    border-radius: var(--radius-lg);
+    border: 1px solid #EAEAEA;
+    border-radius: 20px;
     padding: 24px 32px;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     margin-bottom: 40px;
     display: flex;
     flex-direction: column;
@@ -29,19 +29,19 @@
     flex: 1;
     height: 50px;
     padding: 0 20px;
-    background-color: var(--color-bg-surface);
+    background-color: var(--color-dop);
     border: 1px solid transparent;
-    border-radius: var(--radius-sm);
+    border-radius: 8px;
     font-size: 15px;
-    color: var(--color-text-primary);
+    color: #1A1A1A;
     outline: none;
     transition: all 0.2s ease;
 }
 
 .shop_search_input:focus {
     background: #FFFFFF;
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px var(--color-accent-soft);
+    border-color: var(--color-base-accent);
+    box-shadow: 0 0 0 3px rgba(255, 119, 222, 0.12);
 }
 
 .filter_pills_row {
@@ -52,23 +52,23 @@
 
 .filter_pill {
     padding: 8px 18px;
-    border-radius: var(--radius-full);
+    border-radius: 9999px;
     font-size: 13px;
     font-family: var(--font-semibold), sans-serif;
-    background: var(--color-bg-surface);
-    color: var(--color-text-secondary);
+    background: var(--color-dop);
+    color: #6E6E73;
     border: 1px solid transparent;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .filter_pill:hover {
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     background: #E8E8ED;
 }
 
 .filter_pill.active {
-    background: var(--color-graphite);
+    background: var(--color-dop-accent);
     color: #FFFFFF;
 }
 
@@ -81,19 +81,19 @@
 
 .store_item_card {
     background: #FFFFFF;
-    border: var(--border-hairline);
-    border-radius: var(--radius-md);
+    border: 1px solid #EAEAEA;
+    border-radius: 14px;
     padding: 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 20px;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     transition: all 0.25s ease;
 }
 
 .store_item_card:hover {
-    box-shadow: var(--shadow-card-hover);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
 
 .store_card_header {
@@ -105,8 +105,8 @@
 .store_logo_box {
     width: 60px;
     height: 60px;
-    border-radius: var(--radius-sm);
-    background-color: var(--color-bg-surface);
+    border-radius: 8px;
+    background-color: var(--color-dop);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -128,7 +128,7 @@
 .store_title {
     font-size: 19px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .store_meta {
@@ -136,12 +136,12 @@
     align-items: center;
     gap: 8px;
     font-size: 13px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
 }
 
 .store_desc {
     font-size: 14px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     line-height: 1.6;
 }
 
@@ -150,13 +150,13 @@
     justify-content: space-between;
     align-items: center;
     padding-top: 16px;
-    border-top: var(--border-hairline);
+    border-top: 1px solid #EAEAEA;
 }
 
 .store_badge_tag {
     font-size: 12px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-accent);
+    color: var(--color-base-accent);
 }
 
 @media (max-width: 1140px) {
@@ -189,7 +189,7 @@
 }
 
 .shop_section_subtitle {
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     max-width: 600px;
     margin: 0 auto;
 }
@@ -201,13 +201,13 @@
 }
 
 .shop_section_filter_row {
-    border-top: var(--border-hairline);
+    border-top: 1px solid #EAEAEA;
     padding-top: 14px;
 }
 
 .shop_section_filter_label {
     font-size: 13px;
-    color: var(--color-text-muted);
+    color: #BEBEBE;
     align-self: center;
     margin-right: 6px;
 }

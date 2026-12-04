@@ -2,8 +2,8 @@
 
 .tracking_search_section {
     padding: 60px 0 50px;
-    background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg-subtle) 100%);
-    border-bottom: var(--border-hairline);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8F8F9 100%);
+    border-bottom: 1px solid #EAEAEA;
     margin-bottom: 50px;
 }
 
@@ -19,9 +19,9 @@
     margin-top: 28px;
     background: #FFFFFF;
     padding: 8px;
-    border-radius: var(--radius-md);
-    border: var(--border-subtle);
-    box-shadow: var(--shadow-card);
+    border-radius: 14px;
+    border: 1px solid #DFDFE3;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
 .tracking_search_form .input_field {
@@ -44,22 +44,22 @@
     gap: 8px;
     margin-top: 16px;
     font-size: 13px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
 }
 
 .track_chip {
     padding: 4px 12px;
-    border-radius: var(--radius-full);
-    background: var(--color-bg-surface);
-    color: var(--color-graphite);
+    border-radius: 9999px;
+    background: var(--color-dop);
+    color: var(--color-dop-accent);
     cursor: pointer;
     font-weight: 500;
     transition: all 0.2s ease;
 }
 
 .track_chip:hover {
-    background: var(--color-accent-soft);
-    color: var(--color-accent);
+    background: rgba(255, 119, 222, 0.12);
+    color: var(--color-base-accent);
 }
 
 .tracking_result_container {
@@ -73,10 +73,10 @@
 
 .tracking_main_card {
     background: #FFFFFF;
-    border: var(--border-hairline);
-    border-radius: var(--radius-lg);
+    border: 1px solid #EAEAEA;
+    border-radius: 20px;
     padding: 40px;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
 .tracking_header_info {
@@ -84,7 +84,7 @@
     justify-content: space-between;
     align-items: flex-start;
     padding-bottom: 24px;
-    border-bottom: var(--border-hairline);
+    border-bottom: 1px solid #EAEAEA;
     margin-bottom: 32px;
     flex-wrap: wrap;
     gap: 16px;
@@ -92,7 +92,7 @@
 
 .tracking_title_sub {
     font-size: 13px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 4px;
@@ -101,7 +101,7 @@
 .tracking_code {
     font-size: 26px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     display: flex;
     align-items: center;
     gap: 12px;
@@ -109,18 +109,18 @@
 
 .btn_copy {
     padding: 4px 10px;
-    background: var(--color-bg-surface);
-    border-radius: var(--radius-sm);
+    background: var(--color-dop);
+    border-radius: 8px;
     font-size: 12px;
     font-family: var(--font-regular), sans-serif;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     cursor: pointer;
     border: none;
     transition: all 0.2s;
 }
 
 .btn_copy:hover {
-    background: var(--color-graphite);
+    background: var(--color-dop-accent);
     color: #FFFFFF;
 }
 
@@ -128,22 +128,22 @@
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 16px;
-    background: var(--color-bg-subtle);
+    background: #F8F8F9;
     padding: 20px;
-    border-radius: var(--radius-md);
+    border-radius: 14px;
     margin-bottom: 36px;
 }
 
 .metric_item_label {
     font-size: 12px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     margin-bottom: 4px;
 }
 
 .metric_item_val {
     font-size: 15px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .tracking_steps_bar {
@@ -170,7 +170,7 @@
     left: 40px;
     width: 60%;
     height: 3px;
-    background: var(--color-accent);
+    background: var(--color-base-accent);
     z-index: 2;
     transition: width 0.3s ease;
 }
@@ -196,38 +196,38 @@
     justify-content: center;
     font-weight: bold;
     font-size: 14px;
-    color: var(--color-text-muted);
+    color: #BEBEBE;
     transition: all 0.3s ease;
     margin-bottom: 10px;
 }
 
 .step_node.done .step_circle {
-    background: var(--color-graphite);
-    border-color: var(--color-graphite);
+    background: var(--color-dop-accent);
+    border-color: var(--color-dop-accent);
     color: #FFFFFF;
 }
 
 .step_node.active .step_circle {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
+    background: var(--color-base-accent);
+    border-color: var(--color-base-accent);
     color: #FFFFFF;
-    box-shadow: 0 0 0 6px var(--color-accent-soft);
+    box-shadow: 0 0 0 6px rgba(255, 119, 222, 0.12);
 }
 
 .step_name {
     font-size: 13px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     line-height: 1.3;
 }
 
 .step_node.pending .step_name {
-    color: var(--color-text-muted);
+    color: #BEBEBE;
 }
 
 .step_date {
     font-size: 11px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     margin-top: 4px;
 }
 
@@ -267,30 +267,30 @@
     height: 10px;
     border-radius: 50%;
     background: #FFFFFF;
-    border: 2px solid var(--color-text-muted);
+    border: 2px solid #BEBEBE;
 }
 
 .timeline_entry.highlight::before {
-    background: var(--color-accent);
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 4px var(--color-accent-soft);
+    background: var(--color-base-accent);
+    border-color: var(--color-base-accent);
+    box-shadow: 0 0 0 4px rgba(255, 119, 222, 0.12);
 }
 
 .entry_date {
     font-size: 12px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     margin-bottom: 4px;
 }
 
 .entry_title {
     font-size: 15px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .entry_location {
     font-size: 13px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     margin-top: 2px;
 }
 
@@ -302,10 +302,10 @@
 
 .parcel_contents_card {
     background: #FFFFFF;
-    border: var(--border-hairline);
-    border-radius: var(--radius-md);
+    border: 1px solid #EAEAEA;
+    border-radius: 14px;
     padding: 28px;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
 .parcel_item {
@@ -313,7 +313,7 @@
     align-items: center;
     gap: 16px;
     padding: 12px 0;
-    border-bottom: var(--border-hairline);
+    border-bottom: 1px solid #EAEAEA;
 }
 
 .parcel_item:last-child {
@@ -324,8 +324,8 @@
 .parcel_item_icon {
     width: 44px;
     height: 44px;
-    border-radius: var(--radius-sm);
-    background: var(--color-bg-surface);
+    border-radius: 8px;
+    background: var(--color-dop);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -368,7 +368,7 @@
 }
 
 .tracking_section_subtitle {
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     max-width: 600px;
     margin: 0 auto;
 }
@@ -390,21 +390,21 @@
 
 .tracking_section_status_text {
     font-size: 13px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     margin-top: 6px;
 }
 
 .tracking_section_card_title {
     font-size: 17px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     margin-bottom: 8px;
 }
 
 .tracking_section_history_title {
     font-size: 17px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     margin-top: 36px;
     margin-bottom: 20px;
 }
@@ -419,7 +419,7 @@
 .tracking_section_history_header_title {
     font-size: 17px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .tracking_section_parcel_icon {
@@ -427,8 +427,8 @@
     height: 44px;
     object-fit: contain;
     padding: 6px;
-    background: var(--color-bg-surface);
-    border-radius: var(--radius-sm);
+    background: var(--color-dop);
+    border-radius: 8px;
     flex-shrink: 0;
 }
 
@@ -439,25 +439,25 @@
 .tracking_section_parcel_title {
     font-size: 14px;
     font-weight: bold;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .tracking_section_parcel_text {
     font-size: 12px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     margin-top: 2px;
 }
 
 .tracking_section_parcel_price {
     font-size: 14px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .tracking_section_history_footer {
     margin-top: 24px;
     padding-top: 16px;
-    border-top: var(--border-hairline);
+    border-top: 1px solid #EAEAEA;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -465,13 +465,13 @@
 
 .tracking_section_history_text {
     font-size: 13px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
 }
 
 .tracking_section_history_link {
     font-size: 13px;
     font-weight: bold;
-    color: var(--color-accent);
+    color: var(--color-base-accent);
 }
 
 .tracking_section_info {
@@ -481,24 +481,24 @@
 .tracking_section_info_title {
     font-size: 16px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     margin-bottom: 12px;
 }
 
 .tracking_section_info_text {
     font-size: 14px;
-    color: var(--color-text-primary);
+    color: #1A1A1A;
     font-weight: 600;
 }
 
 .tracking_section_info_note {
     font-size: 12px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     margin-top: 4px;
 }
 
 .tracking_section_help {
-    background: var(--color-graphite);
+    background: var(--color-dop-accent);
     color: #FFFFFF;
     padding: 24px;
 }
@@ -511,7 +511,7 @@
 
 .tracking_section_help_text {
     font-size: 13px;
-    color: var(--color-text-muted);
+    color: #BEBEBE;
     line-height: 1.5;
     margin-bottom: 16px;
 }

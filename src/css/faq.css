@@ -2,8 +2,8 @@
 
 .faq_header_section {
     padding: 60px 0 40px;
-    background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg-subtle) 100%);
-    border-bottom: var(--border-hairline);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8F8F9 100%);
+    border-bottom: 1px solid #EAEAEA;
     margin-bottom: 50px;
 }
 
@@ -18,18 +18,18 @@
     height: 54px;
     padding: 0 24px 0 52px;
     background: #FFFFFF;
-    border: var(--border-subtle);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
+    border: 1px solid #DFDFE3;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     font-size: 15px;
-    color: var(--color-text-primary);
+    color: #1A1A1A;
     transition: all 0.2s;
 }
 
 .faq_search_input:focus {
     outline: none;
-    border-color: var(--color-accent);
-    box-shadow: 0 0 0 3px var(--color-accent-soft);
+    border-color: var(--color-base-accent);
+    box-shadow: 0 0 0 3px rgba(255, 119, 222, 0.12);
 }
 
 .faq_search_icon {
@@ -37,7 +37,7 @@
     left: 20px;
     top: 50%;
     transform: translateY(-50%);
-    color: var(--color-text-muted);
+    color: #BEBEBE;
     font-size: 18px;
 }
 
@@ -51,9 +51,9 @@
 
 .faq_pill {
     padding: 8px 18px;
-    border-radius: var(--radius-full);
-    background: var(--color-bg-surface);
-    color: var(--color-text-secondary);
+    border-radius: 9999px;
+    background: var(--color-dop);
+    color: #6E6E73;
     font-size: 14px;
     font-family: var(--font-semibold), sans-serif;
     cursor: pointer;
@@ -62,13 +62,13 @@
 }
 
 .faq_pill:hover {
-    background: var(--color-bg-subtle);
-    color: var(--color-graphite);
+    background: #F8F8F9;
+    color: var(--color-dop-accent);
     border-color: #DFDFE3;
 }
 
 .faq_pill.active {
-    background: var(--color-graphite);
+    background: var(--color-dop-accent);
     color: #FFFFFF;
 }
 
@@ -83,15 +83,15 @@
 
 .faq_card {
     background: #FFFFFF;
-    border: var(--border-hairline);
-    border-radius: var(--radius-md);
-    box-shadow: var(--shadow-sm);
+    border: 1px solid #EAEAEA;
+    border-radius: 14px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
     overflow: hidden;
     transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .faq_card:hover {
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     border-color: #DFDFE3;
 }
 
@@ -103,7 +103,7 @@
     cursor: pointer;
     font-size: 17px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     gap: 16px;
     user-select: none;
 }
@@ -116,26 +116,26 @@
     width: 24px;
     height: 24px;
     border-radius: 50%;
-    background: var(--color-bg-surface);
+    background: var(--color-dop);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 14px;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     transition: transform 0.25s ease, background-color 0.2s;
     flex-shrink: 0;
 }
 
 .faq_card.open .faq_chevron {
     transform: rotate(180deg);
-    background: var(--color-accent-soft);
-    color: var(--color-accent);
+    background: rgba(255, 119, 222, 0.12);
+    color: var(--color-base-accent);
 }
 
 .faq_answer {
     padding: 0 28px 24px;
     font-size: 15px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     line-height: 1.6;
     border-top: 1px solid transparent;
 }
@@ -161,9 +161,9 @@
 }
 
 .faq_support_card {
-    background: var(--color-graphite);
+    background: var(--color-dop-accent);
     color: #FFFFFF;
-    border-radius: var(--radius-lg);
+    border-radius: 20px;
     padding: 44px;
     display: flex;
     justify-content: space-between;
@@ -190,7 +190,7 @@
 }
 
 .faq_section_subtitle {
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     max-width: 640px;
     margin: 0 auto;
 }
@@ -202,7 +202,7 @@
 }
 
 .faq_section_link {
-    color: var(--color-accent);
+    color: var(--color-base-accent);
     font-weight: bold;
 }
 
@@ -214,7 +214,7 @@
 
 .faq_section_support_text {
     font-size: 14px;
-    color: var(--color-text-muted);
+    color: #BEBEBE;
     max-width: 540px;
 }
 

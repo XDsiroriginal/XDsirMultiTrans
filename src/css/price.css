@@ -3,8 +3,8 @@
 .page_header_banner {
     padding: 60px 0 40px;
     text-align: center;
-    background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg-subtle) 100%);
-    border-bottom: var(--border-hairline);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8F8F9 100%);
+    border-bottom: 1px solid #EAEAEA;
     margin-bottom: 60px;
 }
 
@@ -17,10 +17,10 @@
 
 .calc_box {
     background: #FFFFFF;
-    border: var(--border-hairline);
-    border-radius: var(--radius-lg);
+    border: 1px solid #EAEAEA;
+    border-radius: 20px;
     padding: 36px;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -29,9 +29,9 @@
 .calc_tabs {
     display: flex;
     gap: 10px;
-    background: var(--color-bg-surface);
+    background: var(--color-dop);
     padding: 4px;
-    border-radius: var(--radius-sm);
+    border-radius: 8px;
 }
 
 .calc_tab_btn {
@@ -42,20 +42,20 @@
     background: transparent;
     font-size: 14px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .calc_tab_btn.active {
     background: #FFFFFF;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 .calc_result_card {
-    background: var(--color-graphite);
-    border-radius: var(--radius-lg);
+    background: var(--color-dop-accent);
+    border-radius: 20px;
     padding: 36px;
     color: #FFFFFF;
     display: flex;
@@ -71,7 +71,7 @@
 }
 
 .calc_price_val span {
-    color: var(--color-accent);
+    color: var(--color-base-accent);
 }
 
 .rates_table_section {
@@ -82,27 +82,27 @@
     width: 100%;
     border-collapse: collapse;
     background: #FFFFFF;
-    border: var(--border-hairline);
-    border-radius: var(--radius-md);
+    border: 1px solid #EAEAEA;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
 .rates_table th {
-    background-color: var(--color-bg-surface);
+    background-color: var(--color-dop);
     text-align: left;
     padding: 16px 24px;
     font-size: 14px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
-    border-bottom: var(--border-hairline);
+    color: var(--color-dop-accent);
+    border-bottom: 1px solid #EAEAEA;
 }
 
 .rates_table td {
     padding: 18px 24px;
     font-size: 14px;
-    border-bottom: var(--border-hairline);
-    color: var(--color-text-primary);
+    border-bottom: 1px solid #EAEAEA;
+    color: #1A1A1A;
 }
 
 .rates_table tr:last-child td {
@@ -118,35 +118,35 @@
 
 .service_item {
     background: #FFFFFF;
-    border: var(--border-hairline);
-    border-radius: var(--radius-md);
+    border: 1px solid #EAEAEA;
+    border-radius: 14px;
     padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     transition: transform 0.2s ease;
 }
 
 .service_item:hover {
-    box-shadow: var(--shadow-card-hover);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
 
 .service_price {
     font-size: 18px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-accent);
+    color: var(--color-base-accent);
 }
 
 .service_name {
     font-size: 17px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .service_desc {
     font-size: 14px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     line-height: 1.5;
 }
 
@@ -175,7 +175,7 @@
 }
 
 .price_header_subtitle {
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     max-width: 600px;
     margin: 0 auto;
 }
@@ -183,7 +183,7 @@
 .price_section_title {
     font-size: 22px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .price_section_select {
@@ -210,13 +210,13 @@
 
 .price_section_result_text {
     font-size: 14px;
-    color: var(--color-text-muted);
+    color: #BEBEBE;
     margin-bottom: 8px;
 }
 
 .price_section_result_note {
     font-size: 14px;
-    color: var(--color-text-muted);
+    color: #BEBEBE;
     margin-top: 6px;
 }
 
@@ -227,7 +227,7 @@
     flex-direction: column;
     gap: 8px;
     font-size: 14px;
-    color: var(--color-text-muted);
+    color: #BEBEBE;
 }
 
 .price_section_result_row {
