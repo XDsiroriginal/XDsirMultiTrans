@@ -2,10 +2,10 @@
 
 .profile_header_card {
     background: #FFFFFF;
-    border: var(--border-hairline);
-    border-radius: var(--radius-lg);
+    border: 1px solid #EAEAEA;
+    border-radius: 20px;
     padding: 32px 40px;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     margin: 40px 0 32px;
     display: flex;
     justify-content: space-between;
@@ -23,11 +23,11 @@
     width: 72px;
     height: 72px;
     border-radius: 50%;
-    background-color: var(--color-bg-surface);
+    background-color: var(--color-dop);
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid var(--color-accent);
+    border: 2px solid var(--color-base-accent);
     padding: 4px;
 }
 
@@ -47,17 +47,17 @@
 .profile_user_name {
     font-size: 24px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .profile_suite_tag {
     font-size: 13px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
 }
 
 .profile_suite_tag strong {
-    color: var(--color-accent);
+    color: var(--color-base-accent);
 }
 
 .profile_finance_right {
@@ -75,13 +75,13 @@
 
 .balance_label {
     font-size: 13px;
-    color: var(--color-text-muted);
+    color: #BEBEBE;
 }
 
 .balance_amount {
     font-size: 26px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .dashboard_stats_grid {
@@ -93,10 +93,10 @@
 
 .stat_metric_card {
     background: #FFFFFF;
-    border: var(--border-hairline);
-    border-radius: var(--radius-md);
+    border: 1px solid #EAEAEA;
+    border-radius: 14px;
     padding: 24px;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -105,12 +105,12 @@
 .stat_metric_num {
     font-size: 32px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .stat_metric_title {
     font-size: 14px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
 }
 
 .dashboard_main_grid {
@@ -122,10 +122,10 @@
 
 .parcels_panel {
     background: #FFFFFF;
-    border: var(--border-hairline);
-    border-radius: var(--radius-lg);
+    border: 1px solid #EAEAEA;
+    border-radius: 20px;
     padding: 32px;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -140,12 +140,12 @@
 .panel_title {
     font-size: 20px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .parcel_item {
-    border: var(--border-hairline);
-    border-radius: var(--radius-md);
+    border: 1px solid #EAEAEA;
+    border-radius: 14px;
     padding: 20px;
     display: flex;
     justify-content: space-between;
@@ -155,7 +155,7 @@
 }
 
 .parcel_item:hover {
-    background-color: var(--color-bg-subtle);
+    background-color: #F8F8F9;
 }
 
 .parcel_info_left {
@@ -167,8 +167,8 @@
 .parcel_icon {
     width: 44px;
     height: 44px;
-    border-radius: var(--radius-sm);
-    background-color: var(--color-bg-surface);
+    border-radius: 8px;
+    background-color: var(--color-dop);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -187,10 +187,10 @@
 
 .warehouse_mini_card {
     background: #FFFFFF;
-    border: var(--border-hairline);
-    border-radius: var(--radius-md);
+    border: 1px solid #EAEAEA;
+    border-radius: 14px;
     padding: 24px;
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -198,19 +198,19 @@
 
 .copy_btn {
     height: 38px;
-    background: var(--color-bg-surface);
+    background: var(--color-dop);
     border: none;
-    border-radius: var(--radius-sm);
+    border-radius: 8px;
     font-size: 13px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .copy_btn:hover {
-    background-color: var(--color-accent-soft);
-    color: var(--color-accent);
+    background-color: rgba(255, 119, 222, 0.12);
+    color: var(--color-base-accent);
 }
 
 .btn-order-action {
@@ -223,7 +223,7 @@
     box-shadow: none;
 }
 .btn-order-action:hover {
-    box-shadow: 0 4px 12px var(--color-accent-soft);
+    box-shadow: 0 4px 12px rgba(255, 119, 222, 0.12);
 }
 
 .parcel_actions_right {
@@ -250,7 +250,7 @@
     font-family: var(--font-semibold), sans-serif;
     font-weight: 600;
     text-decoration: none;
-    border-radius: var(--radius-sm);
+    border-radius: 8px;
     white-space: nowrap;
     box-sizing: border-box;
     cursor: pointer;
@@ -258,34 +258,34 @@
 }
 
 .parcel_btn_primary {
-    background-color: var(--color-graphite);
+    background-color: var(--color-dop-accent);
     color: #FFFFFF !important;
-    border: 1px solid var(--color-graphite);
+    border: 1px solid var(--color-dop-accent);
 }
 
 .parcel_btn_primary:hover {
-    background-color: var(--color-graphite-hover);
-    border-color: var(--color-graphite-hover);
+    background-color: #1F1F1F;
+    border-color: #1F1F1F;
     color: #FFFFFF !important;
     transform: translateY(-1px);
 }
 
 .parcel_btn_outline {
     background-color: transparent;
-    color: var(--color-graphite) !important;
-    border: 1px solid var(--border-subtle);
+    color: var(--color-dop-accent) !important;
+    border: 1px solid 1px solid #DFDFE3;
 }
 
 .parcel_btn_outline:hover {
-    background-color: var(--color-bg-subtle);
-    border-color: var(--color-graphite);
-    color: var(--color-graphite) !important;
+    background-color: #F8F8F9;
+    border-color: var(--color-dop-accent);
+    color: var(--color-dop-accent) !important;
     transform: translateY(-1px);
 }
 
 .badge-status-pending {
-    background: var(--color-accent-soft);
-    color: var(--color-accent);
+    background: rgba(255, 119, 222, 0.12);
+    color: var(--color-base-accent);
 }
 
 .badge-status-purchased {
@@ -299,8 +299,8 @@
 }
 
 .orders_empty_card {
-    background: var(--color-bg-subtle);
-    border-radius: var(--radius-md);
+    background: #F8F8F9;
+    border-radius: 14px;
     padding: 32px;
     text-align: center;
     margin-bottom: 20px;
@@ -309,13 +309,13 @@
 .orders_empty_title {
     font-size: 15px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     margin-bottom: 6px;
 }
 
 .orders_empty_desc {
     font-size: 13px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     margin-bottom: 16px;
 }
 
@@ -341,15 +341,15 @@
     font-family: var(--font-semibold), sans-serif;
     font-weight: 600;
     cursor: pointer;
-    border-radius: var(--radius-sm);
-    background: var(--color-accent);
+    border-radius: 8px;
+    background: var(--color-base-accent);
     color: #FFFFFF;
     border: none;
     transition: all 0.2s ease;
 }
 
 .profile_topup_btn:hover {
-    background: var(--color-accent-hover);
+    background: #E861C7;
     transform: translateY(-1px);
 }
 
@@ -360,17 +360,17 @@
     font-family: var(--font-semibold), sans-serif;
     font-weight: 600;
     text-decoration: none;
-    border-radius: var(--radius-sm);
+    border-radius: 8px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background: var(--color-graphite);
+    background: var(--color-dop-accent);
     color: #FFFFFF;
     transition: all 0.2s ease;
 }
 
 .profile_order_btn:hover {
-    background: var(--color-graphite-hover);
+    background: #1F1F1F;
     transform: translateY(-1px);
 }
 
@@ -391,7 +391,7 @@
 
 .modal_card {
     background: #FFFFFF;
-    border-radius: var(--radius-lg);
+    border-radius: 20px;
     box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
     max-width: 440px;
     width: 100%;
@@ -409,21 +409,21 @@
 .modal_title {
     font-size: 20px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .modal_close {
     background: transparent;
     border: none;
     font-size: 28px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     cursor: pointer;
     line-height: 1;
     padding: 0;
 }
 
 .modal_close:hover {
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .quick_amounts_row {
@@ -434,24 +434,24 @@
 
 .chip_amount_btn {
     padding: 8px 12px;
-    background: var(--color-bg-surface);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
+    background: var(--color-dop);
+    border: 1px solid 1px solid #DFDFE3;
+    border-radius: 8px;
     font-size: 13px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .chip_amount_btn:hover {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
+    border-color: var(--color-base-accent);
+    color: var(--color-base-accent);
 }
 
 .payment_method_box {
-    background: var(--color-bg-subtle);
-    border-radius: var(--radius-sm);
+    background: #F8F8F9;
+    border-radius: 8px;
     padding: 14px;
 }
 
@@ -468,20 +468,20 @@
     cursor: pointer;
     font-size: 16px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     padding: 8px 14px;
-    border-radius: var(--radius-sm);
+    border-radius: 8px;
     transition: all 0.2s ease;
 }
 
 .profile_tab_btn:hover {
-    color: var(--color-graphite);
-    background: var(--color-bg-subtle);
+    color: var(--color-dop-accent);
+    background: #F8F8F9;
 }
 
 .profile_tab_btn.active {
-    color: var(--color-graphite);
-    background: var(--color-bg-subtle);
+    color: var(--color-dop-accent);
+    background: #F8F8F9;
     font-weight: 700;
 }
 
@@ -502,8 +502,8 @@
 }
 
 .profile_promo_card {
-    background: var(--color-bg-subtle);
-    border-radius: var(--radius-md);
+    background: #F8F8F9;
+    border-radius: 14px;
     padding: 28px;
     text-align: center;
     display: flex;
@@ -516,13 +516,13 @@
 .profile_promo_title {
     font-size: 15px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     margin: 0;
 }
 
 .profile_promo_desc {
     font-size: 13px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     max-width: 480px;
     margin: 0;
 }
@@ -543,8 +543,8 @@
     align-items: center;
     padding: 18px 20px;
     background: #FFFFFF;
-    border: var(--border-hairline);
-    border-radius: var(--radius-md);
+    border: 1px solid #EAEAEA;
+    border-radius: 14px;
     margin-bottom: 12px;
     box-sizing: border-box;
     transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -552,7 +552,7 @@
 
 .tx_item:hover {
     transform: translateY(-1px);
-    box-shadow: var(--shadow-card);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
 .tx_info_left {
@@ -576,7 +576,7 @@
 }
 
 .tx_icon_expense {
-    background: var(--color-bg-subtle);
+    background: #F8F8F9;
 }
 
 .tx_icon_img {
@@ -588,13 +588,13 @@
 .tx_title {
     font-size: 15px;
     font-family: var(--font-semibold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     margin: 0 0 3px 0;
 }
 
 .tx_meta {
     font-size: 12px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     margin: 0;
 }
 
@@ -615,7 +615,7 @@
 }
 
 .tx_amount_expense {
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 
@@ -664,7 +664,7 @@
     border: 1px solid #C8E6C9;
     padding: 16px 20px;
     margin-bottom: 24px;
-    border-radius: var(--radius-md);
+    border-radius: 14px;
     color: #2E7D32;
     font-size: 14px;
 }
@@ -674,7 +674,7 @@
     border: 1px solid #FFCDD2;
     padding: 16px 20px;
     margin-bottom: 24px;
-    border-radius: var(--radius-md);
+    border-radius: 14px;
     color: #C62828;
     font-size: 14px;
 }
@@ -684,7 +684,7 @@
     border: 1px solid #FFE082;
     padding: 22px 28px;
     margin-bottom: 24px;
-    border-radius: var(--radius-md);
+    border-radius: 14px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -736,7 +736,7 @@
 }
 
 .profile_section_stat_accent {
-    color: var(--color-accent);
+    color: var(--color-base-accent);
 }
 
 .profile_parcel_form {
@@ -758,12 +758,12 @@
 .profile_section_title {
     font-size: 18px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .profile_section_link {
     font-size: 13px;
-    color: var(--color-accent);
+    color: var(--color-base-accent);
     font-family: var(--font-semibold), sans-serif;
 }
 
@@ -779,7 +779,7 @@
 
 .profile_section_text {
     font-size: 13px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     line-height: 1.5;
 }
 
@@ -795,7 +795,7 @@
 }
 
 .profile_section_badge_plain {
-    background: var(--color-bg-surface);
+    background: var(--color-dop);
     font-size: 11px;
     padding: 2px 8px;
 }
@@ -825,7 +825,7 @@
 
 .profile_section_form_note {
     font-size: 12px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     margin-top: 4px;
 }
 
@@ -875,20 +875,20 @@
 
 .profile_modal_qr_label {
     font-size: 13px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
 }
 
 .profile_modal_qr_value {
     font-size: 26px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     margin-top: 4px;
 }
 
 .profile_modal_qr_box {
     background: #FFFFFF;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-md);
+    border: 1px solid 1px solid #DFDFE3;
+    border-radius: 14px;
     padding: 16px;
     display: inline-block;
     margin-bottom: 16px;
@@ -902,7 +902,7 @@
 
 .profile_modal_qr_text {
     font-size: 13px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     line-height: 1.5;
     margin-bottom: 16px;
 }
@@ -925,5 +925,5 @@
 .profile_modal_qr_reset {
     height: 40px;
     font-size: 13px;
-    border-radius: var(--radius-sm);
+    border-radius: 8px;
 }

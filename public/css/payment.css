@@ -4,7 +4,7 @@
     align-items: center;
     justify-content: center;
     padding: 60px 20px;
-    background: var(--color-bg-subtle);
+    background: #F8F8F9;
 }
 
 .payment_section_card {
@@ -12,8 +12,8 @@
     width: 100%;
     text-align: center;
     padding: 48px 36px;
-    border-radius: var(--radius-lg);
-    box-shadow: var(--shadow-card);
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
 .payment_section_icon {
@@ -31,20 +31,20 @@
 .payment_section_title {
     font-size: 24px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     margin-bottom: 10px;
 }
 
 .payment_section_text {
     font-size: 14px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     line-height: 1.6;
     margin-bottom: 28px;
 }
 
 .payment_section_details {
-    background: var(--color-bg-subtle);
-    border-radius: var(--radius-md);
+    background: #F8F8F9;
+    border-radius: 14px;
     padding: 20px;
     text-align: left;
     margin-bottom: 32px;
@@ -58,22 +58,22 @@
 }
 
 .payment_section_label {
-    color: var(--color-text-secondary);
+    color: #6E6E73;
 }
 
 .payment_section_value {
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     font-size: 16px;
 }
 
 .payment_section_code {
     font-family: monospace;
-    color: var(--color-text-primary);
+    color: #1A1A1A;
     font-size: 12px;
 }
 
 .payment_section_value_plain {
-    color: var(--color-text-primary);
+    color: #1A1A1A;
 }
 
 .payment_section_row_last {

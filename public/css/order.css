@@ -1,8 +1,8 @@
 .order_section_header {
     padding: 60px 0 40px;
     text-align: center;
-    background: linear-gradient(180deg, #FFFFFF 0%, var(--color-bg-subtle) 100%);
-    border-bottom: var(--border-hairline);
+    background: linear-gradient(180deg, #FFFFFF 0%, #F8F8F9 100%);
+    border-bottom: 1px solid #EAEAEA;
     margin-bottom: 60px;
 }
 
@@ -16,7 +16,7 @@
 }
 
 .order_section_subtitle {
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     max-width: 620px;
     margin: 0 auto;
 }
@@ -38,7 +38,7 @@
 .order_section_form_title {
     font-size: 22px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     margin-bottom: 24px;
 }
 
@@ -77,8 +77,8 @@
 }
 
 .order_section_result {
-    background: var(--color-bg-surface);
-    border-radius: var(--radius-sm);
+    background: var(--color-dop);
+    border-radius: 8px;
     padding: 18px;
     display: flex;
     flex-direction: column;
@@ -92,7 +92,7 @@
 }
 
 .order_section_result_label {
-    color: var(--color-text-secondary);
+    color: #6E6E73;
 }
 
 .order_section_submit {
@@ -114,7 +114,7 @@
 .order_section_info_title {
     font-size: 18px;
     font-family: var(--font-bold), sans-serif;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
     margin-bottom: 20px;
 }
 
@@ -133,7 +133,7 @@
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background: var(--color-accent);
+    background: var(--color-base-accent);
     color: #FFF;
     display: flex;
     align-items: center;
@@ -146,11 +146,11 @@
 .order_section_step_title {
     font-size: 15px;
     font-weight: bold;
-    color: var(--color-graphite);
+    color: var(--color-dop-accent);
 }
 
 .order_section_step_text {
     font-size: 13px;
-    color: var(--color-text-secondary);
+    color: #6E6E73;
     margin-top: 4px;
 }
