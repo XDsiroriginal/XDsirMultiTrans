@@ -235,3 +235,131 @@
         align-items: flex-start;
     }
 }
+
+.profile_header_balance {
+    background: var(--color-bg-surface);
+    font-weight: bold;
+}
+
+.profile_header_action {
+    background: var(--color-graphite);
+}
+
+.profile_section_button {
+    height: 48px;
+    padding: 0 24px;
+    font-size: 14px;
+}
+
+.profile_section_stat_accent {
+    color: var(--color-accent);
+}
+
+.profile_section_actions {
+    display: flex;
+    gap: 10px;
+}
+
+.profile_section_button_small {
+    height: 42px;
+    padding: 0 18px;
+    font-size: 13px;
+}
+
+.profile_section_item_title {
+    font-size: 16px;
+    font-family: var(--font-bold), sans-serif;
+    color: var(--color-graphite);
+}
+
+.profile_section_item_text {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-top: 2px;
+}
+
+.profile_section_item_actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.profile_section_button_outline {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 13px;
+}
+
+.profile_section_status {
+    background: #E8F5E9;
+    color: #2E7D32;
+}
+
+.profile_section_empty {
+    background: var(--color-bg-subtle);
+    border-radius: var(--radius-md);
+    padding: 28px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile_section_empty_title {
+    font-size: 15px;
+    font-family: var(--font-semibold), sans-serif;
+    color: var(--color-graphite);
+}
+
+.profile_section_empty_text {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    max-width: 480px;
+}
+
+.profile_section_empty_button {
+    height: 42px;
+    font-size: 13px;
+    padding: 0 20px;
+}
+
+.profile_section_row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.profile_section_title {
+    font-size: 18px;
+    font-family: var(--font-bold), sans-serif;
+    color: var(--color-graphite);
+}
+
+.profile_section_link {
+    font-size: 13px;
+    color: var(--color-accent);
+    font-family: var(--font-semibold), sans-serif;
+}
+
+.profile_section_value {
+    font-size: 15px;
+}
+
+.profile_section_badge {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.profile_section_text {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+}
+
+.profile_section_status_neutral {
+    background: var(--color-bg-surface);
+    font-size: 11px;
+    padding: 2px 8px;
+}

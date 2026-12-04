@@ -357,3 +357,167 @@
         grid-template-columns: 1fr;
     }
 }
+
+.tracking_section_badge {
+    margin-bottom: 12px;
+}
+
+.tracking_section_title {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.tracking_section_subtitle {
+    color: var(--color-text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.tracking_section_search_button {
+    height: 48px;
+    padding: 0 28px;
+    font-size: 15px;
+}
+
+.tracking_section_status_wrap {
+    text-align: right;
+}
+
+.tracking_section_status {
+    font-size: 14px;
+    padding: 8px 18px;
+}
+
+.tracking_section_status_text {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-top: 6px;
+}
+
+.tracking_section_card_title {
+    font-size: 17px;
+    font-family: var(--font-bold), sans-serif;
+    color: var(--color-graphite);
+    margin-bottom: 8px;
+}
+
+.tracking_section_history_title {
+    font-size: 17px;
+    font-family: var(--font-bold), sans-serif;
+    color: var(--color-graphite);
+    margin-top: 36px;
+    margin-bottom: 20px;
+}
+
+.tracking_section_history_header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.tracking_section_history_header_title {
+    font-size: 17px;
+    font-family: var(--font-bold), sans-serif;
+    color: var(--color-graphite);
+}
+
+.tracking_section_parcel_icon {
+    width: 44px;
+    height: 44px;
+    object-fit: contain;
+    padding: 6px;
+    background: var(--color-bg-surface);
+    border-radius: var(--radius-sm);
+    flex-shrink: 0;
+}
+
+.tracking_section_parcel_info {
+    flex: 1;
+}
+
+.tracking_section_parcel_title {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--color-graphite);
+}
+
+.tracking_section_parcel_text {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin-top: 2px;
+}
+
+.tracking_section_parcel_price {
+    font-size: 14px;
+    font-family: var(--font-bold), sans-serif;
+    color: var(--color-graphite);
+}
+
+.tracking_section_history_footer {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: var(--border-hairline);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tracking_section_history_text {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+}
+
+.tracking_section_history_link {
+    font-size: 13px;
+    font-weight: bold;
+    color: var(--color-accent);
+}
+
+.tracking_section_info {
+    padding: 24px;
+}
+
+.tracking_section_info_title {
+    font-size: 16px;
+    font-family: var(--font-bold), sans-serif;
+    color: var(--color-graphite);
+    margin-bottom: 12px;
+}
+
+.tracking_section_info_text {
+    font-size: 14px;
+    color: var(--color-text-primary);
+    font-weight: 600;
+}
+
+.tracking_section_info_note {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin-top: 4px;
+}
+
+.tracking_section_help {
+    background: var(--color-graphite);
+    color: #FFFFFF;
+    padding: 24px;
+}
+
+.tracking_section_help_title {
+    font-size: 16px;
+    font-family: var(--font-bold), sans-serif;
+    margin-bottom: 8px;
+}
+
+.tracking_section_help_text {
+    font-size: 13px;
+    color: var(--color-text-muted);
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.tracking_section_help_button {
+    height: 42px;
+    font-size: 13px;
+    width: 100%;
+}

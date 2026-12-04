@@ -26,8 +26,8 @@
     </nav>
 
     <div class="header_auth_block">
-        <a href="profile.html" class="header_login_button active" style="background: var(--color-bg-surface); font-weight: bold;">Suite #MT-84920</a>
-        <a href="index.html" class="header_registration_button" style="background: var(--color-graphite);">Выйти</a>
+        <a href="profile.html" class="header_login_button active profile_header_balance">Suite #MT-84920</a>
+        <a href="index.html" class="header_registration_button profile_header_action">Выйти</a>
         <div class="burger">
             <img src="src/img/burger.png" alt="Меню">
         </div>
@@ -53,7 +53,7 @@
                     <span class="balance_label">Текущий баланс:</span>
                     <span class="balance_amount">0.00 ₽</span>
                 </div>
-                <button type="button" class="btn-primary" style="height: 48px; padding: 0 24px; font-size: 14px;">+ Пополнить</button>
+                <button type="button" class="btn-primary profile_section_button">+ Пополнить</button>
             </div>
         </section>
 
@@ -63,7 +63,7 @@
                 <span class="stat_metric_title">Ожидаются на складе</span>
             </div>
             <div class="stat_metric_card">
-                <span class="stat_metric_num" style="color: var(--color-accent);">1</span>
+                <span class="stat_metric_num profile_section_stat_accent">1</span>
                 <span class="stat_metric_title">В пути в Россию</span>
             </div>
             <div class="stat_metric_card">
@@ -81,8 +81,8 @@
             <div class="parcels_panel">
                 <div class="panel_top_row">
                     <h2 class="panel_title">Активные заказы и посылки</h2>
-                    <div style="display: flex; gap: 10px;">
-                        <a href="order.html" class="btn-primary" style="height: 42px; padding: 0 18px; font-size: 13px;">+ Заявка на выкуп</a>
+                    <div class="profile_section_actions">
+                        <a href="order.html" class="btn-primary profile_section_button_small">+ Заявка на выкуп</a>
                     </div>
                 </div>
 
@@ -92,13 +92,13 @@
                             <img src="src/img/box.png" alt="Посылка">
                         </div>
                         <div>
-                            <h4 style="font-size: 16px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite);">Посылка #MT-904128 (Nike US)</h4>
-                            <p style="font-size: 13px; color: var(--color-text-secondary); margin-top: 2px;">Трек: MT84920US • Вес: 1.4 кг • Склад: США (Delaware)</p>
+                            <h4 class="profile_section_item_title">Посылка #MT-904128 (Nike US)</h4>
+                            <p class="profile_section_item_text">Трек: MT84920US • Вес: 1.4 кг • Склад: США (Delaware)</p>
                         </div>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 16px;">
+                    <div class="profile_section_item_actions">
                         <span class="badge badge-accent">Таможня РФ</span>
-                        <a href="tracking.html" class="btn-outline" style="height: 36px; padding: 0 14px; font-size: 13px;">Подробнее</a>
+                        <a href="tracking.html" class="btn-outline profile_section_button_outline">Подробнее</a>
                     </div>
                 </div>
 
@@ -108,35 +108,35 @@
                             <img src="src/img/baget.png" alt="Доставлено">
                         </div>
                         <div>
-                            <h4 style="font-size: 16px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite);">Заказ #MT-884102 (Amazon)</h4>
-                            <p style="font-size: 13px; color: var(--color-text-secondary); margin-top: 2px;">Выкуплен оператором • Доставлен 15.11.2026 в пункт выдачи CDEK</p>
+                            <h4 class="profile_section_item_title">Заказ #MT-884102 (Amazon)</h4>
+                            <p class="profile_section_item_text">Выкуплен оператором • Доставлен 15.11.2026 в пункт выдачи CDEK</p>
                         </div>
                     </div>
-                    <div style="display: flex; align-items: center; gap: 16px;">
-                        <span class="badge" style="background: #E8F5E9; color: #2E7D32;">Вручено</span>
-                        <a href="tracking.html" class="btn-outline" style="height: 36px; padding: 0 14px; font-size: 13px;">Архив</a>
+                    <div class="profile_section_item_actions">
+                        <span class="badge profile_section_status">Вручено</span>
+                        <a href="tracking.html" class="btn-outline profile_section_button_outline">Архив</a>
                     </div>
                 </div>
 
-                <div style="background: var(--color-bg-subtle); border-radius: var(--radius-md); padding: 28px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 12px;">
-                    <p style="font-size: 15px; font-family: var(--font-semibold), sans-serif; color: var(--color-graphite);">Купили товар сами в зарубежном магазине?</p>
-                    <p style="font-size: 13px; color: var(--color-text-secondary); max-width: 480px;">Добавьте ожидаемый трек-номер магазина, чтобы мы сразу идентифицировали вашу посылку при поступлении на склад.</p>
-                    <a href="#" class="btn-secondary" style="height: 42px; font-size: 13px; padding: 0 20px;">+ Внести трек-номер магазина</a>
+                <div class="profile_section_empty">
+                    <p class="profile_section_empty_title">Купили товар сами в зарубежном магазине?</p>
+                    <p class="profile_section_empty_text">Добавьте ожидаемый трек-номер магазина, чтобы мы сразу идентифицировали вашу посылку при поступлении на склад.</p>
+                    <a href="#" class="btn-secondary profile_section_empty_button">+ Внести трек-номер магазина</a>
                 </div>
             </div>
 
             <div class="warehouse_addresses_sidebar">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <h3 style="font-size: 18px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite);">Ваши склады</h3>
-                    <a href="warehouses.html" style="font-size: 13px; color: var(--color-accent); font-family: var(--font-semibold), sans-serif;">Все склады →</a>
+                <div class="profile_section_row">
+                    <h3 class="profile_section_title">Ваши склады</h3>
+                    <a class="profile_section_link" href="warehouses.html">Все склады →</a>
                 </div>
 
                 <div class="warehouse_mini_card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <strong style="font-size: 15px;"><img src="src/img/america-flag.png" class="flag_icon_sm" alt="США"> США (Делавэр)</strong>
-                        <span class="badge-accent" style="font-size: 11px; padding: 2px 8px; border-radius: 4px;">0% tax</span>
+                    <div class="profile_section_row">
+                        <strong class="profile_section_value"><img src="src/img/america-flag.png" class="flag_icon_sm" alt="США"> США (Делавэр)</strong>
+                        <span class="badge-accent profile_section_badge">0% tax</span>
                     </div>
-                    <p style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.5;">
+                    <p class="profile_section_text">
                         Full Name: Rodion Aleksandrovich<br>
                         Address: 1201 Orange St, Suite MT-84920<br>
                         City: Wilmington, DE 19801<br>
@@ -146,11 +146,11 @@
                 </div>
 
                 <div class="warehouse_mini_card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <strong style="font-size: 15px;"><img src="src/img/china_price_flag.png" class="flag_icon_sm" alt="Китай"> Китай (Гуанчжоу)</strong>
-                        <span class="badge" style="background: var(--color-bg-surface); font-size: 11px; padding: 2px 8px;">Guangzhou</span>
+                    <div class="profile_section_row">
+                        <strong class="profile_section_value"><img src="src/img/china_price_flag.png" class="flag_icon_sm" alt="Китай"> Китай (Гуанчжоу)</strong>
+                        <span class="badge profile_section_status_neutral">Guangzhou</span>
                     </div>
-                    <p style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.5;">
+                    <p class="profile_section_text">
                         收件人: Rodion (MT-84920)<br>
                         广东省 广州市 白云区 88 Logistics Rd<br>
                         Postcode: 510000 • Tel: 138-0000-8492

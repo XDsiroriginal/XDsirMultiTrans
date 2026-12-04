@@ -594,3 +594,30 @@
         grid-template-columns: 1fr;
     }
 }
+
+.preview_section_button {
+    height: 52px;
+}
+
+.countries_section_text {
+    color: var(--color-text-secondary);
+    font-size: 14px;
+}
+
+.countries_section_button {
+    height: 44px;
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.advantages_section_header {
+    margin-bottom: 40px;
+}
+
+.promo_section_button {
+    white-space: nowrap;
+}
+
+.footer_registration_button {
+    margin-top: 8px;
+}
