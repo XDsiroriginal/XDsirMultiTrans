@@ -151,7 +151,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    transition: background-color 0.2s ease;
+    transition: 0.3s;
 }
 
 .parcel_item:hover {
@@ -205,7 +205,7 @@
     font-family: var(--font-semibold), sans-serif;
     color: var(--color-dop-accent);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: 0.3s;
 }
 
 .copy_btn:hover {

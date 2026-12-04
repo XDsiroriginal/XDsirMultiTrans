@@ -124,7 +124,7 @@
     font-family: var(--font-semibold), sans-serif;
     color: var(--color-dop-accent);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: 0.3s;
 }
 
 .social_btn:hover {
