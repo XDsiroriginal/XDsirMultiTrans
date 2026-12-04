@@ -154,7 +154,7 @@
                 </div>
             </div>
 
-            <aside class="tracking_sidebar">
+            <div class="tracking_sidebar">
                 <div class="parcel_contents_card">
                     <div class="tracking_section_history_header">
                         <h3 class="tracking_section_history_header_title">Товар в заказе</h3>
@@ -183,7 +183,7 @@
                     <p class="tracking_section_info_text">Пункты выдачи СДЭК / Boxberry</p>
                     <p class="tracking_section_info_note">После прибытия в РФ вам поступит СМС с кодом получения заказа.</p>
                 </div>
-            </aside>
+            </div>
         @elseif ($searched)
             <div class="tracking_main_card tracking_section_empty">
                 <h3 class="tracking_section_empty_title">Заказ не найден</h3>
