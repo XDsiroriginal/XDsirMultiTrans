@@ -26,10 +26,10 @@
     </nav>
 
     <div class="header_auth_block">
-        <a href="{{ route('profile') }}" class="header_login_button active" style="background: var(--color-bg-surface); font-weight: bold;">{{ Auth::user()->first_name }}</a>
-        <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+        <a href="{{ route('profile') }}" class="header_login_button header_login_button_auth active">{{ Auth::user()->first_name }}</a>
+        <form action="{{ route('logout') }}" method="POST" class="header_logout_form">
             @csrf
-            <button type="submit" class="header_registration_button" style="background: var(--color-graphite); border: none; cursor: pointer;">Выйти</button>
+            <button type="submit" class="header_registration_button header_logout_button">Выйти</button>
         </form>
         <div class="burger">
             <img src="{{ asset('img/burger.png') }}" alt="Меню">
@@ -43,14 +43,14 @@
         @if (session('success'))
             <div class="admin_alert_success">
                 <span>{{ session('success') }}</span>
-                <button type="button" onclick="this.parentElement.style.display='none';" style="background: none; border: none; font-size: 18px; cursor: pointer; color: #2E7D32;">&times;</button>
+                <button type="button" onclick="this.parentElement.style.display='none';" class="admin_alert_close_success">&times;</button>
             </div>
         @endif
 
         @if (session('error'))
-            <div class="admin_alert_error" style="background: #FFEBEE; border: 1px solid #FFCDD2; color: #C62828; padding: 14px 20px; border-radius: var(--radius-sm); font-size: 14px; margin-bottom: 24px; display: flex; align-items: center; justify-content: space-between;">
+            <div class="admin_alert_error">
                 <span>{{ session('error') }}</span>
-                <button type="button" onclick="this.parentElement.style.display='none';" style="background: none; border: none; font-size: 18px; cursor: pointer; color: #C62828;">&times;</button>
+                <button type="button" onclick="this.parentElement.style.display='none';" class="admin_alert_close_error">&times;</button>
             </div>
         @endif
 
@@ -67,23 +67,23 @@
                     <span class="admin_stat_label">Активных заказов</span>
                 </div>
                 <div class="admin_stat_item">
-                    <span class="admin_stat_num" style="color: var(--color-accent);">{{ $stats['pending'] }}</span>
+                    <span class="admin_stat_num admin_stat_num_accent">{{ $stats['pending'] }}</span>
                     <span class="admin_stat_label">Ожидают выкупа</span>
                 </div>
                 <div class="admin_stat_item">
-                    <span class="admin_stat_num" style="color: #1976D2;">{{ $stats['purchased'] }}</span>
+                    <span class="admin_stat_num admin_stat_num_purchased">{{ $stats['purchased'] }}</span>
                     <span class="admin_stat_label">Выкуплены</span>
                 </div>
                 <div class="admin_stat_item">
-                    <span class="admin_stat_num" style="color: #5E35B1;">{{ $stats['warehouse'] }}</span>
+                    <span class="admin_stat_num admin_stat_num_warehouse">{{ $stats['warehouse'] }}</span>
                     <span class="admin_stat_label">На складе</span>
                 </div>
                 <div class="admin_stat_item">
-                    <span class="admin_stat_num" style="color: #E65100;">{{ $stats['shipped'] }}</span>
+                    <span class="admin_stat_num admin_stat_num_shipped">{{ $stats['shipped'] }}</span>
                     <span class="admin_stat_label">В пути в РФ</span>
                 </div>
                 <div class="admin_stat_item">
-                    <span class="admin_stat_num" style="color: #2E7D32;">{{ $stats['delivered'] }}</span>
+                    <span class="admin_stat_num admin_stat_num_delivered">{{ $stats['delivered'] }}</span>
                     <span class="admin_stat_label">Доставлено</span>
                 </div>
                 <div class="admin_stat_item">
@@ -143,7 +143,7 @@
                                     default => 'Ожидает выкупа',
                                 };
                             @endphp
-                            <span class="badge {{ $badgeClass }}" style="font-size: 13px; padding: 6px 14px;">{{ $statusTitle }}</span>
+                            <span class="badge {{ $badgeClass }} admin_order_badge">{{ $statusTitle }}</span>
                         </div>
                     </div>
 
@@ -164,9 +164,9 @@
                                 <div class="admin_product_title">{{ $order->product_name }}</div>
                                 <div>Количество: <strong>{{ $order->quantity }} шт.</strong></div>
                                 @if ($order->comment)
-                                    <div style="color: var(--color-text-secondary); margin-top: 4px; font-size: 13px;">Комментарий: {{ $order->comment }}</div>
+                                    <div class="admin_product_comment">Комментарий: {{ $order->comment }}</div>
                                 @endif
-                                <div style="margin-top: 8px;">
+                                <div class="admin_product_link_box">
                                     <a href="{{ $order->product_url }}" target="_blank" rel="noopener noreferrer" class="admin_product_link">
                                         Открыть страницу товара &nearr;
                                     </a>
@@ -178,7 +178,7 @@
                             <div class="admin_col_title">Стоимость</div>
                             <div class="admin_price_info">
                                 <div class="admin_rub_total">{{ number_format($order->rub_total, 2, '.', ' ') }} ₽</div>
-                                <div style="color: var(--color-text-secondary); font-size: 13px;">{{ number_format($order->price, 2, '.', ' ') }} {{ $order->currency }}</div>
+                                <div class="admin_price_currency">{{ number_format($order->price, 2, '.', ' ') }} {{ $order->currency }}</div>
                             </div>
                         </div>
 
@@ -197,13 +197,13 @@
                                 @endphp
 
                                 @if ($order->status === 'delivered' || $order->status === 'cancelled')
-                                    <div style="font-size: 13px; color: var(--color-text-secondary); text-align: center; padding: 6px 0;">
+                                    <div class="admin_status_fixed">
                                         Статус зафиксирован
                                     </div>
                                 @else
                                     <form action="{{ route('admin.orders.status', $order->id) }}" method="POST">
                                         @csrf
-                                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                                        <div class="admin_status_form">
                                             <select name="status" class="admin_status_select">
                                                 @foreach ($allStatuses as $key => $info)
                                                     @if ($info['rank'] >= $currentRank)
@@ -221,10 +221,10 @@
                     </div>
                 </div>
             @empty
-                <div class="card" style="padding: 48px; text-align: center; background: #FFFFFF;">
-                    <h3 style="font-size: 18px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite); margin-bottom: 8px;">Заказы не найдены</h3>
-                    <p style="font-size: 14px; color: var(--color-text-secondary); margin-bottom: 20px;">По заданным критериям фильтрации или поисковому запросу ничего не найдено.</p>
-                    <a href="{{ route('admin.index') }}" class="btn-primary" style="display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 24px; text-decoration: none; font-size: 14px;">Показать все активные заказы</a>
+                <div class="card admin_empty_card">
+                    <h3 class="admin_empty_title">Заказы не найдены</h3>
+                    <p class="admin_empty_text">По заданным критериям фильтрации или поисковому запросу ничего не найдено.</p>
+                    <a href="{{ route('admin.index') }}" class="btn-primary admin_empty_button">Показать все активные заказы</a>
                 </div>
             @endforelse
         </section>

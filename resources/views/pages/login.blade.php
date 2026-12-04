@@ -28,7 +28,7 @@
             <form class="auth_form" action="{{ route('login.perform') }}" method="POST">
                 @csrf
                 @if ($errors->any())
-                    <div style="color: #ff4d4f; font-size: 14px; margin-bottom: 15px;">
+                    <div class="auth_error">
                         @foreach ($errors->all() as $error)
                             <p>{{ $error }}</p>
                         @endforeach
@@ -38,20 +38,20 @@
                     <label class="form_label" for="login-email">Электронная почта</label>
                     <input name="email" type="email" id="login-email" class="input_field" placeholder="name@example.com" value="{{ old('email') }}" required>
                     @error('email')
-                        <p style="color: #ff4d4f; font-size: 12px; margin-top: 6px;">{{ $message }}</p>
+                        <p class="auth_error_text">{{ $message }}</p>
                     @enderror
                 </div>
                 <div class="form_group">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <div class="auth_form_row">
                         <label class="form_label" for="login-password">Пароль</label>
-                        <a href="{{ route('faq') }}" style="font-size: 12px; color: var(--color-text-secondary);">Забыли пароль?</a>
+                        <a href="{{ route('faq') }}" class="auth_form_link">Забыли пароль?</a>
                     </div>
                     <input name="password" type="password" id="login-password" class="input_field" placeholder="ваш пароль" required>
                     @error('password')
-                        <p style="color: #ff4d4f; font-size: 12px; margin-top: 6px;">{{ $message }}</p>
+                        <p class="auth_error_text">{{ $message }}</p>
                     @enderror
                 </div>
-                <button type="submit" class="btn-primary" style="width: 100%; height: 52px; font-size: 16px;">Войти</button>
+                <button type="submit" class="btn-primary auth_form_button">Войти</button>
             </form>
             <div class="auth_switch">
                 Еще нет аккаунта? <a href="{{ route('register') }}">Зарегистрироваться</a>

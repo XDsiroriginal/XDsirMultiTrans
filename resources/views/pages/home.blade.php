@@ -27,10 +27,10 @@
 
         <div class="header_auth_block">
         @auth
-            <a href="{{ route('profile') }}" class="header_login_button" style="background: var(--color-bg-surface); font-weight: bold;">{{ Auth::user()->first_name }}</a>
-            <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+            <a href="{{ route('profile') }}" class="header_login_button header_login_button_auth">{{ Auth::user()->first_name }}</a>
+            <form action="{{ route('logout') }}" method="POST" class="header_logout_form">
                 @csrf
-                <button type="submit" class="header_registration_button" style="background: var(--color-graphite); border: none; cursor: pointer;">Выйти</button>
+                <button type="submit" class="header_registration_button header_logout_button">Выйти</button>
             </form>
         @else
             <a href="{{ route('login') }}" class="header_login_button">Войти</a>
@@ -112,7 +112,7 @@
                     <label class="calc_field_label" for="calc-weight">Вес посылки (кг)</label>
                     <input type="number" id="calc-weight" class="input_field" placeholder="Например, 1.5" step="0.1" value="1.5">
                 </div>
-                <a href="{{ route('price') }}" class="btn-primary" style="height: 52px;">Рассчитать</a>
+                <a href="{{ route('price') }}" class="btn-primary preview_section_button">Рассчитать</a>
             </form>
         </section>
 
@@ -131,7 +131,7 @@
                         <span class="country_tag badge-accent">Безналоговый склад</span>
                     </div>
                     <h3 class="country_name">США (Делавэр)</h3>
-                    <p style="color: var(--color-text-secondary); font-size: 14px;">Wilmington, Delaware. Покупки на Amazon, eBay, Nike, Apple без налога штата.</p>
+                    <p class="countries_section_text">Wilmington, Delaware. Покупки на Amazon, eBay, Nike, Apple без налога штата.</p>
                     <div class="country_specs">
                         <div class="country_spec_row">
                             <span class="country_spec_label">Срок доставки:</span>
@@ -146,7 +146,7 @@
                             <span class="country_spec_val">Да (+10%)</span>
                         </div>
                     </div>
-                    <a href="{{ route('warehouses') }}" class="btn-outline" style="height: 44px; font-size: 14px; margin-top: 10px;">Посмотреть адрес</a>
+                    <a href="{{ route('warehouses') }}" class="btn-outline countries_section_button">Посмотреть адрес</a>
                 </div>
 
                 <div class="country_card">
@@ -155,7 +155,7 @@
                         <span class="country_tag">Хаб электроники</span>
                     </div>
                     <h3 class="country_name">Китай (Гуанчжоу)</h3>
-                    <p style="color: var(--color-text-secondary); font-size: 14px;">Baiyun District, Guangzhou. Заказы с Taobao, 1688, Poizon и прямых фабрик.</p>
+                    <p class="countries_section_text">Baiyun District, Guangzhou. Заказы с Taobao, 1688, Poizon и прямых фабрик.</p>
                     <div class="country_specs">
                         <div class="country_spec_row">
                             <span class="country_spec_label">Срок доставки:</span>
@@ -170,7 +170,7 @@
                             <span class="country_spec_val">Да</span>
                         </div>
                     </div>
-                    <a href="{{ route('warehouses') }}" class="btn-outline" style="height: 44px; font-size: 14px; margin-top: 10px;">Посмотреть адрес</a>
+                    <a href="{{ route('warehouses') }}" class="btn-outline countries_section_button">Посмотреть адрес</a>
                 </div>
 
                 <div class="country_card">
@@ -179,7 +179,7 @@
                         <span class="country_tag">Аюрведа и текстиль</span>
                     </div>
                     <h3 class="country_name">Индия (Мумбаи)</h3>
-                    <p style="color: var(--color-text-secondary); font-size: 14px;">Maharashtra, Mumbai. Натуральная косметика, одежда, оригинальные специи.</p>
+                    <p class="countries_section_text">Maharashtra, Mumbai. Натуральная косметика, одежда, оригинальные специи.</p>
                     <div class="country_specs">
                         <div class="country_spec_row">
                             <span class="country_spec_label">Срок доставки:</span>
@@ -194,7 +194,7 @@
                             <span class="country_spec_val">Включена</span>
                         </div>
                     </div>
-                    <a href="{{ route('warehouses') }}" class="btn-outline" style="height: 44px; font-size: 14px; margin-top: 10px;">Посмотреть адрес</a>
+                    <a href="{{ route('warehouses') }}" class="btn-outline countries_section_button">Посмотреть адрес</a>
                 </div>
             </div>
         </section>
@@ -202,7 +202,7 @@
 
     <section class="advantages_section">
         <div class="page_container">
-            <div class="section_header" style="margin-bottom: 40px;">
+            <div class="section_header advantages_section_header">
                 <span class="section_subtitle">Наши преимущества</span>
                 <h2 class="section_title">Шопинг без границ и рисков</h2>
             </div>
@@ -366,7 +366,7 @@
                 <h2 class="promo_title">Готовы начать шопинг без границ?</h2>
                 <p class="promo_desc">Создайте бесплатный аккаунт и получите адреса зарубежных складов уже через минуту.</p>
             </div>
-            <a href="{{ route('register') }}" class="order-button" style="white-space: nowrap;">Зарегистрироваться</a>
+            <a href="{{ route('register') }}" class="order-button promo_section_button">Зарегистрироваться</a>
         </section>
     </div>
 </main>
@@ -407,7 +407,7 @@
                 <p class="footer_hotline-text">Служба заботы о клиентах:</p>
                 <p class="footer_phone">+7 (800) 555-35-35</p>
                 <p class="footer_schedule">Ежедневно с 7:00 до 21:00 (МСК)</p>
-                <a href="{{ route('order') }}" class="header_registration_button" style="margin-top: 8px;">Оставить заявку</a>
+                <a href="{{ route('order') }}" class="header_registration_button footer_registration_button">Оставить заявку</a>
             </div>
         </div>
 

@@ -19,7 +19,7 @@
     </header>
 
     <main class="auth_main">
-        <div class="auth_card" style="max-width: 520px;">
+        <div class="auth_card auth_card_registration">
             <div class="auth_title_box">
                 <h1 class="auth_title">Создание аккаунта</h1>
                 <p class="auth_subtitle">Получите адреса в США, Китае и Индии бесплатно</p>
@@ -28,7 +28,7 @@
             <form class="auth_form" action="{{ route('register.perform') }}" method="POST">
                 @csrf
                 @if ($errors->any())
-                    <div style="color: #ff4d4f; font-size: 14px; margin-bottom: 15px;">
+                    <div class="auth_error">
                         @foreach ($errors->all() as $error)
                             <p>{{ $error }}</p>
                         @endforeach
@@ -38,7 +38,7 @@
                     <label class="form_label" for="reg-name">Имя</label>
                     <input name="first_name" type="text" id="reg-name" class="input_field" placeholder="Иван" value="{{ old('first_name') }}" required>
                     @error('first_name')
-                        <p style="color: #ff4d4f; font-size: 12px; margin-top: 6px;">{{ $message }}</p>
+                        <p class="auth_error_text">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -46,7 +46,7 @@
                     <label class="form_label" for="reg-email">Электронная почта</label>
                     <input name="email" type="email" id="reg-email" class="input_field" placeholder="name@example.com" value="{{ old('email') }}" required>
                     @error('email')
-                        <p style="color: #ff4d4f; font-size: 12px; margin-top: 6px;">{{ $message }}</p>
+                        <p class="auth_error_text">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -54,7 +54,7 @@
                     <label class="form_label" for="reg-phone">Номер телефона</label>
                     <input name="phone" type="tel" id="reg-phone" class="input_field" placeholder="79990000000" maxlength="11" pattern="[78][0-9]{10}" title="11 цифр, начиная с 7 или 8" value="{{ old('phone') }}" required>
                     @error('phone')
-                        <p style="color: #ff4d4f; font-size: 12px; margin-top: 6px;">{{ $message }}</p>
+                        <p class="auth_error_text">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -62,16 +62,16 @@
                     <label class="form_label" for="reg-password">Придумайте пароль</label>
                     <input name="password" type="password" id="reg-password" class="input_field" placeholder="Минимум 8 символов, буквы и цифры" minlength="8" pattern="(?=.*[A-Za-zА-Яа-яЁё]).*(?=.*\d).{8,}" title="Минимум 8 символов, должен содержать буквы и цифры" required>
                     @error('password')
-                        <p style="color: #ff4d4f; font-size: 12px; margin-top: 6px;">{{ $message }}</p>
+                        <p class="auth_error_text">{{ $message }}</p>
                     @enderror
                 </div>
 
                 <label class="checkbox_label">
                     <input type="checkbox" required checked>
-                    <span>Я согласен с <a href="{{ route('faq') }}" style="color: var(--color-accent);">правилами сервиса</a> и обработкой персональных данных</span>
+                    <span>Я согласен с <a href="{{ route('faq') }}" class="auth_switch_link">правилами сервиса</a> и обработкой персональных данных</span>
                 </label>
 
-                <button type="submit" class="btn-primary" style="width: 100%; height: 52px; font-size: 16px;">Зарегистрироваться</button>
+                <button type="submit" class="btn-primary auth_form_button">Зарегистрироваться</button>
             </form>
 
             <div class="divider_row">

@@ -27,10 +27,10 @@
 
     <div class="header_auth_block">
         @auth
-            <a href="{{ route('profile') }}" class="header_login_button" style="background: var(--color-bg-surface); font-weight: bold;">{{ Auth::user()->first_name }}</a>
-            <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+            <a href="{{ route('profile') }}" class="header_login_button header_login_button_auth">{{ Auth::user()->first_name }}</a>
+            <form action="{{ route('logout') }}" method="POST" class="header_logout_form">
                 @csrf
-                <button type="submit" class="header_registration_button" style="background: var(--color-graphite); border: none; cursor: pointer;">Выйти</button>
+                <button type="submit" class="header_registration_button header_logout_button">Выйти</button>
             </form>
         @else
             <a href="{{ route('login') }}" class="header_login_button">Войти</a>
@@ -44,10 +44,10 @@
 
 <main>
     <section class="warehouses_header_section">
-        <div class="page_container" style="text-align: center;">
-            <span class="badge badge-accent" style="margin-bottom: 12px;">Собственная логистическая сеть</span>
-            <h1 class="hero_title" style="font-size: 38px; margin-bottom: 12px;">Адреса зарубежных складов MultiTrans</h1>
-            <p style="color: var(--color-text-secondary); max-width: 680px; margin: 0 auto;">
+        <div class="page_container warehouses_section_header_container">
+            <span class="badge badge-accent warehouses_section_badge">Собственная логистическая сеть</span>
+            <h1 class="hero_title warehouses_section_title">Адреса зарубежных складов MultiTrans</h1>
+            <p class="warehouses_section_subtitle">
                 Используйте персональные адреса наших хабов в США, Китае и Индии для оформления покупок в онлайн-магазинах по всему миру.
             </p>
         </div>
@@ -56,8 +56,8 @@
     <div class="page_container">
         <div class="suite_id_card">
             <div>
-                <h3 style="font-size: 18px; font-family: var(--font-bold), sans-serif; margin-bottom: 6px;">Ваш персональный номер ячейки (Suite ID):</h3>
-                <p style="font-size: 13px; color: var(--color-text-muted); max-width: 650px;">
+                <h3 class="warehouses_section_suite_title">Ваш персональный номер ячейки (Suite ID):</h3>
+                <p class="warehouses_section_suite_text">
                     Обязательно указывайте номер ячейки во второй строке адреса (Address Line 2 или Apt/Ste). По нему сотрудники распознают посылку и внесут в личный кабинет.
                 </p>
             </div>
@@ -289,33 +289,33 @@
 
     <section class="guide_section">
         <div class="page_container">
-            <div style="text-align: center; max-width: 700px; margin: 0 auto;">
-                <span class="badge badge-accent" style="margin-bottom: 12px;">Пошаговая инструкция</span>
-                <h2 style="font-size: 32px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite); margin-bottom: 12px;">Как заполнить адрес в магазине</h2>
-                <p style="color: var(--color-text-secondary); font-size: 15px;">Простой 3-шаговый алгоритм для покупок в любых зарубежных магазинах.</p>
+            <div class="warehouses_section_guide_header">
+                <span class="badge badge-accent warehouses_section_guide_badge">Пошаговая инструкция</span>
+                <h2 class="warehouses_section_guide_header_title">Как заполнить адрес в магазине</h2>
+                <p class="warehouses_section_guide_header_text">Простой 3-шаговый алгоритм для покупок в любых зарубежных магазинах.</p>
             </div>
 
             <div class="guide_grid">
                 <div class="guide_card">
                     <div class="guide_num">1</div>
-                    <h3 style="font-size: 16px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite); margin-bottom: 8px;">Выберите товар</h3>
-                    <p style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.5;">
+                    <h3 class="warehouses_section_guide_card_title">Выберите товар</h3>
+                    <p class="warehouses_section_guide_card_text">
                         Добавьте нужные позиции в корзину на зарубежном сайте и перейдите на страницу оформления заказа.
                     </p>
                 </div>
 
                 <div class="guide_card">
                     <div class="guide_num">2</div>
-                    <h3 style="font-size: 16px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite); margin-bottom: 8px;">Укажите Suite ID</h3>
-                    <p style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.5;">
+                    <h3 class="warehouses_section_guide_card_title">Укажите Suite ID</h3>
+                    <p class="warehouses_section_guide_card_text">
                         Обязательно добавьте ваш Suite ID во вторую строку адреса (Apt/Suite) или рядом с фамилией.
                     </p>
                 </div>
 
                 <div class="guide_card">
                     <div class="guide_num">3</div>
-                    <h3 style="font-size: 16px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite); margin-bottom: 8px;">Ожидайте трек</h3>
-                    <p style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.5;">
+                    <h3 class="warehouses_section_guide_card_title">Ожидайте трек</h3>
+                    <p class="warehouses_section_guide_card_text">
                         После отправки магазином ожидайте поступления посылки на зарубежный склад MultiTrans.
                     </p>
                 </div>
@@ -323,15 +323,15 @@
         </div>
     </section>
 
-    <div class="page_container" style="margin-bottom: 80px;">
-        <div class="card" style="display: flex; justify-content: space-between; align-items: center; gap: 32px; background: var(--color-bg-subtle); border-left: 4px solid var(--color-accent); flex-wrap: wrap; padding: 28px;">
+    <div class="page_container warehouses_section_bottom">
+        <div class="card warehouses_section_action">
             <div>
-                <h3 style="font-size: 18px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite); margin-bottom: 6px;">Что запрещено доставлять?</h3>
-                <p style="font-size: 14px; color: var(--color-text-secondary); max-width: 760px;">
+                <h3 class="warehouses_section_action_title">Что запрещено доставлять?</h3>
+                <p class="warehouses_section_action_text">
                     Ознакомьтесь с актуальным списком ограничений: аккумуляторы высокой ёмкости, оружие, аэрозоли под давлением, скоропортящиеся продукты.
                 </p>
             </div>
-            <a href="{{ route('order') }}" class="btn-outline" style="height: 46px; font-size: 14px; padding: 0 20px;">Оформить выкуп товара →</a>
+            <a href="{{ route('order') }}" class="btn-outline warehouses_section_action_button">Оформить выкуп товара →</a>
         </div>
     </div>
 </main>

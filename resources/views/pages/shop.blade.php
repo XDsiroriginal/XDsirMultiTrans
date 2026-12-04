@@ -27,10 +27,10 @@
 
         <div class="header_auth_block">
         @auth
-            <a href="{{ route('profile') }}" class="header_login_button" style="background: var(--color-bg-surface); font-weight: bold;">{{ Auth::user()->first_name }}</a>
-            <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+            <a href="{{ route('profile') }}" class="header_login_button header_login_button_auth">{{ Auth::user()->first_name }}</a>
+            <form action="{{ route('logout') }}" method="POST" class="header_logout_form">
                 @csrf
-                <button type="submit" class="header_registration_button" style="background: var(--color-graphite); border: none; cursor: pointer;">Выйти</button>
+                <button type="submit" class="header_registration_button header_logout_button">Выйти</button>
             </form>
         @else
             <a href="{{ route('login') }}" class="header_login_button">Войти</a>

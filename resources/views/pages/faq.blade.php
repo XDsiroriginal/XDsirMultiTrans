@@ -27,10 +27,10 @@
 
         <div class="header_auth_block">
         @auth
-            <a href="{{ route('profile') }}" class="header_login_button" style="background: var(--color-bg-surface); font-weight: bold;">{{ Auth::user()->first_name }}</a>
-            <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+            <a href="{{ route('profile') }}" class="header_login_button header_login_button_auth">{{ Auth::user()->first_name }}</a>
+            <form action="{{ route('logout') }}" method="POST" class="header_logout_form">
                 @csrf
-                <button type="submit" class="header_registration_button" style="background: var(--color-graphite); border: none; cursor: pointer;">Выйти</button>
+                <button type="submit" class="header_registration_button header_logout_button">Выйти</button>
             </form>
         @else
             <a href="{{ route('login') }}" class="header_login_button">Войти</a>
@@ -45,10 +45,10 @@
 <main>
 
     <section class="faq_header_section">
-        <div style="max-width: 1440px; margin: 0 auto; padding: 0 40px; text-align: center;">
-            <span class="badge badge-accent" style="margin-bottom: 12px;">Справочный центр</span>
-            <h1 class="hero_title" style="font-size: 38px; margin-bottom: 12px;">Часто задаваемые вопросы</h1>
-            <p style="color: var(--color-text-secondary); max-width: 640px; margin: 0 auto;">
+        <div class="faq_section_header_container">
+            <span class="badge badge-accent faq_section_badge">Справочный центр</span>
+            <h1 class="hero_title faq_section_title">Часто задаваемые вопросы</h1>
+            <p class="faq_section_subtitle">
                 Собрали ответы на самые важные вопросы о покупках за рубежом, таможенных лимитах, оплате картами банков РФ и складских услугах.
             </p>
 
@@ -61,7 +61,7 @@
         </div>
     </section>
 
-    <div style="max-width: 1440px; margin: 0 auto; padding: 0 40px;">
+    <div class="faq_section_container">
         <div class="faq_nav_pills">
             <span class="faq_pill active" onclick="setCategory('all', this)">Все вопросы</span>
             <span class="faq_pill" onclick="setCategory('customs', this)">Таможня и пошлины</span>
@@ -96,7 +96,7 @@
             </div>
             <div class="faq_answer">
                 <p>
-                    Для этого у нас работает услуга <a href="{{ route('order') }}" style="color: var(--color-accent); font-weight: bold;">«Выкуп товаров»</a>. Вам не нужно оформлять зарубежные банковские карты:
+                    Для этого у нас работает услуга <a href="{{ route('order') }}" class="faq_section_link">«Выкуп товаров»</a>. Вам не нужно оформлять зарубежные банковские карты:
                 </p>
                 <ul>
                     <li>Вы копируете ссылку на товар из любого интернет-магазина (Nike, Amazon, Taobao, eBay, ASOS).</li>
@@ -119,7 +119,7 @@
                     <li><strong>Китай (Гуанчжоу) → Москва:</strong> 6–10 рабочих дней.</li>
                     <li><strong>Индия (Мумбаи) → Москва:</strong> 10–16 рабочих дней.</li>
                 </ul>
-                <p>Доставка в регионы России осуществляется курьерскими службами СДЭК и Boxberry (+2–5 дней). Текущий статус всегда доступен на странице <a href="{{ route('tracking') }}" style="color: var(--color-accent); font-weight: bold;">«Трекинг»</a>.</p>
+                <p>Доставка в регионы России осуществляется курьерскими службами СДЭК и Boxberry (+2–5 дней). Текущий статус всегда доступен на странице <a href="{{ route('tracking') }}" class="faq_section_link">«Трекинг»</a>.</p>
             </div>
         </div>
 
@@ -186,14 +186,14 @@
 
         <div class="faq_support_card">
             <div>
-                <h3 style="font-size: 22px; font-family: var(--font-bold), sans-serif; margin-bottom: 8px;">Не нашли ответ на свой вопрос?</h3>
-                <p style="font-size: 14px; color: var(--color-text-muted); max-width: 540px;">
+                <h3 class="faq_section_support_title">Не нашли ответ на свой вопрос?</h3>
+                <p class="faq_section_support_text">
                     Служба заботы о клиентах MultiTrans отвечает ежедневно с 7:00 до 21:00 по московскому времени.
                 </p>
             </div>
-            <div style="display: flex; gap: 16px; flex-wrap: wrap;">
-                <a href="#" class="btn-primary" style="height: 48px; font-size: 14px; padding: 0 24px;">Написать в MAX</a>
-                <a href="tel:+78005553535" class="btn-outline-white" style="height: 48px; font-size: 14px; padding: 0 24px;">+7 (800) 555-35-35</a>
+            <div class="faq_section_support_actions">
+                <a href="#" class="btn-primary faq_section_support_button">Написать в MAX</a>
+                <a href="tel:+78005553535" class="btn-outline-white faq_section_support_button_outline">+7 (800) 555-35-35</a>
             </div>
         </div>
     </div>

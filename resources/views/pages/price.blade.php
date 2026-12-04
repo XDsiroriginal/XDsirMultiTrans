@@ -27,10 +27,10 @@
 
     <div class="header_auth_block">
         @auth
-            <a href="{{ route('profile') }}" class="header_login_button" style="background: var(--color-bg-surface); font-weight: bold;">{{ Auth::user()->first_name }}</a>
-            <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+            <a href="{{ route('profile') }}" class="header_login_button header_login_button_auth">{{ Auth::user()->first_name }}</a>
+            <form action="{{ route('logout') }}" method="POST" class="header_logout_form">
                 @csrf
-                <button type="submit" class="header_registration_button" style="background: var(--color-graphite); border: none; cursor: pointer;">Выйти</button>
+                <button type="submit" class="header_registration_button header_logout_button">Выйти</button>
             </form>
         @else
             <a href="{{ route('login') }}" class="header_login_button">Войти</a>
@@ -44,17 +44,17 @@
 
 <main>
     <div class="page_header_banner">
-        <div class="page_container" style="text-align: center; padding: 60px 0 30px;">
-            <span class="badge badge-accent" style="margin-bottom: 12px;">Прозрачные цены</span>
-            <h1 class="hero_title" style="font-size: 38px; margin-bottom: 12px;">Тарифы и калькулятор доставки</h1>
-            <p style="color: var(--color-text-secondary); max-width: 600px; margin: 0 auto;">Точный расчет стоимости авиадоставки из США, Китая и Индии без скрытых комиссий.</p>
+        <div class="page_container price_section_header_container">
+            <span class="badge badge-accent price_section_badge">Прозрачные цены</span>
+            <h1 class="hero_title price_section_title">Тарифы и калькулятор доставки</h1>
+            <p class="price_section_subtitle">Точный расчет стоимости авиадоставки из США, Китая и Индии без скрытых комиссий.</p>
         </div>
     </div>
 
     <div class="page_container">
         <section class="calc_container">
             <div class="calc_box">
-                <h2 style="font-size: 22px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite);">Параметры отправления</h2>
+                <h2 class="price_section_calc_title">Параметры отправления</h2>
 
                 <div class="calc_tabs">
                     <button type="button" class="calc_tab_btn active" id="tab-us" onclick="selectCountry('us')">
@@ -70,7 +70,7 @@
 
                 <div class="form_group">
                     <label class="form_label" for="ship-city">Город доставки в России</label>
-                    <select id="ship-city" class="input_field" style="cursor: pointer;" onchange="calculate()">
+                    <select id="ship-city" class="input_field price_section_select" onchange="calculate()">
                         <option value="0" selected>Москва</option>
                         <option value="50">Санкт-Петербург (+50 ₽)</option>
                         <option value="150">Екатеринбург (+150 ₽)</option>
@@ -82,26 +82,26 @@
                     </select>
                 </div>
 
-                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                <div class="price_section_calc_row">
                     <div class="form_group">
                         <label class="form_label" for="ship-weight">Вес посылки (кг)</label>
                         <input type="number" id="ship-weight" class="input_field" value="1.5" min="0.1" max="31" step="0.1" oninput="calculate()">
                     </div>
                     <div class="form_group">
                         <label class="form_label" for="ship-speed">Скорость доставки</label>
-                        <select id="ship-speed" class="input_field" style="cursor: pointer;" onchange="calculate()">
+                        <select id="ship-speed" class="input_field price_section_select" onchange="calculate()">
                             <option value="standard" selected>Стандартная авиа</option>
                             <option value="express">Экспресс авиа</option>
                         </select>
                     </div>
                 </div>
 
-                <div style="display: flex; gap: 20px; padding: 12px 0; flex-wrap: wrap;">
-                    <label class="radio_label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                <div class="price_section_options_row">
+                    <label class="radio_label price_section_option">
                         <input type="checkbox" id="opt-insurance" checked onchange="calculate()">
                         <span>Страховка посылки</span>
                     </label>
-                    <label class="radio_label" style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                    <label class="radio_label price_section_option">
                         <input type="checkbox" id="opt-photo" checked onchange="calculate()">
                         <span>Фотоотчет при приемке (+150 ₽)</span>
                     </label>
@@ -110,33 +110,33 @@
 
             <div class="calc_result_card">
                 <div>
-                    <span class="badge" style="background: rgba(255,255,255,0.15); color: #FFF; margin-bottom: 20px;">Предварительный расчет</span>
-                    <p style="font-size: 14px; color: var(--color-text-muted); margin-bottom: 8px;">Ориентировочная стоимость доставки:</p>
+                    <span class="badge price_section_result_badge">Предварительный расчет</span>
+                    <p class="price_section_result_text">Ориентировочная стоимость доставки:</p>
                     <p class="calc_price_val" id="res-price">2 450 <span>₽</span></p>
-                    <p style="font-size: 14px; color: var(--color-text-muted); margin-top: 6px;" id="res-sub">≈ $24.50 • Срок: 12-14 дней</p>
+                    <p id="res-sub" class="price_section_result_note">≈ $24.50 • Срок: 12-14 дней</p>
                 </div>
 
-                <div style="border-top: 1px solid rgba(255,255,255,0.15); padding-top: 20px; display: flex; flex-direction: column; gap: 8px; font-size: 14px; color: var(--color-text-muted);">
-                    <div style="display: flex; justify-content: space-between;">
+                <div class="price_section_result">
+                    <div class="price_section_result_row">
                         <span>Расчетный вес:</span>
-                        <strong style="color: #FFF;" id="res-weight">1.5 кг</strong>
+                        <strong id="res-weight" class="price_section_result_value">1.5 кг</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between;">
+                    <div class="price_section_result_row">
                         <span>Хранение на складе:</span>
-                        <strong style="color: #FFF;">Бесплатно (до 45 дней)</strong>
+                        <strong class="price_section_result_value">Бесплатно (до 45 дней)</strong>
                     </div>
-                    <div style="display: flex; justify-content: space-between;">
+                    <div class="price_section_result_row">
                         <span>Таможенное оформление:</span>
-                        <strong style="color: #FFF;">Включено</strong>
+                        <strong class="price_section_result_value">Включено</strong>
                     </div>
                 </div>
 
-                <a href="{{ route('order') }}" class="order-button" style="width: 100%; height: 52px; font-size: 16px;">Перейти к оформлению</a>
+                <a href="{{ route('order') }}" class="order-button price_section_result_button">Перейти к оформлению</a>
             </div>
         </section>
 
         <section class="rates_table_section">
-            <div class="section_header" style="margin-bottom: 32px;">
+            <div class="section_header price_section_header">
                 <span class="section_subtitle">Сетка тарифов</span>
                 <h2 class="section_title">Сравнение по странам</h2>
             </div>
@@ -177,8 +177,8 @@
             </table>
         </section>
 
-        <section style="margin-bottom: 80px;">
-            <div class="section_header" style="margin-bottom: 40px;">
+        <section class="price_section_spacing">
+            <div class="section_header price_section_header_large">
                 <span class="section_subtitle">Складские опции</span>
                 <h2 class="section_title">Дополнительные услуги</h2>
             </div>

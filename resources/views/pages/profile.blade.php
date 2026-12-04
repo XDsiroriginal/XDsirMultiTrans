@@ -26,10 +26,10 @@
     </nav>
 
     <div class="header_auth_block">
-        <a href="{{ route('profile') }}" class="header_login_button active" style="background: var(--color-bg-surface); font-weight: bold;">{{ Auth::user()->first_name }}</a>
-        <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+        <a href="{{ route('profile') }}" class="header_login_button header_login_button_auth active">{{ Auth::user()->first_name }}</a>
+        <form action="{{ route('logout') }}" method="POST" class="header_logout_form">
             @csrf
-            <button type="submit" class="header_registration_button" style="background: var(--color-graphite); border: none; cursor: pointer;">Выйти</button>
+            <button type="submit" class="header_registration_button header_logout_button">Выйти</button>
         </form>
         <div class="burger">
             <img src="{{ asset('img/burger.png') }}" alt="Меню">
@@ -41,19 +41,19 @@
     <div class="page_container">
 
         @if (session('success'))
-            <div class="card" style="background: #E8F5E9; border: 1px solid #C8E6C9; padding: 16px 20px; margin-bottom: 24px; border-radius: var(--radius-md); color: #2E7D32; font-size: 14px;">
+            <div class="card profile_alert_success">
                 {{ session('success') }}
             </div>
         @endif
 
         @if (session('error'))
-            <div class="card" style="background: #FFEBEE; border: 1px solid #FFCDD2; padding: 16px 20px; margin-bottom: 24px; border-radius: var(--radius-md); color: #C62828; font-size: 14px;">
+            <div class="card profile_alert_error">
                 {{ session('error') }}
             </div>
         @endif
 
         @if ($errors->any())
-            <div class="card" style="background: #FFEBEE; border: 1px solid #FFCDD2; padding: 16px 20px; margin-bottom: 24px; border-radius: var(--radius-md); color: #C62828; font-size: 14px;">
+            <div class="card profile_alert_error">
                 @foreach ($errors->all() as $error)
                     <div>{{ $error }}</div>
                 @endforeach
@@ -92,19 +92,19 @@
         @endphp
 
         @if ($needsTopup)
-            <div class="card" style="background: #FFF8E1; border: 1px solid #FFE082; padding: 22px 28px; margin-bottom: 24px; border-radius: var(--radius-md); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
-                <div style="display: flex; align-items: center; gap: 16px;">
-                    <div style="width: 44px; height: 44px; border-radius: 50%; background: #FFD54F; color: #5D4037; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <div class="card profile_alert_warning">
+                <div class="profile_alert_warning_content">
+                    <div class="profile_alert_warning_icon">
                         <img src="{{ asset('img/icon-warning.svg') }}" alt="" width="22" height="22">
                     </div>
                     <div>
-                        <h4 style="font-size: 15px; font-family: var(--font-bold), sans-serif; color: #5D4037; margin-bottom: 4px;">Пополните баланс для начала работы по заказам</h4>
-                        <p style="font-size: 13px; color: #795548; line-height: 1.5; margin: 0;">
-                            Для выкупа товаров по вашим заявкам необходимо <strong>{{ number_format($pendingTotal, 2, '.', ' ') }} ₽</strong>. Не хватает: <strong style="color: #D32F2F;">{{ number_format($shortage, 2, '.', ' ') }} ₽</strong> (текущий баланс: {{ number_format($currentMoney, 2, '.', ' ') }} ₽). Пополните счёт, чтобы менеджер приступил к выкупу.
+                        <h4 class="profile_alert_warning_title">Пополните баланс для начала работы по заказам</h4>
+                        <p class="profile_alert_warning_text">
+                            Для выкупа товаров по вашим заявкам необходимо <strong>{{ number_format($pendingTotal, 2, '.', ' ') }} ₽</strong>. Не хватает: <strong class="profile_alert_warning_strong">{{ number_format($shortage, 2, '.', ' ') }} ₽</strong> (текущий баланс: {{ number_format($currentMoney, 2, '.', ' ') }} ₽). Пополните счёт, чтобы менеджер приступил к выкупу.
                         </p>
                     </div>
                 </div>
-                <button type="button" class="btn-primary" style="height: 44px; padding: 0 22px; font-size: 13px; white-space: nowrap;" onclick="document.getElementById('topup-modal').style.display = 'flex'; document.getElementById('topup-amount').value = {{ ceil($shortage) }};">
+                <button type="button" class="btn-primary profile_alert_warning_button" onclick="document.getElementById('topup-modal').style.display = 'flex'; document.getElementById('topup-amount').value = {{ ceil($shortage) }};">
                     + Пополнить на {{ number_format($shortage, 2, '.', ' ') }} ₽
                 </button>
             </div>
@@ -116,7 +116,7 @@
                 <span class="stat_metric_title">Ожидают выкупа</span>
             </div>
             <div class="stat_metric_card">
-                <span class="stat_metric_num" style="color: var(--color-accent);">{{ $orders->where('status', 'purchased')->count() }}</span>
+                <span class="stat_metric_num profile_section_stat_accent">{{ $orders->where('status', 'purchased')->count() }}</span>
                 <span class="stat_metric_title">Выкуплено</span>
             </div>
             <div class="stat_metric_card">
@@ -184,9 +184,9 @@
                                     <a href="{{ route('tracking', ['query' => 1000 + $order->id]) }}" class="parcel_btn parcel_btn_primary">Трекинг</a>
                                     <a href="{{ $order->product_url }}" target="_blank" rel="noopener noreferrer" class="parcel_btn parcel_btn_outline">Товар ↗</a>
                                     @if ($order->status === 'pending')
-                                        <form action="{{ route('order.cancel', $order) }}" method="POST" style="display: inline;" onsubmit="return confirm('Отменить заказ #{{ 1000 + $order->id }}?');">
+                                        <form action="{{ route('order.cancel', $order) }}" method="POST" onsubmit="return confirm('Отменить заказ #{{ 1000 + $order->id }}?');" class="profile_parcel_form">
                                             @csrf
-                                            <button type="submit" class="parcel_btn parcel_btn_outline" style="color: #C62828; border-color: #FFCDD2; cursor: pointer;">Отменить</button>
+                                            <button type="submit" class="parcel_btn parcel_btn_outline profile_parcel_cancel">Отменить</button>
                                         </form>
                                     @endif
                                 </div>
@@ -246,91 +246,91 @@
             </div>
 
             <div class="warehouse_addresses_sidebar">
-                <div style="display: flex; justify-content: space-between; align-items: center;">
-                    <h3 style="font-size: 18px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite);">Ваши склады</h3>
-                    <a href="{{ route('warehouses') }}" style="font-size: 13px; color: var(--color-accent); font-family: var(--font-semibold), sans-serif;">Все склады →</a>
+                <div class="profile_section_row">
+                    <h3 class="profile_section_title">Ваши склады</h3>
+                    <a href="{{ route('warehouses') }}" class="profile_section_link">Все склады →</a>
                 </div>
 
                 <div class="warehouse_mini_card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <strong style="font-size: 15px;"><img src="{{ asset('img/america-flag.png') }}" class="flag_icon_sm" alt="США"> США (Делавэр)</strong>
-                        <span class="badge-accent" style="font-size: 11px; padding: 2px 8px; border-radius: 4px;">0% tax</span>
+                    <div class="profile_section_row">
+                        <strong class="profile_section_value"><img src="{{ asset('img/america-flag.png') }}" class="flag_icon_sm" alt="США"> США (Делавэр)</strong>
+                        <span class="badge-accent profile_section_badge">0% tax</span>
                     </div>
-                    <p style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.5;">
+                    <p class="profile_section_text">
                         Full Name: {{ Auth::user()->first_name }} {{ Auth::user()->last_name }}<br>
                         Address: 1515 N DuPont Hwy, Suite #MT-{{ 10000 + Auth::user()->id }}<br>
                         City: New Castle, DE 19720<br>
                         Phone: +1 (302) 414-8890
                     </p>
-                    <a href="{{ route('warehouses') }}" class="btn-outline" style="height: 34px; font-size: 12px; padding: 0 14px; text-decoration: none; text-align: center; display: inline-flex; align-items: center; justify-content: center;">Все данные адреса</a>
+                    <a href="{{ route('warehouses') }}" class="btn-outline profile_section_button_small">Все данные адреса</a>
                 </div>
 
                 <div class="warehouse_mini_card">
-                    <div style="display: flex; justify-content: space-between; align-items: center;">
-                        <strong style="font-size: 15px;"><img src="{{ asset('img/china_price_flag.png') }}" class="flag_icon_sm" alt="Китай"> Китай (Гуанчжоу)</strong>
-                        <span class="badge" style="background: var(--color-bg-surface); font-size: 11px; padding: 2px 8px;">Guangzhou</span>
+                    <div class="profile_section_row">
+                        <strong class="profile_section_value"><img src="{{ asset('img/china_price_flag.png') }}" class="flag_icon_sm" alt="Китай"> Китай (Гуанчжоу)</strong>
+                        <span class="badge profile_section_badge_plain">Guangzhou</span>
                     </div>
-                    <p style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.5;">
+                    <p class="profile_section_text">
                         收件人: MultiTrans (MT-{{ 10000 + Auth::user()->id }}) {{ Auth::user()->first_name }}<br>
                         广东省 广州市 白云区 鹤龙街道鹤边路88号<br>
                         Postcode: 510440 • Tel: +86 138 2619 4482
                     </p>
-                    <a href="{{ route('warehouses') }}" class="btn-outline" style="height: 34px; font-size: 12px; padding: 0 14px; text-decoration: none; text-align: center; display: inline-flex; align-items: center; justify-content: center;">Все данные адреса</a>
+                    <a href="{{ route('warehouses') }}" class="btn-outline profile_section_button_small">Все данные адреса</a>
                 </div>
 
                 <div class="warehouse_mini_card">
-                    <strong style="font-size: 15px; display: block; margin-bottom: 14px;">Данные профиля</strong>
-                    <form action="{{ route('profile.update') }}" method="POST" style="display: flex; flex-direction: column; gap: 12px;">
+                    <strong class="profile_section_form_title">Данные профиля</strong>
+                    <form action="{{ route('profile.update') }}" method="POST" class="profile_section_form">
                         @csrf
                         <div>
-                            <label class="form_label" for="profile-first-name" style="font-size: 12px; margin-bottom: 4px; display: block;">Имя</label>
+                            <label class="form_label profile_section_form_label" for="profile-first-name">Имя</label>
                             <input type="text" name="first_name" id="profile-first-name" class="input_field" value="{{ old('first_name', Auth::user()->first_name) }}" required>
                         </div>
                         <div>
-                            <label class="form_label" for="profile-last-name" style="font-size: 12px; margin-bottom: 4px; display: block;">Фамилия</label>
+                            <label class="form_label profile_section_form_label" for="profile-last-name">Фамилия</label>
                             <input type="text" name="last_name" id="profile-last-name" class="input_field" value="{{ old('last_name', Auth::user()->last_name) }}">
                         </div>
                         <div>
-                            <label class="form_label" for="profile-email" style="font-size: 12px; margin-bottom: 4px; display: block;">Email</label>
+                            <label class="form_label profile_section_form_label" for="profile-email">Email</label>
                             <input type="email" name="email" id="profile-email" class="input_field" value="{{ old('email', Auth::user()->email) }}" required>
                         </div>
                         <div>
-                            <label class="form_label" for="profile-phone" style="font-size: 12px; margin-bottom: 4px; display: block;">Телефон</label>
+                            <label class="form_label profile_section_form_label" for="profile-phone">Телефон</label>
                             <input type="text" name="phone" id="profile-phone" class="input_field" value="{{ old('phone', Auth::user()->phone) }}" required>
                         </div>
                         <div>
-                            <label class="form_label" for="profile-adres" style="font-size: 12px; margin-bottom: 4px; display: block;">Адрес доставки</label>
+                            <label class="form_label profile_section_form_label" for="profile-adres">Адрес доставки</label>
                             <input type="text" name="adres" id="profile-adres" class="input_field" value="{{ old('adres', Auth::user()->adres) }}">
                         </div>
-                        <button type="submit" class="btn-primary" style="height: 42px; font-size: 13px;">Сохранить</button>
+                        <button type="submit" class="btn-primary profile_section_form_button">Сохранить</button>
                     </form>
                 </div>
 
                 <div class="warehouse_mini_card">
-                    <strong style="font-size: 15px; display: block; margin-bottom: 14px;">Смена пароля</strong>
-                    <form action="{{ route('profile.password') }}" method="POST" style="display: flex; flex-direction: column; gap: 12px;">
+                    <strong class="profile_section_form_title">Смена пароля</strong>
+                    <form action="{{ route('profile.password') }}" method="POST" class="profile_section_form">
                         @csrf
                         <div>
-                            <label class="form_label" for="current-password" style="font-size: 12px; margin-bottom: 4px; display: block;">Текущий пароль</label>
+                            <label class="form_label profile_section_form_label" for="current-password">Текущий пароль</label>
                             <input type="password" name="current_password" id="current-password" class="input_field" required>
                         </div>
                         <div>
-                            <label class="form_label" for="new-password" style="font-size: 12px; margin-bottom: 4px; display: block;">Новый пароль</label>
+                            <label class="form_label profile_section_form_label" for="new-password">Новый пароль</label>
                             <input type="password" name="password" id="new-password" class="input_field" minlength="8" pattern="(?=.*[A-Za-zА-Яа-яЁё]).*(?=.*\d).{8,}" title="Минимум 8 символов, должен содержать буквы и цифры" required>
-                            <p style="font-size: 12px; color: var(--color-text-secondary); margin-top: 4px;">Минимум 8 символов, буквы и цифры</p>
+                            <p class="profile_section_form_note">Минимум 8 символов, буквы и цифры</p>
                         </div>
                         <div>
-                            <label class="form_label" for="new-password-confirmation" style="font-size: 12px; margin-bottom: 4px; display: block;">Подтверждение пароля</label>
+                            <label class="form_label profile_section_form_label" for="new-password-confirmation">Подтверждение пароля</label>
                             <input type="password" name="password_confirmation" id="new-password-confirmation" class="input_field" minlength="8" required>
                         </div>
-                        <button type="submit" class="btn-outline" style="height: 42px; font-size: 13px;">Обновить пароль</button>
+                        <button type="submit" class="btn-outline profile_section_form_button_outline">Обновить пароль</button>
                     </form>
                 </div>
             </div>
         </section>
     </div>
 
-    <div id="topup-modal" class="modal_backdrop" style="display: none;" onclick="if(event.target === this) closeTopupModal();">
+    <div id="topup-modal" class="modal_backdrop profile_modal_backdrop" onclick="if(event.target === this) closeTopupModal();">
         <div class="modal_card">
             <div class="modal_header">
                 <h3 class="modal_title" id="topup-modal-title">Пополнение баланса</h3>
@@ -340,45 +340,45 @@
             <div id="topup-form-step">
                 <form id="topup-form" onsubmit="handleTopupSubmit(event)">
                     @csrf
-                    <div class="form_group" style="margin-bottom: 16px;">
+                    <div class="form_group profile_modal_form_group">
                         <label class="form_label" for="topup-amount">Сумма пополнения (₽)</label>
                         <input type="number" name="amount" id="topup-amount" class="input_field" value="1000" min="10" max="100000000" step="any" required>
                     </div>
-                    <div class="quick_amounts_row" style="margin-bottom: 20px;">
+                    <div class="quick_amounts_row profile_modal_quick_amounts">
                         <button type="button" class="chip_amount_btn" onclick="document.getElementById('topup-amount').value = 1000;">1 000 ₽</button>
                         <button type="button" class="chip_amount_btn" onclick="document.getElementById('topup-amount').value = 3000;">3 000 ₽</button>
                         <button type="button" class="chip_amount_btn" onclick="document.getElementById('topup-amount').value = 5000;">5 000 ₽</button>
                         <button type="button" class="chip_amount_btn" onclick="document.getElementById('topup-amount').value = 10000;">10 000 ₽</button>
                     </div>
-                    <div class="payment_method_box" style="margin-bottom: 24px;">
-                        <label class="radio_label" style="display: flex; align-items: center; gap: 8px; font-size: 14px; cursor: pointer;">
+                    <div class="payment_method_box profile_modal_payment_method">
+                        <label class="radio_label profile_modal_radio">
                             <input type="radio" name="method" value="sbp" checked>
                             <span>Система быстрых платежей (СБП 0%)</span>
                         </label>
                     </div>
-                    <button type="submit" id="topup-submit-btn" class="btn-primary" style="width: 100%; height: 50px; font-size: 15px;">Пополнить счёт</button>
+                    <button type="submit" id="topup-submit-btn" class="btn-primary profile_modal_submit">Пополнить счёт</button>
                 </form>
             </div>
 
-            <div id="topup-qr-step" style="display: none; text-align: center;">
-                <div style="margin-bottom: 12px;">
-                    <span style="font-size: 13px; color: var(--color-text-secondary);">К оплате:</span>
-                    <div id="qr-amount-val" style="font-size: 26px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite); margin-top: 4px;">0.00 ₽</div>
+            <div id="topup-qr-step" class="profile_modal_qr">
+                <div class="profile_modal_qr_amount">
+                    <span class="profile_modal_qr_label">К оплате:</span>
+                    <div id="qr-amount-val" class="profile_modal_qr_value">0.00 ₽</div>
                 </div>
 
-                <div style="background: #FFFFFF; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; display: inline-block; margin-bottom: 16px;">
-                    <img id="qr-image" src="" alt="QR-код оплаты" style="width: 210px; height: 210px; display: block;">
+                <div class="profile_modal_qr_box">
+                    <img id="qr-image" src="" alt="QR-код оплаты" class="profile_modal_qr_image">
                 </div>
 
-                <p style="font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; margin-bottom: 16px;">
+                <p class="profile_modal_qr_text">
                     Отсканируйте QR-код в мобильном приложении банка для завершения оплаты
                 </p>
 
-                <div style="display: flex; flex-direction: column; gap: 8px;">
-                    <a id="qr-test-link" href="#" target="_blank" class="btn-primary" style="display: flex; align-items: center; justify-content: center; height: 44px; text-decoration: none; font-size: 13px;">
+                <div class="profile_modal_qr_actions">
+                    <a id="qr-test-link" href="#" target="_blank" class="btn-primary profile_modal_qr_link">
                         Перейти к оплате
                     </a>
-                    <button type="button" class="btn-outline" style="height: 40px; font-size: 13px; border-radius: var(--radius-sm);" onclick="resetTopupModal()">
+                    <button type="button" class="btn-outline profile_modal_qr_reset" onclick="resetTopupModal()">
                         Выбрать другую сумму
                     </button>
                 </div>

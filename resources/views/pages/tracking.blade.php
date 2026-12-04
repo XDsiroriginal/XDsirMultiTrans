@@ -27,10 +27,10 @@
 
     <div class="header_auth_block">
         @auth
-            <a href="{{ route('profile') }}" class="header_login_button" style="background: var(--color-bg-surface); font-weight: bold;">{{ Auth::user()->first_name }}</a>
-            <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+            <a href="{{ route('profile') }}" class="header_login_button header_login_button_auth">{{ Auth::user()->first_name }}</a>
+            <form action="{{ route('logout') }}" method="POST" class="header_logout_form">
                 @csrf
-                <button type="submit" class="header_registration_button" style="background: var(--color-graphite); border: none; cursor: pointer;">Выйти</button>
+                <button type="submit" class="header_registration_button header_logout_button">Выйти</button>
             </form>
         @else
             <a href="{{ route('login') }}" class="header_login_button">Войти</a>
@@ -45,15 +45,15 @@
 <main>
     <section class="tracking_search_section">
         <div class="tracking_search_wrapper">
-            <span class="badge badge-accent" style="margin-bottom: 12px;">Живой трекинг посылок 24/7</span>
-            <h1 class="hero_title" style="font-size: 38px; margin-bottom: 12px;">Где сейчас ваша посылка?</h1>
-            <p style="color: var(--color-text-secondary); max-width: 600px; margin: 0 auto;">
+            <span class="badge badge-accent tracking_section_badge">Живой трекинг посылок 24/7</span>
+            <h1 class="hero_title tracking_section_title">Где сейчас ваша посылка?</h1>
+            <p class="tracking_section_subtitle">
                 Введите номер заказа (например, 1001) или международный трек-номер MultiTrans.
             </p>
 
             <form action="{{ route('tracking') }}" method="GET" class="tracking_search_form">
                 <input type="text" name="query" id="track-input" class="input_field" value="{{ $query }}" placeholder="Например: 1001 или MT1001US" required>
-                <button type="submit" class="btn-primary" style="height: 48px; padding: 0 28px; font-size: 15px;">Найти</button>
+                <button type="submit" class="btn-primary tracking_section_search_button">Найти</button>
             </form>
 
             @if ($userOrders->isNotEmpty())
@@ -80,11 +80,11 @@
                         </div>
                     </div>
 
-                    <div style="text-align: right;">
-                        <span class="badge badge-accent" style="font-size: 14px; padding: 8px 18px;">
+                    <div class="tracking_section_status_wrap">
+                        <span class="badge badge-accent tracking_section_status">
                             {{ $currentStage['status_title'] }}
                         </span>
-                        <div style="font-size: 13px; color: var(--color-text-secondary); margin-top: 6px;">
+                        <div class="tracking_section_status_text">
                             Дата оформления: <strong>{{ $order->created_at ? $order->created_at->format('d.m.Y H:i') : 'Сегодня' }}</strong>
                         </div>
                     </div>
@@ -109,7 +109,7 @@
                     </div>
                 </div>
 
-                <h3 style="font-size: 17px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite); margin-bottom: 8px;">Этапы выполнения</h3>
+                <h3 class="tracking_section_card_title">Этапы выполнения</h3>
                 <div class="tracking_steps_bar">
                     <div class="tracking_steps_bar_fill" style="width: {{ $currentStage['fill'] }};"></div>
 
@@ -144,7 +144,7 @@
                     </div>
                 </div>
 
-                <h3 style="font-size: 17px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite); margin-top: 36px; margin-bottom: 20px;">История отправления</h3>
+                <h3 class="tracking_section_history_title">История отправления</h3>
                 <div class="timeline_log">
                     <div class="timeline_entry highlight">
                         <div class="entry_date">{{ $order->created_at ? $order->created_at->format('d.m.Y H:i') : 'Сегодня' }}</div>
@@ -156,46 +156,46 @@
 
             <aside class="tracking_sidebar">
                 <div class="parcel_contents_card">
-                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                        <h3 style="font-size: 17px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite);">Товар в заказе</h3>
+                    <div class="tracking_section_history_header">
+                        <h3 class="tracking_section_history_header_title">Товар в заказе</h3>
                         <span class="badge badge-neutral">{{ $order->quantity }} шт.</span>
                     </div>
 
                     <div class="parcel_item">
-                        <div style="flex: 1;">
-                            <h4 style="font-size: 14px; font-weight: bold; color: var(--color-graphite);">{{ $order->product_name }}</h4>
-                            <p style="font-size: 12px; color: var(--color-text-secondary); margin-top: 4px;">{{ $order->price }} {{ $order->currency }}</p>
+                        <div class="tracking_section_parcel_info">
+                            <h4 class="tracking_section_parcel_title">{{ $order->product_name }}</h4>
+                            <p class="tracking_section_parcel_text">{{ $order->price }} {{ $order->currency }}</p>
                         </div>
-                        <div style="font-size: 14px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite);">
+                        <div class="tracking_section_parcel_price">
                             {{ number_format($order->rub_total, 2, '.', ' ') }} ₽
                         </div>
                     </div>
 
-                    <div style="margin-top: 24px; padding-top: 16px; border-top: var(--border-hairline);">
-                        <a href="{{ $order->product_url }}" target="_blank" rel="noopener noreferrer" class="btn-outline" style="height: 38px; width: 100%; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center;">
+                    <div class="tracking_section_history_footer">
+                        <a href="{{ $order->product_url }}" target="_blank" rel="noopener noreferrer" class="btn-outline tracking_section_history_link">
                             Открыть товар в магазине ↗
                         </a>
                     </div>
                 </div>
 
-                <div class="card" style="padding: 24px;">
-                    <h3 style="font-size: 16px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite); margin-bottom: 12px;">Получение в РФ</h3>
-                    <p style="font-size: 14px; color: var(--color-text-primary); font-weight: 600;">Пункты выдачи СДЭК / Boxberry</p>
-                    <p style="font-size: 12px; color: var(--color-text-secondary); margin-top: 4px;">После прибытия в РФ вам поступит СМС с кодом получения заказа.</p>
+                <div class="card tracking_section_info">
+                    <h3 class="tracking_section_info_title">Получение в РФ</h3>
+                    <p class="tracking_section_info_text">Пункты выдачи СДЭК / Boxberry</p>
+                    <p class="tracking_section_info_note">После прибытия в РФ вам поступит СМС с кодом получения заказа.</p>
                 </div>
             </aside>
         @elseif ($searched)
-            <div class="tracking_main_card" style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
-                <h3 style="font-size: 20px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite); margin-bottom: 10px;">Заказ не найден</h3>
-                <p style="font-size: 14px; color: var(--color-text-secondary); max-width: 500px; margin: 0 auto 24px;">
+            <div class="tracking_main_card tracking_section_empty">
+                <h3 class="tracking_section_empty_title">Заказ не найден</h3>
+                <p class="tracking_section_empty_text">
                     По запросу «{{ $query }}» отправление не найдено. Проверьте правильность введённого номера заказа или трек-номера.
                 </p>
-                <a href="{{ route('profile') }}" class="btn-primary" style="height: 44px; font-size: 14px; padding: 0 24px; display: inline-flex; align-items: center;">Перейти в личный кабинет</a>
+                <a href="{{ route('profile') }}" class="btn-primary tracking_section_empty_button">Перейти в личный кабинет</a>
             </div>
         @else
-            <div class="tracking_main_card" style="grid-column: 1 / -1; text-align: center; padding: 60px 20px;">
-                <h3 style="font-size: 20px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite); margin-bottom: 10px;">Введите номер отправления</h3>
-                <p style="font-size: 14px; color: var(--color-text-secondary); max-width: 500px; margin: 0 auto;">
+            <div class="tracking_main_card tracking_section_empty">
+                <h3 class="tracking_section_empty_title">Введите номер отправления</h3>
+                <p class="tracking_section_empty_text_last">
                     Укажите номер заказа из личного кабинета, чтобы узнать его статус и местонахождение.
                 </p>
             </div>

@@ -172,3 +172,66 @@
     flex-wrap: wrap;
     margin-top: 40px;
 }
+
+.faq_section_header_container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 40px;
+    text-align: center;
+}
+
+.faq_section_badge {
+    margin-bottom: 12px;
+}
+
+.faq_section_title {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.faq_section_subtitle {
+    color: var(--color-text-secondary);
+    max-width: 640px;
+    margin: 0 auto;
+}
+
+.faq_section_container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 40px;
+}
+
+.faq_section_link {
+    color: var(--color-accent);
+    font-weight: bold;
+}
+
+.faq_section_support_title {
+    font-size: 22px;
+    font-family: var(--font-bold), sans-serif;
+    margin-bottom: 8px;
+}
+
+.faq_section_support_text {
+    font-size: 14px;
+    color: var(--color-text-muted);
+    max-width: 540px;
+}
+
+.faq_section_support_actions {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.faq_section_support_button {
+    height: 48px;
+    font-size: 14px;
+    padding: 0 24px;
+}
+
+.faq_section_support_button_outline {
+    height: 48px;
+    font-size: 14px;
+    padding: 0 24px;
+}

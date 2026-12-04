@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/payment.css') }}">
     <title>Оплата завершена - MultiTrans</title>
 </head>
 <body>
@@ -25,48 +26,48 @@
     </nav>
 
     <div class="header_auth_block">
-        <a href="{{ route('profile') }}" class="header_login_button active" style="background: var(--color-bg-surface); font-weight: bold;">{{ Auth::user()->first_name ?? 'Личный кабинет' }}</a>
+        <a href="{{ route('profile') }}" class="header_login_button header_login_button_auth active">{{ Auth::user()->first_name ?? 'Личный кабинет' }}</a>
         <div class="burger">
             <img src="{{ asset('img/burger.png') }}" alt="Меню">
         </div>
     </div>
 </header>
 
-<main style="min-height: calc(100vh - 350px); display: flex; align-items: center; justify-content: center; padding: 60px 20px; background: var(--color-bg-subtle);">
-    <div class="card" style="max-width: 520px; width: 100%; text-align: center; padding: 48px 36px; border-radius: var(--radius-lg); box-shadow: var(--shadow-card);">
+<main class="payment_section_main">
+    <div class="card payment_section_card">
 
-        <div style="width: 72px; height: 72px; border-radius: 50%; background: rgba(46, 125, 50, 0.12); color: #2E7D32; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px;">
+        <div class="payment_section_icon">
             <img src="{{ asset('img/icon-check-green.svg') }}" alt="" width="36" height="36">
         </div>
 
-        <h1 style="font-size: 24px; font-family: var(--font-bold), sans-serif; color: var(--color-graphite); margin-bottom: 10px;">
+        <h1 class="payment_section_title">
             {{ $alreadyCompleted ? 'Платёж уже зачислен' : 'Оплата успешно завершена' }}
         </h1>
 
-        <p style="font-size: 14px; color: var(--color-text-secondary); line-height: 1.6; margin-bottom: 28px;">
+        <p class="payment_section_text">
             {{ $alreadyCompleted ? 'Средства по этому платежу уже были ранее начислены на ваш баланс.' : 'Средства успешно зачислены на ваш лицевой счёт в сервисе MultiTrans.' }}
         </p>
 
-        <div style="background: var(--color-bg-subtle); border-radius: var(--radius-md); padding: 20px; text-align: left; margin-bottom: 32px; font-size: 14px;">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
-                <span style="color: var(--color-text-secondary);">Сумма платежа:</span>
-                <strong style="color: var(--color-graphite); font-size: 16px;">+{{ number_format($payment->amount, 2, '.', ' ') }} ₽</strong>
+        <div class="payment_section_details">
+            <div class="payment_section_row">
+                <span class="payment_section_label">Сумма платежа:</span>
+                <strong class="payment_section_value">+{{ number_format($payment->amount, 2, '.', ' ') }} ₽</strong>
             </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
-                <span style="color: var(--color-text-secondary);">Номер транзакции:</span>
-                <span style="font-family: monospace; color: var(--color-text-primary); font-size: 12px;">{{ substr($payment->uuid, 0, 18) }}...</span>
+            <div class="payment_section_row">
+                <span class="payment_section_label">Номер транзакции:</span>
+                <span class="payment_section_code">{{ substr($payment->uuid, 0, 18) }}...</span>
             </div>
-            <div style="display: flex; justify-content: space-between; margin-bottom: 12px;">
-                <span style="color: var(--color-text-secondary);">Лицевой счёт:</span>
-                <span style="color: var(--color-text-primary);">Suite #MT-{{ 10000 + $payment->user_id }}</span>
+            <div class="payment_section_row">
+                <span class="payment_section_label">Лицевой счёт:</span>
+                <span class="payment_section_value_plain">Suite #MT-{{ 10000 + $payment->user_id }}</span>
             </div>
-            <div style="display: flex; justify-content: space-between;">
-                <span style="color: var(--color-text-secondary);">Статус:</span>
-                <span style="color: #2E7D32; font-weight: 600;">Успешно</span>
+            <div class="payment_section_row_last">
+                <span class="payment_section_label">Статус:</span>
+                <span class="payment_section_status">Успешно</span>
             </div>
         </div>
 
-        <a href="{{ route('profile') }}" class="btn-primary" style="display: flex; align-items: center; justify-content: center; height: 50px; font-size: 15px; text-decoration: none; width: 100%;">
+        <a href="{{ route('profile') }}" class="btn-primary payment_section_button">
             Вернуться в личный кабинет
         </a>
     </div>
