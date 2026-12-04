@@ -54,7 +54,7 @@
     color: var(--color-dop-accent);
     cursor: pointer;
     font-weight: 500;
-    transition: all 0.2s ease;
+    transition: 0.3s;
 }
 
 .track_chip:hover {
@@ -116,7 +116,7 @@
     color: #6E6E73;
     cursor: pointer;
     border: none;
-    transition: all 0.2s;
+    transition: 0.3s;
 }
 
 .btn_copy:hover {
@@ -172,7 +172,7 @@
     height: 3px;
     background: var(--color-base-accent);
     z-index: 2;
-    transition: width 0.3s ease;
+    transition: 0.3s;
 }
 
 .step_node {
@@ -197,7 +197,7 @@
     font-weight: bold;
     font-size: 14px;
     color: #BEBEBE;
-    transition: all 0.3s ease;
+    transition: 0.3s;
     margin-bottom: 10px;
 }
 

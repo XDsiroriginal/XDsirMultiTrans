@@ -151,7 +151,7 @@
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    transition: background-color 0.2s ease;
+    transition: 0.3s;
 }
 
 .parcel_item:hover {
@@ -205,7 +205,7 @@
     font-family: var(--font-semibold), sans-serif;
     color: var(--color-dop-accent);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: 0.3s;
 }
 
 .copy_btn:hover {
@@ -254,7 +254,7 @@
     white-space: nowrap;
     box-sizing: border-box;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: 0.3s;
 }
 
 .parcel_btn_primary {
@@ -345,7 +345,7 @@
     background: var(--color-base-accent);
     color: #FFFFFF;
     border: none;
-    transition: all 0.2s ease;
+    transition: 0.3s;
 }
 
 .profile_topup_btn:hover {
@@ -366,7 +366,7 @@
     justify-content: center;
     background: var(--color-dop-accent);
     color: #FFFFFF;
-    transition: all 0.2s ease;
+    transition: 0.3s;
 }
 
 .profile_order_btn:hover {
@@ -441,7 +441,7 @@
     font-family: var(--font-semibold), sans-serif;
     color: var(--color-dop-accent);
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: 0.3s;
 }
 
 .chip_amount_btn:hover {
@@ -471,7 +471,7 @@
     color: #6E6E73;
     padding: 8px 14px;
     border-radius: 8px;
-    transition: all 0.2s ease;
+    transition: 0.3s;
 }
 
 .profile_tab_btn:hover {
@@ -547,7 +547,7 @@
     border-radius: 14px;
     margin-bottom: 12px;
     box-sizing: border-box;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: 0.3s;
 }
 
 .tx_item:hover {
