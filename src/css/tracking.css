@@ -270,7 +270,7 @@
     border: 2px solid #BEBEBE;
 }
 
-.tracking_section_timeline_entry.highlight::before {
+.tracking_section_timeline_entry.tracking_section_timeline_entry_highlight::before {
     background: var(--color-base-accent);
     border-color: var(--color-base-accent);
     box-shadow: 0 0 0 4px rgba(255, 119, 222, 0.12);
@@ -308,7 +308,7 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
-.parcel_item {
+.tracking_section_parcel_item {
     display: flex;
     align-items: center;
     gap: 16px;
@@ -316,7 +316,7 @@
     border-bottom: 1px solid #EAEAEA;
 }
 
-.parcel_item:last-child {
+.tracking_section_parcel_item:last-child {
     border-bottom: none;
     padding-bottom: 0;
 }

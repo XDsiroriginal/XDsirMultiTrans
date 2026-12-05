@@ -126,7 +126,7 @@
     flex-shrink: 0;
 }
 
-.faq_section_card.open .faq_section_chevron {
+.faq_section_card.faq_section_card_open .faq_section_chevron {
     transform: rotate(180deg);
     background: rgba(255, 119, 222, 0.12);
     color: var(--color-base-accent);
@@ -140,7 +140,7 @@
     border-top: 1px solid transparent;
 }
 
-.faq_section_card:not(.open) .faq_section_answer {
+.faq_section_card:not(.faq_section_card_open) .faq_section_answer {
     display: none;
 }
 

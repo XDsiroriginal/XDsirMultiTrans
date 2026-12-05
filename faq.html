@@ -66,7 +66,7 @@
 
     <div class="faq_section_list" id="faq-list">
         
-        <div class="faq_section_card open" data-category="customs">
+        <div class="faq_section_card faq_section_card_open" data-category="customs">
             <div class="faq_section_question" onclick="toggleFaq(this)">
                 <span class="faq_section_question_text">Какой беспошлинный лимит действует на посылки в 2026 году?</span>
                 <span class="faq_section_chevron">▼</span>
@@ -237,7 +237,7 @@
 <script>
 function toggleFaq(questionElem) {
     var card = questionElem.parentElement;
-    card.classList.toggle('open');
+    card.classList.toggle('faq_section_card_open');
 }
 
 function setCategory(category, pillElem) {
@@ -263,7 +263,7 @@ function filterFaq() {
         if (!query || text.indexOf(query) !== -1) {
             card.style.display = 'block';
             if (query) {
-                card.classList.add('open');
+                card.classList.add('faq_section_card_open');
             }
         } else {
             card.style.display = 'none';

@@ -143,7 +143,7 @@
     color: var(--color-dop-accent);
 }
 
-.parcel_item {
+.profile_section_parcel_item {
     border: 1px solid #EAEAEA;
     border-radius: 14px;
     padding: 20px;
@@ -154,7 +154,7 @@
     transition: 0.3s;
 }
 
-.parcel_item:hover {
+.profile_section_parcel_item:hover {
     background-color: #F8F8F9;
 }
 
@@ -230,7 +230,7 @@
     .dashboard_stats_grid {
         grid-template-columns: 1fr;
     }
-    .parcel_item {
+    .profile_section_parcel_item {
         flex-direction: column;
         align-items: flex-start;
     }
