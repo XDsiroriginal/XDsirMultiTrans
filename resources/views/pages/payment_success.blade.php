@@ -34,7 +34,7 @@
 </header>
 
 <main class="payment_section_main">
-    <div class="card payment_section_card">
+    <div class="payment_section_card">
 
         <div class="payment_section_icon">
             <img src="{{ asset('img/icon-check-green.svg') }}" alt="" width="36" height="36">
@@ -67,7 +67,7 @@
             </div>
         </div>
 
-        <a href="{{ route('profile') }}" class="btn-primary payment_section_button">
+        <a href="{{ route('profile') }}" class="payment_section_button">
             Вернуться в личный кабинет
         </a>
     </div>
