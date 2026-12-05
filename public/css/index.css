@@ -14,13 +14,13 @@
     align-items: center;
 }
 
-.hero_content {
+.hero_section_content {
     display: flex;
     flex-direction: column;
     gap: 28px;
 }
 
-.hero_badge {
+.hero_section_badge {
     align-self: flex-start;
     display: inline-flex;
     align-items: center;
@@ -33,7 +33,7 @@
     color: var(--color-base-accent);
 }
 
-.hero_badge_dot {
+.hero_section_badge_dot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
@@ -52,21 +52,21 @@
     color: var(--color-base-accent);
 }
 
-.hero_desc {
+.hero_section_desc {
     font-size: 18px;
     line-height: 1.6;
     color: #6E6E73;
     max-width: 580px;
 }
 
-.hero_actions {
+.hero_section_actions {
     display: flex;
     align-items: center;
     gap: 16px;
     margin-top: 8px;
 }
 
-.hero_metrics {
+.hero_section_metrics {
     display: flex;
     gap: 32px;
     margin-top: 16px;
@@ -74,31 +74,31 @@
     border-top: 1px solid #EAEAEA;
 }
 
-.metric_item {
+.hero_section_metric_item {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
-.metric_val {
+.hero_section_metric_val {
     font-size: 22px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-dop-accent);
 }
 
-.metric_label {
+.hero_section_metric_label {
     font-size: 13px;
     color: #6E6E73;
 }
 
-.hero_image_wrap {
+.hero_section_image_wrap {
     position: relative;
     display: flex;
     justify-content: center;
     align-items: center;
 }
 
-.hero_image_card {
+.hero_section_image_card {
     width: 100%;
     max-width: 540px;
     aspect-ratio: 1/1;
@@ -113,18 +113,18 @@
     overflow: hidden;
 }
 
-.hero_image_card img {
+.hero_section_image_card img {
     width: 90%;
     height: 90%;
     object-fit: contain;
     transition: 0.3s;
 }
 
-.hero_image_card:hover img {
+.hero_section_image_card:hover img {
     transform: scale(1.03);
 }
 
-.section_header {
+.countries_section_header, .advantages_section_header, .compare_section_header, .steps_section_header, .shops_section_header, .rates_table_section_header, .price_section_header_large {
     text-align: center;
     max-width: 680px;
     margin: 0 auto 50px;
@@ -133,7 +133,7 @@
     gap: 14px;
 }
 
-.section_subtitle {
+.countries_section_header_subtitle, .advantages_section_header_subtitle, .compare_section_header_subtitle, .steps_section_header_subtitle, .shops_section_header_subtitle, .rates_table_section_subtitle, .price_section_header_large_subtitle {
     font-size: 14px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-base-accent);
@@ -141,26 +141,26 @@
     letter-spacing: 1px;
 }
 
-.section_title {
+.countries_section_header_title, .advantages_section_header_title, .compare_section_header_title, .steps_section_header_title, .shops_section_header_title, .rates_table_section_title, .price_section_header_large_title {
     font-size: 36px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-dop-accent);
     letter-spacing: -0.5px;
 }
 
-.section_desc {
+.countries_section_header_desc, .compare_section_header_desc {
     font-size: 16px;
     color: #6E6E73;
 }
 
-.countries_grid {
+.countries_section_grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 28px;
     margin-bottom: 90px;
 }
 
-.country_card {
+.countries_section_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
     border-radius: 14px;
@@ -174,18 +174,18 @@
     overflow: hidden;
 }
 
-.country_card:hover {
+.countries_section_card:hover {
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
     border-color: #D8D8DE;
 }
 
-.country_card_top {
+.countries_section_card_top {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-.country_flag {
+.countries_section_card_flag {
     width: 52px;
     height: 52px;
     border-radius: 50%;
@@ -193,7 +193,7 @@
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
-.country_tag {
+.countries_section_card_tag {
     font-size: 12px;
     font-family: var(--font-semibold), sans-serif;
     padding: 4px 10px;
@@ -202,13 +202,13 @@
     color: var(--color-dop-accent);
 }
 
-.country_name {
+.countries_section_card_name {
     font-size: 24px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-dop-accent);
 }
 
-.country_specs {
+.countries_section_card_specs {
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -216,17 +216,17 @@
     border-top: 1px solid #EAEAEA;
 }
 
-.country_spec_row {
+.countries_section_card_spec_row {
     display: flex;
     justify-content: space-between;
     font-size: 14px;
 }
 
-.country_spec_label {
+.countries_section_card_spec_label {
     color: #6E6E73;
 }
 
-.country_spec_val {
+.countries_section_card_spec_val {
     font-family: var(--font-semibold), sans-serif;
     color: var(--color-dop-accent);
 }
@@ -254,19 +254,19 @@
     align-items: end;
 }
 
-.calc_field_group {
+.calc_widget_field_group {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
-.calc_field_label {
+.calc_widget_field_label {
     font-size: 13px;
     font-family: var(--font-semibold), sans-serif;
     color: #6E6E73;
 }
 
-.calc_select {
+.calc_widget_select {
     height: 52px;
     padding: 0 16px;
     background-color: var(--color-dop);
@@ -279,7 +279,7 @@
     transition: 0.3s;
 }
 
-.calc_select:focus {
+.calc_widget_select:focus {
     background: #FFFFFF;
     border-color: var(--color-base-accent);
 }
@@ -292,13 +292,13 @@
     margin-bottom: 90px;
 }
 
-.advantages_grid {
+.advantages_section_grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 32px;
 }
 
-.adv_card {
+.advantages_section_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
     border-radius: 14px;
@@ -309,11 +309,11 @@
     transition: 0.3s;
 }
 
-.adv_card:hover {
+.advantages_section_card:hover {
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
 
-.adv_icon_wrap {
+.advantages_section_card_icon_wrap {
     width: 56px;
     height: 56px;
     border-radius: 8px;
@@ -323,32 +323,32 @@
     justify-content: center;
 }
 
-.adv_icon_wrap img {
+.advantages_section_card_icon_wrap img {
     width: 28px;
     height: 28px;
     object-fit: contain;
 }
 
-.adv_title {
+.advantages_section_card_title {
     font-size: 20px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-dop-accent);
 }
 
-.adv_desc {
+.advantages_section_card_text {
     font-size: 15px;
     line-height: 1.6;
     color: #6E6E73;
 }
 
-.compare_grid {
+.compare_section_grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 28px;
     margin-bottom: 90px;
 }
 
-.compare_card {
+.compare_section_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
     border-radius: 14px;
@@ -359,11 +359,11 @@
     transition: 0.3s;
 }
 
-.compare_card:hover {
+.compare_section_card:hover {
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
 
-.compare_img_box {
+.compare_section_card_img_box {
     width: 100%;
     height: 200px;
     border-radius: 8px;
@@ -374,19 +374,19 @@
     padding: 16px;
 }
 
-.compare_img_box img {
+.compare_section_card_img_box img {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
 }
 
-.compare_title {
+.compare_section_card_title {
     font-size: 17px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-dop-accent);
 }
 
-.compare_prices {
+.compare_section_card_prices {
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -394,50 +394,50 @@
     border-top: 1px solid #EAEAEA;
 }
 
-.price_block_ru {
+.compare_section_card_price_ru {
     display: flex;
     flex-direction: column;
     gap: 2px;
 }
 
-.price_block_ru span {
+.compare_section_card_price_ru span {
     font-size: 12px;
     color: #BEBEBE;
 }
 
-.price_val_ru {
+.compare_section_card_price_val_ru {
     font-size: 15px;
     text-decoration: line-through;
     color: #6E6E73;
 }
 
-.price_block_usa {
+.compare_section_card_price_usa {
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     gap: 2px;
 }
 
-.price_block_usa span {
+.compare_section_card_price_usa span {
     font-size: 12px;
     font-family: var(--font-semibold), sans-serif;
     color: var(--color-base-accent);
 }
 
-.price_val_usa {
+.compare_section_card_price_val_usa {
     font-size: 20px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-dop-accent);
 }
 
-.steps_grid {
+.steps_section_grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 32px;
     margin-bottom: 90px;
 }
 
-.step_card {
+.steps_section_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
     border-radius: 14px;
@@ -448,32 +448,32 @@
     position: relative;
 }
 
-.step_num {
+.steps_section_card_num {
     font-size: 32px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-base-accent);
 }
 
-.step_title {
+.steps_section_card_title {
     font-size: 20px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-dop-accent);
 }
 
-.step_desc {
+.steps_section_card_text {
     font-size: 15px;
     line-height: 1.6;
     color: #6E6E73;
 }
 
-.shops_strip {
+.shops_section_strip {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 20px;
     margin-bottom: 90px;
 }
 
-.shop_pill {
+.shops_section_pill {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
     border-radius: 14px;
@@ -484,24 +484,24 @@
     transition: 0.3s;
 }
 
-.shop_pill:hover {
+.shops_section_pill:hover {
     border-color: var(--color-dop-accent);
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
-.shop_pill img {
+.shops_section_pill img {
     width: 44px;
     height: 44px;
     object-fit: contain;
 }
 
-.shop_pill_name {
+.shops_section_pill_name {
     font-size: 16px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-dop-accent);
 }
 
-.shop_pill_cat {
+.shops_section_pill_cat {
     font-size: 13px;
     color: #6E6E73;
 }
@@ -518,20 +518,20 @@
     margin-bottom: 40px;
 }
 
-.promo_text {
+.promo_section_text {
     display: flex;
     flex-direction: column;
     gap: 16px;
     max-width: 650px;
 }
 
-.promo_title {
+.promo_section_title {
     font-size: 38px;
     font-family: var(--font-bold), sans-serif;
     line-height: 1.2;
 }
 
-.promo_desc {
+.promo_section_desc {
     font-size: 17px;
     color: #BEBEBE;
     line-height: 1.6;
@@ -543,26 +543,26 @@
         text-align: center;
     }
 
-    .hero_content {
+    .hero_section_content {
         align-items: center;
     }
 
-    .hero_desc {
+    .hero_section_desc {
         max-width: 100%;
     }
 
-    .hero_badge {
+    .hero_section_badge {
         align-self: center;
     }
 
-    .hero_image_card {
+    .hero_section_image_card {
         max-width: 400px;
     }
 
-    .countries_grid,
-    .advantages_grid,
-    .compare_grid,
-    .steps_grid {
+    .countries_section_grid,
+    .advantages_section_grid,
+    .compare_section_grid,
+    .steps_section_grid {
         grid-template-columns: 1fr;
     }
 
@@ -570,7 +570,7 @@
         grid-template-columns: 1fr 1fr;
     }
 
-    .shops_strip {
+    .shops_section_strip {
         grid-template-columns: repeat(2, 1fr);
     }
 
@@ -590,7 +590,7 @@
         grid-template-columns: 1fr;
     }
 
-    .shops_strip {
+    .shops_section_strip {
         grid-template-columns: 1fr;
     }
 }
