@@ -43,24 +43,24 @@
 </header>
 
 <main>
-    <section class="tracking_search_section">
-        <div class="tracking_search_wrapper">
-            <span class="badge badge-accent tracking_section_badge">Живой трекинг посылок 24/7</span>
-            <h1 class="hero_title tracking_section_title">Где сейчас ваша посылка?</h1>
+    <section class="tracking_section_search">
+        <div class="tracking_section_search_wrapper">
+            <span class="tracking_section_badge">Живой трекинг посылок 24/7</span>
+            <h1 class="tracking_section_title">Где сейчас ваша посылка?</h1>
             <p class="tracking_section_subtitle">
                 Введите номер заказа (например, 1001) или международный трек-номер MultiTrans.
             </p>
 
-            <form action="{{ route('tracking') }}" method="GET" class="tracking_search_form">
+            <form action="{{ route('tracking') }}" method="GET" class="tracking_section_search_form">
                 <input type="text" name="query" id="track-input" class="input_field" value="{{ $query }}" placeholder="Например: 1001 или MT1001US" required>
-                <button type="submit" class="btn-primary tracking_section_search_button">Найти</button>
+                <button type="submit" class="tracking_section_search_button">Найти</button>
             </form>
 
             @if ($userOrders->isNotEmpty())
-                <div class="tracking_quick_tracks">
+                <div class="tracking_section_quick_tracks">
                     <span>Ваши недавние заказы:</span>
                     @foreach ($userOrders as $uOrder)
-                        <a href="{{ route('tracking', ['query' => 1000 + $uOrder->id]) }}" class="track_chip">
+                        <a href="{{ route('tracking', ['query' => 1000 + $uOrder->id]) }}" class="tracking_section_track_chip">
                             Заказ #{{ 1000 + $uOrder->id }} ({{ Str::limit($uOrder->product_name, 18) }})
                         </a>
                     @endforeach
@@ -69,19 +69,19 @@
         </div>
     </section>
 
-    <div id="tracking-result" class="tracking_result_container">
+    <div id="tracking-result" class="tracking_section_result_container">
         @if ($order)
-            <div class="tracking_main_card">
-                <div class="tracking_header_info">
+            <div class="tracking_section_main_card">
+                <div class="tracking_section_header_info">
                     <div>
-                        <div class="tracking_title_sub">Номер отправления / заказа</div>
-                        <div class="tracking_code">
+                        <div class="tracking_section_title_sub">Номер отправления / заказа</div>
+                        <div class="tracking_section_code">
                             <span>{{ $trackNumber }}</span>
                         </div>
                     </div>
 
                     <div class="tracking_section_status_wrap">
-                        <span class="badge badge-accent tracking_section_status">
+                        <span class="tracking_section_status">
                             {{ $currentStage['status_title'] }}
                         </span>
                         <div class="tracking_section_status_text">
@@ -90,78 +90,78 @@
                     </div>
                 </div>
 
-                <div class="tracking_metrics_grid">
+                <div class="tracking_section_metrics_grid">
                     <div>
-                        <div class="metric_item_label">Маршрут</div>
-                        <div class="metric_item_val">{{ $routeTitle }}</div>
+                        <div class="tracking_section_metric_label">Маршрут</div>
+                        <div class="tracking_section_metric_val">{{ $routeTitle }}</div>
                     </div>
                     <div>
-                        <div class="metric_item_label">Количество</div>
-                        <div class="metric_item_val">{{ $order->quantity }} шт.</div>
+                        <div class="tracking_section_metric_label">Количество</div>
+                        <div class="tracking_section_metric_val">{{ $order->quantity }} шт.</div>
                     </div>
                     <div>
-                        <div class="metric_item_label">Сумма к оплате</div>
-                        <div class="metric_item_val">{{ number_format($order->rub_total, 2, '.', ' ') }} ₽</div>
+                        <div class="tracking_section_metric_label">Сумма к оплате</div>
+                        <div class="tracking_section_metric_val">{{ number_format($order->rub_total, 2, '.', ' ') }} ₽</div>
                     </div>
                     <div>
-                        <div class="metric_item_label">Получатель</div>
-                        <div class="metric_item_val">{{ $order->user ? $order->user->first_name : 'Клиент' }} (Suite #{{ 10000 + $order->user_id }})</div>
+                        <div class="tracking_section_metric_label">Получатель</div>
+                        <div class="tracking_section_metric_val">{{ $order->user ? $order->user->first_name : 'Клиент' }} (Suite #{{ 10000 + $order->user_id }})</div>
                     </div>
                 </div>
 
                 <h3 class="tracking_section_card_title">Этапы выполнения</h3>
-                <div class="tracking_steps_bar">
-                    <div class="tracking_steps_bar_fill" style="width: {{ $currentStage['fill'] }};"></div>
+                <div class="tracking_section_steps_bar">
+                    <div class="tracking_section_steps_bar_fill" style="width: {{ $currentStage['fill'] }};"></div>
 
-                    <div class="step_node {{ $currentStage['step'] >= 1 ? ($currentStage['step'] == 1 ? 'active' : 'done') : 'pending' }}">
-                        <div class="step_circle">1</div>
-                        <div class="step_name">Заявка принята</div>
+                    <div class="tracking_section_step_node {{ $currentStage['step'] >= 1 ? ($currentStage['step'] == 1 ? 'active' : 'done') : 'pending' }}">
+                        <div class="tracking_section_step_circle">1</div>
+                        <div class="tracking_section_step_name">Заявка принята</div>
                     </div>
 
-                    <div class="step_node {{ $currentStage['step'] >= 2 ? ($currentStage['step'] == 2 ? 'active' : 'done') : 'pending' }}">
-                        <div class="step_circle">2</div>
-                        <div class="step_name">Выкуп в магазине</div>
+                    <div class="tracking_section_step_node {{ $currentStage['step'] >= 2 ? ($currentStage['step'] == 2 ? 'active' : 'done') : 'pending' }}">
+                        <div class="tracking_section_step_circle">2</div>
+                        <div class="tracking_section_step_name">Выкуп в магазине</div>
                     </div>
 
-                    <div class="step_node {{ $currentStage['step'] >= 3 ? ($currentStage['step'] == 3 ? 'active' : 'done') : 'pending' }}">
-                        <div class="step_circle">3</div>
-                        <div class="step_name">Склад за рубежом</div>
+                    <div class="tracking_section_step_node {{ $currentStage['step'] >= 3 ? ($currentStage['step'] == 3 ? 'active' : 'done') : 'pending' }}">
+                        <div class="tracking_section_step_circle">3</div>
+                        <div class="tracking_section_step_name">Склад за рубежом</div>
                     </div>
 
-                    <div class="step_node {{ $currentStage['step'] >= 4 ? ($currentStage['step'] == 4 ? 'active' : 'done') : 'pending' }}">
-                        <div class="step_circle">4</div>
-                        <div class="step_name">Таможня РФ</div>
+                    <div class="tracking_section_step_node {{ $currentStage['step'] >= 4 ? ($currentStage['step'] == 4 ? 'active' : 'done') : 'pending' }}">
+                        <div class="tracking_section_step_circle">4</div>
+                        <div class="tracking_section_step_name">Таможня РФ</div>
                     </div>
 
-                    <div class="step_node {{ $currentStage['step'] >= 5 ? ($currentStage['step'] == 5 ? 'active' : 'done') : 'pending' }}">
-                        <div class="step_circle">5</div>
-                        <div class="step_name">Доставка по РФ</div>
+                    <div class="tracking_section_step_node {{ $currentStage['step'] >= 5 ? ($currentStage['step'] == 5 ? 'active' : 'done') : 'pending' }}">
+                        <div class="tracking_section_step_circle">5</div>
+                        <div class="tracking_section_step_name">Доставка по РФ</div>
                     </div>
 
-                    <div class="step_node {{ $currentStage['step'] >= 6 ? 'done' : 'pending' }}">
-                        <div class="step_circle">6</div>
-                        <div class="step_name">Пункт выдачи</div>
+                    <div class="tracking_section_step_node {{ $currentStage['step'] >= 6 ? 'done' : 'pending' }}">
+                        <div class="tracking_section_step_circle">6</div>
+                        <div class="tracking_section_step_name">Пункт выдачи</div>
                     </div>
                 </div>
 
                 <h3 class="tracking_section_history_title">История отправления</h3>
-                <div class="timeline_log">
-                    <div class="timeline_entry highlight">
-                        <div class="entry_date">{{ $order->created_at ? $order->created_at->format('d.m.Y H:i') : 'Сегодня' }}</div>
-                        <div class="entry_title">{{ $currentStage['status_title'] }}</div>
-                        <div class="entry_location">Товар: {{ $order->product_name }}. Заказ зарегистрирован в системе MultiTrans.</div>
+                <div class="tracking_section_timeline_log">
+                    <div class="tracking_section_timeline_entry tracking_section_timeline_entry_highlight">
+                        <div class="tracking_section_entry_date">{{ $order->created_at ? $order->created_at->format('d.m.Y H:i') : 'Сегодня' }}</div>
+                        <div class="tracking_section_entry_title">{{ $currentStage['status_title'] }}</div>
+                        <div class="tracking_section_entry_location">Товар: {{ $order->product_name }}. Заказ зарегистрирован в системе MultiTrans.</div>
                     </div>
                 </div>
             </div>
 
-            <div class="tracking_sidebar">
-                <div class="parcel_contents_card">
+            <div class="tracking_section_sidebar">
+                <div class="tracking_section_contents_card">
                     <div class="tracking_section_history_header">
                         <h3 class="tracking_section_history_header_title">Товар в заказе</h3>
-                        <span class="badge badge-neutral">{{ $order->quantity }} шт.</span>
+                        <span>{{ $order->quantity }} шт.</span>
                     </div>
 
-                    <div class="parcel_item">
+                    <div class="profile_section_parcel_item">
                         <div class="tracking_section_parcel_info">
                             <h4 class="tracking_section_parcel_title">{{ $order->product_name }}</h4>
                             <p class="tracking_section_parcel_text">{{ $order->price }} {{ $order->currency }}</p>
@@ -172,28 +172,28 @@
                     </div>
 
                     <div class="tracking_section_history_footer">
-                        <a href="{{ $order->product_url }}" target="_blank" rel="noopener noreferrer" class="btn-outline tracking_section_history_link">
+                        <a href="{{ $order->product_url }}" target="_blank" rel="noopener noreferrer" class="tracking_section_history_link">
                             Открыть товар в магазине ↗
                         </a>
                     </div>
                 </div>
 
-                <div class="card tracking_section_info">
+                <div class="tracking_section_info">
                     <h3 class="tracking_section_info_title">Получение в РФ</h3>
                     <p class="tracking_section_info_text">Пункты выдачи СДЭК / Boxberry</p>
                     <p class="tracking_section_info_note">После прибытия в РФ вам поступит СМС с кодом получения заказа.</p>
                 </div>
             </div>
         @elseif ($searched)
-            <div class="tracking_main_card tracking_section_empty">
+            <div class="tracking_section_main_card tracking_section_empty">
                 <h3 class="tracking_section_empty_title">Заказ не найден</h3>
                 <p class="tracking_section_empty_text">
                     По запросу «{{ $query }}» отправление не найдено. Проверьте правильность введённого номера заказа или трек-номера.
                 </p>
-                <a href="{{ route('profile') }}" class="btn-primary tracking_section_empty_button">Перейти в личный кабинет</a>
+                <a href="{{ route('profile') }}" class="tracking_section_empty_button">Перейти в личный кабинет</a>
             </div>
         @else
-            <div class="tracking_main_card tracking_section_empty">
+            <div class="tracking_section_main_card tracking_section_empty">
                 <h3 class="tracking_section_empty_title">Введите номер отправления</h3>
                 <p class="tracking_section_empty_text_last">
                     Укажите номер заказа из личного кабинета, чтобы узнать его статус и местонахождение.
