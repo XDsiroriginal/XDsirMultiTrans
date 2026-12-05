@@ -45,8 +45,8 @@
 <main>
     <div class="page_header_banner order_section_header">
         <div class="page_container">
-            <span class="badge badge-accent order_section_badge">Услуга «Купим за вас»</span>
-            <h1 class="hero_title order_section_title">Выкуп товаров из зарубежных магазинов</h1>
+            <span class="order_section_badge">Услуга «Купим за вас»</span>
+            <h1 class="order_section_title">Выкуп товаров из зарубежных магазинов</h1>
             <p class="order_section_subtitle">Вставьте ссылку на товар из любого интернет-магазина США, Китая или Индии. Мы выкупим его зарубежной картой, а вы оплатите в рублях.</p>
         </div>
     </div>
@@ -54,7 +54,7 @@
     <div class="page_container order_section_container">
         <div class="order_section_content">
 
-            <div class="card order_section_form">
+            <div class="order_section_form">
                 <h2 class="order_section_form_title">Данные о товаре</h2>
 
                 <form action="{{ route('order.store') }}" method="POST" class="order_section_form_body">
@@ -129,12 +129,12 @@
                         </div>
                     </div>
 
-                    <button type="submit" class="btn-primary order_section_submit">Отправить заявку на выкуп</button>
+                    <button type="submit" class="order_section_submit">Отправить заявку на выкуп</button>
                 </form>
             </div>
 
             <div class="order_section_sidebar">
-                <div class="card order_section_info">
+                <div class="order_section_info">
                     <h3 class="order_section_info_title">Как происходит выкуп:</h3>
 
                     <div class="order_section_steps">
