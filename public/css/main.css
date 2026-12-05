@@ -1,4 +1,4 @@
-@font-face {
+﻿@font-face {
     font-family: 'montserrat alternates-regular';
     src: url('../fonts/MontserratAlternates-Regular.ttf');
     font-weight: normal;
@@ -186,7 +186,7 @@ header {
 }
 
 .order-button,
-.btn-primary {
+.admin_empty_button, .admin_search_btn, .auth_section_form_button, .faq_section_support_button, .order_section_submit, .payment_section_button, .preview_section_button, .profile_section_action_button, .profile_section_alert_warning_button, .profile_section_empty_button_action, .profile_section_form_button, .profile_section_modal_qr_link, .profile_section_modal_submit, .profile_section_tab_action_hidden, .profile_section_topup_button, .shop_section_empty_reset_button, .shop_section_order_link_button, .tracking_section_empty_button, .tracking_section_search_button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -206,13 +206,13 @@ header {
 
 .order-button:hover,
 .order-button:focus,
-.btn-primary:hover {
+.admin_empty_button:hover, .admin_search_btn:hover, .auth_section_form_button:hover, .faq_section_support_button:hover, .order_section_submit:hover, .payment_section_button:hover, .preview_section_button:hover, .profile_section_action_button:hover, .profile_section_alert_warning_button:hover, .profile_section_empty_button_action:hover, .profile_section_form_button:hover, .profile_section_modal_qr_link:hover, .profile_section_modal_submit:hover, .profile_section_tab_action_hidden:hover, .profile_section_topup_button:hover, .shop_section_empty_reset_button:hover, .shop_section_order_link_button:hover, .tracking_section_empty_button:hover, .tracking_section_search_button:hover {
     background-color: #E861C7;
     color: #FFFFFF;
     box-shadow: 0 12px 28px rgba(255, 119, 222, 0.25);
 }
 
-.btn-secondary {
+.profile_section_order_button, .profile_section_promo_button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -229,12 +229,12 @@ header {
     transition: 0.3s;
 }
 
-.btn-secondary:hover {
+.profile_section_order_button:hover, .profile_section_promo_button:hover {
     background-color: #1F1F1F;
     color: #FFFFFF;
 }
 
-.btn-outline {
+.countries_section_button, .hero_section_button_outline, .profile_section_button_small, .profile_section_form_button_outline, .profile_section_modal_qr_reset, .shop_section_store_button, .tracking_section_history_link, .warehouses_section_action_button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -249,12 +249,12 @@ header {
     transition: 0.3s;
 }
 
-.btn-outline:hover {
+.countries_section_button:hover, .hero_section_button_outline:hover, .profile_section_button_small:hover, .profile_section_form_button_outline:hover, .profile_section_modal_qr_reset:hover, .shop_section_store_button:hover, .tracking_section_history_link:hover, .warehouses_section_action_button:hover {
     border-color: var(--color-dop-accent);
     background: #F8F8F9;
 }
 
-.btn-outline-white {
+.faq_section_support_button_outline {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -270,13 +270,13 @@ header {
     box-sizing: border-box;
 }
 
-.btn-outline-white:hover {
+.faq_section_support_button_outline:hover {
     border-color: #FFFFFF;
     background: rgba(255, 255, 255, 0.15) !important;
     color: #FFFFFF !important;
 }
 
-.btn-outline:hover {
+.countries_section_button:hover, .hero_section_button_outline:hover, .profile_section_button_small:hover, .profile_section_form_button_outline:hover, .profile_section_modal_qr_reset:hover, .shop_section_store_button:hover, .tracking_section_history_link:hover, .warehouses_section_action_button:hover {
     border-color: var(--color-dop-accent);
     background: #F8F8F9;
 }
@@ -336,7 +336,7 @@ header {
     box-shadow: inset 0 0 0 3px #FFFFFF;
 }
 
-.badge {
+.admin_order_badge, .countries_section_card_tag, .faq_section_badge, .order_section_badge, .price_section_badge, .price_section_result_badge, .profile_section_badge, .profile_section_badge_plain, .profile_section_parcel_badge, .profile_section_status, .profile_section_status_neutral, .profile_section_status_delivered, .profile_section_status_pending, .profile_section_status_purchased, .shop_section_banner_badge, .tracking_section_badge, .tracking_section_count_badge, .tracking_section_status, .warehouses_section_badge, .warehouses_section_card_badge, .warehouses_section_guide_badge {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -346,22 +346,17 @@ header {
     font-family: var(--font-semibold), sans-serif;
 }
 
-.badge-accent {
+.countries_section_card_tag, .faq_section_badge, .order_section_badge, .price_section_badge, .profile_section_badge, .profile_section_parcel_badge, .shop_section_banner_badge, .tracking_section_badge, .tracking_section_status, .warehouses_section_badge, .warehouses_section_card_badge, .warehouses_section_guide_badge {
     background-color: rgba(255, 119, 222, 0.12);
     color: var(--color-base-accent);
 }
 
-.badge-graphite {
-    background-color: var(--color-dop-accent);
-    color: #FFFFFF;
-}
-
-.badge-neutral {
+.tracking_section_count_badge {
     background-color: var(--color-dop);
     color: #6E6E73;
 }
 
-.card {
+.admin_empty_card, .order_section_form, .order_section_info, .payment_section_card, .profile_section_alert_error, .profile_section_alert_success, .profile_section_alert_warning, .tracking_section_info, .warehouses_section_action {
     background-color: var(--color-base);
     border: 1px solid #EAEAEA;
     border-radius: 14px;
@@ -370,7 +365,7 @@ header {
     transition: 0.3s;
 }
 
-.card:hover {
+.admin_empty_card:hover, .order_section_form:hover, .order_section_info:hover, .payment_section_card:hover, .profile_section_alert_error:hover, .profile_section_alert_success:hover, .profile_section_alert_warning:hover, .tracking_section_info:hover, .warehouses_section_action:hover {
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
 
@@ -580,7 +575,7 @@ footer {
     }
 
     .order-button,
-    .btn-primary {
+    .admin_empty_button, .admin_search_btn, .auth_section_form_button, .faq_section_support_button, .order_section_submit, .payment_section_button, .preview_section_button, .profile_section_action_button, .profile_section_alert_warning_button, .profile_section_empty_button_action, .profile_section_form_button, .profile_section_modal_qr_link, .profile_section_modal_submit, .profile_section_tab_action_hidden, .profile_section_topup_button, .shop_section_empty_reset_button, .shop_section_order_link_button, .tracking_section_empty_button, .tracking_section_search_button {
         height: 50px;
         font-size: 16px;
         padding: 0 24px;
