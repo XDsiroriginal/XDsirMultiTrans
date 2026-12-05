@@ -8,14 +8,14 @@
     margin-bottom: 60px;
 }
 
-.calc_container {
+.price_section_calc_container {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     gap: 40px;
     margin-bottom: 80px;
 }
 
-.calc_box {
+.price_section_calc_box {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
     border-radius: 20px;
@@ -26,7 +26,7 @@
     gap: 24px;
 }
 
-.calc_tabs {
+.price_section_tabs {
     display: flex;
     gap: 10px;
     background: var(--color-dop);
@@ -34,7 +34,7 @@
     border-radius: 8px;
 }
 
-.calc_tab_btn {
+.price_section_tab_btn {
     flex: 1;
     height: 44px;
     border: none;
@@ -47,13 +47,13 @@
     transition: 0.3s;
 }
 
-.calc_tab_btn.active {
+.price_section_tab_btn.active {
     background: #FFFFFF;
     color: var(--color-dop-accent);
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
-.calc_result_card {
+.price_section_result_card {
     background: var(--color-dop-accent);
     border-radius: 20px;
     padding: 36px;
@@ -64,21 +64,21 @@
     gap: 28px;
 }
 
-.calc_price_val {
+.price_section_price_val {
     font-size: 42px;
     font-family: var(--font-bold), sans-serif;
     color: #FFFFFF;
 }
 
-.calc_price_val span {
+.price_section_price_val span {
     color: var(--color-base-accent);
 }
 
-.rates_table_section {
+.price_section_rates_table {
     margin-bottom: 80px;
 }
 
-.rates_table {
+.price_section_rates_table_table {
     width: 100%;
     border-collapse: collapse;
     background: #FFFFFF;
@@ -88,7 +88,7 @@
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
-.rates_table th {
+.price_section_rates_table_table th {
     background-color: var(--color-dop);
     text-align: left;
     padding: 16px 24px;
@@ -98,25 +98,25 @@
     border-bottom: 1px solid #EAEAEA;
 }
 
-.rates_table td {
+.price_section_rates_table_table td {
     padding: 18px 24px;
     font-size: 14px;
     border-bottom: 1px solid #EAEAEA;
     color: #1A1A1A;
 }
 
-.rates_table tr:last-child td {
+.price_section_rates_table_table tr:last-child td {
     border-bottom: none;
 }
 
-.services_grid {
+.price_section_services_grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 24px;
     margin-bottom: 80px;
 }
 
-.service_item {
+.price_section_service_item {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
     border-radius: 14px;
@@ -128,39 +128,39 @@
     transition: 0.3s;
 }
 
-.service_item:hover {
+.price_section_service_item:hover {
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
 
-.service_price {
+.price_section_service_price {
     font-size: 18px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-base-accent);
 }
 
-.service_name {
+.price_section_service_name {
     font-size: 17px;
     font-family: var(--font-bold), sans-serif;
     color: var(--color-dop-accent);
 }
 
-.service_desc {
+.price_section_service_text {
     font-size: 14px;
     color: #6E6E73;
     line-height: 1.5;
 }
 
 @media (max-width: 1140px) {
-    .calc_container {
+    .price_section_calc_container {
         grid-template-columns: 1fr;
     }
-    .services_grid {
+    .price_section_services_grid {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
 @media (max-width: 768px) {
-    .services_grid {
+    .price_section_services_grid {
         grid-template-columns: 1fr;
     }
 }
@@ -258,7 +258,7 @@
     font-size: 16px;
 }
 
-.price_section_header {
+.rates_table_section_header {
     margin-bottom: 32px;
 }
 

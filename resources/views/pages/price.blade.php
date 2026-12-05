@@ -45,25 +45,25 @@
 <main>
     <div class="page_header_banner">
         <div class="page_container price_section_header_container">
-            <span class="badge badge-accent price_section_badge">Прозрачные цены</span>
-            <h1 class="hero_title price_section_title">Тарифы и калькулятор доставки</h1>
+            <span class="price_section_badge">Прозрачные цены</span>
+            <h1 class="price_section_title">Тарифы и калькулятор доставки</h1>
             <p class="price_section_subtitle">Точный расчет стоимости авиадоставки из США, Китая и Индии без скрытых комиссий.</p>
         </div>
     </div>
 
     <div class="page_container">
-        <section class="calc_container">
-            <div class="calc_box">
+        <section class="price_section_calc_container">
+            <div class="price_section_calc_box">
                 <h2 class="price_section_calc_title">Параметры отправления</h2>
 
-                <div class="calc_tabs">
-                    <button type="button" class="calc_tab_btn active" id="tab-us" onclick="selectCountry('us')">
+                <div class="price_section_tabs">
+                    <button type="button" class="price_section_tab_btn active" id="tab-us" onclick="selectCountry('us')">
                         <img src="{{ asset('img/america-flag.png') }}" alt="США" class="flag_icon_sm"> США
                     </button>
-                    <button type="button" class="calc_tab_btn" id="tab-cn" onclick="selectCountry('cn')">
+                    <button type="button" class="price_section_tab_btn" id="tab-cn" onclick="selectCountry('cn')">
                         <img src="{{ asset('img/china_price_flag.png') }}" alt="Китай" class="flag_icon_sm"> Китай
                     </button>
-                    <button type="button" class="calc_tab_btn" id="tab-in" onclick="selectCountry('in')">
+                    <button type="button" class="price_section_tab_btn" id="tab-in" onclick="selectCountry('in')">
                         <img src="{{ asset('img/india_price_flag.png') }}" alt="Индия" class="flag_icon_sm"> Индия
                     </button>
                 </div>
@@ -108,11 +108,11 @@
                 </div>
             </div>
 
-            <div class="calc_result_card">
+            <div class="price_section_result_card">
                 <div>
-                    <span class="badge price_section_result_badge">Предварительный расчет</span>
+                    <span class="price_section_result_badge">Предварительный расчет</span>
                     <p class="price_section_result_text">Ориентировочная стоимость доставки:</p>
-                    <p class="calc_price_val" id="res-price">2 450 <span>₽</span></p>
+                    <p class="price_section_price_val" id="res-price">2 450 <span>₽</span></p>
                     <p id="res-sub" class="price_section_result_note">≈ $24.50 • Срок: 12-14 дней</p>
                 </div>
 
@@ -135,13 +135,13 @@
             </div>
         </section>
 
-        <section class="rates_table_section">
-            <div class="section_header price_section_header">
-                <span class="section_subtitle">Сетка тарифов</span>
-                <h2 class="section_title">Сравнение по странам</h2>
+        <section class="price_section_rates_table">
+            <div class="rates_table_section_header">
+                <span class="rates_table_section_subtitle">Сетка тарифов</span>
+                <h2 class="rates_table_section_title">Сравнение по странам</h2>
             </div>
 
-            <table class="rates_table">
+            <table class="price_section_rates_table_table">
                 <thead>
                     <tr>
                         <th>Направление</th>
@@ -178,31 +178,31 @@
         </section>
 
         <section class="price_section_spacing">
-            <div class="section_header price_section_header_large">
-                <span class="section_subtitle">Складские опции</span>
-                <h2 class="section_title">Дополнительные услуги</h2>
+            <div class="price_section_header_large">
+                <span class="price_section_header_large_subtitle">Складские опции</span>
+                <h2 class="price_section_header_large_title">Дополнительные услуги</h2>
             </div>
 
-            <div class="services_grid">
-                <div class="service_item">
-                    <span class="service_price">от 400 ₽</span>
-                    <h3 class="service_name">Возврат в магазин</h3>
-                    <p class="service_desc">Поможем оформить возврат товара продавцу до его отправки в Россию.</p>
+            <div class="price_section_services_grid">
+                <div class="price_section_service_item">
+                    <span class="price_section_service_price">от 400 ₽</span>
+                    <h3 class="price_section_service_name">Возврат в магазин</h3>
+                    <p class="price_section_service_text">Поможем оформить возврат товара продавцу до его отправки в Россию.</p>
                 </div>
-                <div class="service_item">
-                    <span class="service_price">150 ₽</span>
-                    <h3 class="service_name">Фотофиксация</h3>
-                    <p class="service_desc">Сделаем детальные фотографии товара, ярлыков и целостности коробки.</p>
+                <div class="price_section_service_item">
+                    <span class="price_section_service_price">150 ₽</span>
+                    <h3 class="price_section_service_name">Фотофиксация</h3>
+                    <p class="price_section_service_text">Сделаем детальные фотографии товара, ярлыков и целостности коробки.</p>
                 </div>
-                <div class="service_item">
-                    <span class="service_price">Бесплатно</span>
-                    <h3 class="service_name">Консолидация</h3>
-                    <p class="service_desc">Объединим до 10 посылок из разных магазинов в одну коробку для экономии.</p>
+                <div class="price_section_service_item">
+                    <span class="price_section_service_price">Бесплатно</span>
+                    <h3 class="price_section_service_name">Консолидация</h3>
+                    <p class="price_section_service_text">Объединим до 10 посылок из разных магазинов в одну коробку для экономии.</p>
                 </div>
-                <div class="service_item">
-                    <span class="service_price">от 200 ₽</span>
-                    <h3 class="service_name">Усиленная упаковка</h3>
-                    <p class="service_desc">Пузырьковая пленка, угловые протекторы и плотный скотч для хрупких грузов.</p>
+                <div class="price_section_service_item">
+                    <span class="price_section_service_price">от 200 ₽</span>
+                    <h3 class="price_section_service_name">Усиленная упаковка</h3>
+                    <p class="price_section_service_text">Пузырьковая пленка, угловые протекторы и плотный скотч для хрупких грузов.</p>
                 </div>
             </div>
         </section>
