@@ -43,10 +43,10 @@
 </header>
 
 <main>
-    <section class="warehouses_header_section">
+    <section class="warehouses_section_header_block">
         <div class="page_container warehouses_section_header_container">
-            <span class="badge badge-accent warehouses_section_badge">Собственная логистическая сеть</span>
-            <h1 class="hero_title warehouses_section_title">Адреса зарубежных складов MultiTrans</h1>
+            <span class="warehouses_section_badge">Собственная логистическая сеть</span>
+            <h1 class="warehouses_section_title">Адреса зарубежных складов MultiTrans</h1>
             <p class="warehouses_section_subtitle">
                 Используйте персональные адреса наших хабов в США, Китае и Индии для оформления покупок в онлайн-магазинах по всему миру.
             </p>
@@ -54,37 +54,37 @@
     </section>
 
     <div class="page_container">
-        <div class="suite_id_card">
+        <div class="warehouses_section_suite_card">
             <div>
                 <h3 class="warehouses_section_suite_title">Ваш персональный номер ячейки (Suite ID):</h3>
                 <p class="warehouses_section_suite_text">
                     Обязательно указывайте номер ячейки во второй строке адреса (Address Line 2 или Apt/Ste). По нему сотрудники распознают посылку и внесут в личный кабинет.
                 </p>
             </div>
-            <div class="suite_id_box">
+            <div class="warehouses_section_suite_box">
                 @auth
                     <span>Suite #MT-{{ 10000 + Auth::user()->id }}</span>
                 @else
                     <span>Suite #MT-XXXXX</span>
-                    <a href="{{ route('login') }}" class="btn_copy_field">Войти в аккаунт</a>
+                    <a href="{{ route('login') }}" class="warehouses_section_copy_button">Войти в аккаунт</a>
                 @endauth
             </div>
         </div>
 
-        <div class="warehouses_grid">
-            <div class="warehouse_card">
-                <div class="warehouse_card_top">
+        <div class="warehouses_section_grid">
+            <div class="warehouses_section_card">
+                <div class="warehouses_section_card_top">
                     <img src="{{ asset('img/america-flag.png') }}" alt="США" class="flag_icon_md">
-                    <span class="badge badge-accent">0% Sales Tax</span>
+                    <span>0% Sales Tax</span>
                 </div>
-                <h2 class="warehouse_country">США (Делавэр)</h2>
-                <div class="warehouse_city">New Castle, Delaware • Безналоговый штат</div>
+                <h2 class="warehouses_section_country">США (Делавэр)</h2>
+                <div class="warehouses_section_city">New Castle, Delaware • Безналоговый штат</div>
 
-                <div class="address_field_list">
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">First / Last Name</span>
-                            <span class="address_field_val">
+                <div class="warehouses_section_address_list">
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">First / Last Name</span>
+                            <span class="warehouses_section_address_val">
                                 @auth
                                     {{ Auth::user()->first_name }} {{ Auth::user()->last_name }}
                                 @else
@@ -94,17 +94,17 @@
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">Address Line 1</span>
-                            <span class="address_field_val">1515 N DuPont Hwy</span>
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">Address Line 1</span>
+                            <span class="warehouses_section_address_val">1515 N DuPont Hwy</span>
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">Address Line 2 (Suite)</span>
-                            <span class="address_field_val">
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">Address Line 2 (Suite)</span>
+                            <span class="warehouses_section_address_val">
                                 @auth
                                     Suite #MT-{{ 10000 + Auth::user()->id }}
                                 @else
@@ -114,55 +114,55 @@
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">City</span>
-                            <span class="address_field_val">New Castle</span>
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">City</span>
+                            <span class="warehouses_section_address_val">New Castle</span>
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">State</span>
-                            <span class="address_field_val">Delaware (DE)</span>
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">State</span>
+                            <span class="warehouses_section_address_val">Delaware (DE)</span>
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">ZIP Code</span>
-                            <span class="address_field_val">19720</span>
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">ZIP Code</span>
+                            <span class="warehouses_section_address_val">19720</span>
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">Phone</span>
-                            <span class="address_field_val">+1 (302) 414-8890</span>
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">Phone</span>
+                            <span class="warehouses_section_address_val">+1 (302) 414-8890</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="warehouse_perks">
-                    <div class="warehouse_perk_item">Экономия до 10% за счет безналогового штата</div>
-                    <div class="warehouse_perk_item">45 дней бесплатного хранения на складе</div>
-                    <div class="warehouse_perk_item">Ежедневная отправка рейсов в РФ</div>
+                <div class="warehouses_section_perks">
+                    <div class="warehouses_section_perk_item">Экономия до 10% за счет безналогового штата</div>
+                    <div class="warehouses_section_perk_item">45 дней бесплатного хранения на складе</div>
+                    <div class="warehouses_section_perk_item">Ежедневная отправка рейсов в РФ</div>
                 </div>
             </div>
 
-            <div class="warehouse_card">
-                <div class="warehouse_card_top">
+            <div class="warehouses_section_card">
+                <div class="warehouses_section_card_top">
                     <img src="{{ asset('img/china_price_flag.png') }}" alt="Китай" class="flag_icon_md">
-                    <span class="badge badge-accent">Хаб Taobao & Poizon</span>
+                    <span>Хаб Taobao & Poizon</span>
                 </div>
-                <h2 class="warehouse_country">Китай (Гуанчжоу)</h2>
-                <div class="warehouse_city">Guangzhou, Baiyun • Экспресс-приемка</div>
+                <h2 class="warehouses_section_country">Китай (Гуанчжоу)</h2>
+                <div class="warehouses_section_city">Guangzhou, Baiyun • Экспресс-приемка</div>
 
-                <div class="address_field_list">
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">收件人 (Получатель)</span>
-                            <span class="address_field_val">
+                <div class="warehouses_section_address_list">
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">收件人 (Получатель)</span>
+                            <span class="warehouses_section_address_val">
                                 @auth
                                     MultiTrans (MT-{{ 10000 + Auth::user()->id }}) {{ Auth::user()->first_name }}
                                 @else
@@ -172,17 +172,17 @@
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">所在地区 (Провинция/Город)</span>
-                            <span class="address_field_val">广东省 广州市 白云区</span>
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">所在地区 (Провинция/Город)</span>
+                            <span class="warehouses_section_address_val">广东省 广州市 白云区</span>
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">详细地址 (Улица, дом, ячейка)</span>
-                            <span class="address_field_val">
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">详细地址 (Улица, дом, ячейка)</span>
+                            <span class="warehouses_section_address_val">
                                 @auth
                                     鹤龙街道鹤边路88号 MultiTrans #MT-{{ 10000 + Auth::user()->id }}
                                 @else
@@ -192,41 +192,41 @@
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">邮政编码 (ZIP Code)</span>
-                            <span class="address_field_val">510440</span>
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">邮政编码 (ZIP Code)</span>
+                            <span class="warehouses_section_address_val">510440</span>
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">电话号码 (Телефон)</span>
-                            <span class="address_field_val">+86 138 2619 4482</span>
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">电话号码 (Телефон)</span>
+                            <span class="warehouses_section_address_val">+86 138 2619 4482</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="warehouse_perks">
-                    <div class="warehouse_perk_item">Приемка с Poizon с сертификатами подлинности</div>
-                    <div class="warehouse_perk_item">Проверка электроники и замеры одежды</div>
-                    <div class="warehouse_perk_item">Быстрая авиадоставка за 6–9 дней</div>
+                <div class="warehouses_section_perks">
+                    <div class="warehouses_section_perk_item">Приемка с Poizon с сертификатами подлинности</div>
+                    <div class="warehouses_section_perk_item">Проверка электроники и замеры одежды</div>
+                    <div class="warehouses_section_perk_item">Быстрая авиадоставка за 6–9 дней</div>
                 </div>
             </div>
 
-            <div class="warehouse_card">
-                <div class="warehouse_card_top">
+            <div class="warehouses_section_card">
+                <div class="warehouses_section_card_top">
                     <img src="{{ asset('img/india_price_flag.png') }}" alt="Индия" class="flag_icon_md">
-                    <span class="badge badge-accent">Аюрведа & Текстиль</span>
+                    <span>Аюрведа & Текстиль</span>
                 </div>
-                <h2 class="warehouse_country">Индия (Мумбаи)</h2>
-                <div class="warehouse_city">Mumbai, Maharashtra • Прямой логистический коридор</div>
+                <h2 class="warehouses_section_country">Индия (Мумбаи)</h2>
+                <div class="warehouses_section_city">Mumbai, Maharashtra • Прямой логистический коридор</div>
 
-                <div class="address_field_list">
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">Full Name</span>
-                            <span class="address_field_val">
+                <div class="warehouses_section_address_list">
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">Full Name</span>
+                            <span class="warehouses_section_address_val">
                                 @auth
                                     {{ Auth::user()->first_name }} {{ Auth::user()->last_name }} / MT-{{ 10000 + Auth::user()->id }}
                                 @else
@@ -236,17 +236,17 @@
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">Address Line 1</span>
-                            <span class="address_field_val">Unit 402, Trade World B-Wing</span>
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">Address Line 1</span>
+                            <span class="warehouses_section_address_val">Unit 402, Trade World B-Wing</span>
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">Address Line 2 (Suite)</span>
-                            <span class="address_field_val">
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">Address Line 2 (Suite)</span>
+                            <span class="warehouses_section_address_val">
                                 @auth
                                     Senapati Bapat Marg, Suite #MT-{{ 10000 + Auth::user()->id }}
                                 @else
@@ -256,64 +256,64 @@
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">City / State</span>
-                            <span class="address_field_val">Mumbai, Maharashtra</span>
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">City / State</span>
+                            <span class="warehouses_section_address_val">Mumbai, Maharashtra</span>
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">PIN Code</span>
-                            <span class="address_field_val">400013</span>
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">PIN Code</span>
+                            <span class="warehouses_section_address_val">400013</span>
                         </div>
                     </div>
 
-                    <div class="address_field_item">
-                        <div class="address_field_meta">
-                            <span class="address_field_label">Phone</span>
-                            <span class="address_field_val">+91 22 6123 9000</span>
+                    <div class="warehouses_section_address_item">
+                        <div class="warehouses_section_address_meta">
+                            <span class="warehouses_section_address_label">Phone</span>
+                            <span class="warehouses_section_address_val">+91 22 6123 9000</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="warehouse_perks">
-                    <div class="warehouse_perk_item">Температурный контроль для БАДов и косметики</div>
-                    <div class="warehouse_perk_item">Сертифицированное таможенное сопровождение</div>
-                    <div class="warehouse_perk_item">Усиленная влагозащитная упаковка</div>
+                <div class="warehouses_section_perks">
+                    <div class="warehouses_section_perk_item">Температурный контроль для БАДов и косметики</div>
+                    <div class="warehouses_section_perk_item">Сертифицированное таможенное сопровождение</div>
+                    <div class="warehouses_section_perk_item">Усиленная влагозащитная упаковка</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <section class="guide_section">
+    <section class="warehouses_section_guide">
         <div class="page_container">
             <div class="warehouses_section_guide_header">
-                <span class="badge badge-accent warehouses_section_guide_badge">Пошаговая инструкция</span>
+                <span class="warehouses_section_guide_badge">Пошаговая инструкция</span>
                 <h2 class="warehouses_section_guide_header_title">Как заполнить адрес в магазине</h2>
                 <p class="warehouses_section_guide_header_text">Простой 3-шаговый алгоритм для покупок в любых зарубежных магазинах.</p>
             </div>
 
-            <div class="guide_grid">
-                <div class="guide_card">
-                    <div class="guide_num">1</div>
+            <div class="warehouses_section_guide_grid">
+                <div class="warehouses_section_guide_card">
+                    <div class="warehouses_section_guide_num">1</div>
                     <h3 class="warehouses_section_guide_card_title">Выберите товар</h3>
                     <p class="warehouses_section_guide_card_text">
                         Добавьте нужные позиции в корзину на зарубежном сайте и перейдите на страницу оформления заказа.
                     </p>
                 </div>
 
-                <div class="guide_card">
-                    <div class="guide_num">2</div>
+                <div class="warehouses_section_guide_card">
+                    <div class="warehouses_section_guide_num">2</div>
                     <h3 class="warehouses_section_guide_card_title">Укажите Suite ID</h3>
                     <p class="warehouses_section_guide_card_text">
                         Обязательно добавьте ваш Suite ID во вторую строку адреса (Apt/Suite) или рядом с фамилией.
                     </p>
                 </div>
 
-                <div class="guide_card">
-                    <div class="guide_num">3</div>
+                <div class="warehouses_section_guide_card">
+                    <div class="warehouses_section_guide_num">3</div>
                     <h3 class="warehouses_section_guide_card_title">Ожидайте трек</h3>
                     <p class="warehouses_section_guide_card_text">
                         После отправки магазином ожидайте поступления посылки на зарубежный склад MultiTrans.
@@ -324,14 +324,14 @@
     </section>
 
     <div class="page_container warehouses_section_bottom">
-        <div class="card warehouses_section_action">
+        <div class="warehouses_section_action">
             <div>
                 <h3 class="warehouses_section_action_title">Что запрещено доставлять?</h3>
                 <p class="warehouses_section_action_text">
                     Ознакомьтесь с актуальным списком ограничений: аккумуляторы высокой ёмкости, оружие, аэрозоли под давлением, скоропортящиеся продукты.
                 </p>
             </div>
-            <a href="{{ route('order') }}" class="btn-outline warehouses_section_action_button">Оформить выкуп товара →</a>
+            <a href="{{ route('order') }}" class="warehouses_section_action_button">Оформить выкуп товара →</a>
         </div>
     </div>
 </main>
