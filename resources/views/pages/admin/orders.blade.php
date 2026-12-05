@@ -98,7 +98,7 @@
                 <div class="admin_search_row">
                     <input type="text" name="search" class="admin_search_input" value="{{ $search }}" placeholder="Поиск только по номеру заказа (например: 1001 или #1001)...">
                     <input type="hidden" name="status" value="{{ $statusFilter }}">
-                    <button type="submit" class="btn-primary admin_search_btn">Найти</button>
+                    <button type="submit" class="admin_search_btn">Найти</button>
                     @if ($search !== '' || $statusFilter !== 'active')
                         <a href="{{ route('admin.index') }}" class="admin_search_reset">Сбросить</a>
                     @endif
@@ -143,7 +143,7 @@
                                     default => 'Ожидает выкупа',
                                 };
                             @endphp
-                            <span class="badge {{ $badgeClass }} admin_order_badge">{{ $statusTitle }}</span>
+                            <span class="{{ $badgeClass }} admin_order_badge">{{ $statusTitle }}</span>
                         </div>
                     </div>
 
@@ -221,10 +221,10 @@
                     </div>
                 </div>
             @empty
-                <div class="card admin_empty_card">
+                <div class="admin_empty_card">
                     <h3 class="admin_empty_title">Заказы не найдены</h3>
                     <p class="admin_empty_text">По заданным критериям фильтрации или поисковому запросу ничего не найдено.</p>
-                    <a href="{{ route('admin.index') }}" class="btn-primary admin_empty_button">Показать все активные заказы</a>
+                    <a href="{{ route('admin.index') }}" class="admin_empty_button">Показать все активные заказы</a>
                 </div>
             @endforelse
         </section>
