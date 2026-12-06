@@ -353,9 +353,27 @@
     color: #C62828;
 }
 
+@media (max-width: 1762px) {
+    .page_container {
+        padding: 0 24px;
+    }
+}
+
+@media (max-width: 1440px) {
+    .page_container {
+        padding: 0 20px;
+    }
+}
+
 @media (max-width: 1280px) {
     .admin_order_body {
         grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 1024px) {
+    .page_container {
+        padding: 0 16px;
     }
 }
 

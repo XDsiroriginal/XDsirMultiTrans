@@ -213,6 +213,18 @@
     margin-bottom: 16px;
 }
 
+@media (max-width: 1762px) {
+    .page_container {
+        padding: 0 24px;
+    }
+}
+
+@media (max-width: 1440px) {
+    .page_container {
+        padding: 0 20px;
+    }
+}
+
 @media (max-width: 1280px) {
     .warehouses_section_grid {
         grid-template-columns: 1fr;
@@ -220,6 +232,12 @@
 
     .warehouses_section_guide_grid {
         grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 1024px) {
+    .page_container {
+        padding: 0 16px;
     }
 }
 
