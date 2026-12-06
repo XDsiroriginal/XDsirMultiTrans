@@ -40,7 +40,7 @@
     background-color: var(--color-base-accent);
 }
 
-.hero_title {
+.hero_section_title {
     font-size: 48px;
     line-height: 1.15;
     font-family: var(--font-bold), sans-serif;
@@ -48,7 +48,7 @@
     letter-spacing: -1px;
 }
 
-.hero_title span {
+.hero_section_title span {
     color: var(--color-base-accent);
 }
 
@@ -575,7 +575,7 @@
 }
 
 @media (max-width: 768px) {
-    .hero_title {
+    .hero_section_title {
         font-size: 34px;
     }
 
