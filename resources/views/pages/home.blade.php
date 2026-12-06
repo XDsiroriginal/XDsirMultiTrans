@@ -51,7 +51,7 @@
                     <span class="hero_section_badge_dot"></span>
                     Склады в США, Китае и Индии • Без налога штата
                 </div>
-                <h1 class="hero_title">
+                <h1 class="hero_section_title">
                     Заказывайте с зарубежных рынков <span>без наценок перекупов</span>
                 </h1>
                 <p class="hero_section_desc">
