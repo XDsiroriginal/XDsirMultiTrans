@@ -612,7 +612,7 @@
 
 
 
-@media (max-width: 1140px) {
+@media (max-width: 1280px) {
     .profile_section_main_grid {
         grid-template-columns: 1fr;
     }

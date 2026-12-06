@@ -353,7 +353,7 @@
     color: #C62828;
 }
 
-@media (max-width: 1140px) {
+@media (max-width: 1280px) {
     .admin_order_body {
         grid-template-columns: 1fr 1fr;
     }
