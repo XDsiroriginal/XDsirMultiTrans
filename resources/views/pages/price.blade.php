@@ -57,20 +57,20 @@
                 <h2 class="price_section_calc_title">Параметры отправления</h2>
 
                 <div class="price_section_tabs">
-                    <button type="button" class="price_section_tab_btn active" id="tab-us" onclick="selectCountry('us')">
+                    <button type="button" class="price_section_tab_btn active" id="tab-us" data-country="us">
                         <img src="{{ asset('img/america-flag.png') }}" alt="США" class="flag_icon_sm"> США
                     </button>
-                    <button type="button" class="price_section_tab_btn" id="tab-cn" onclick="selectCountry('cn')">
+                    <button type="button" class="price_section_tab_btn" id="tab-cn" data-country="cn">
                         <img src="{{ asset('img/china_price_flag.png') }}" alt="Китай" class="flag_icon_sm"> Китай
                     </button>
-                    <button type="button" class="price_section_tab_btn" id="tab-in" onclick="selectCountry('in')">
+                    <button type="button" class="price_section_tab_btn" id="tab-in" data-country="in">
                         <img src="{{ asset('img/india_price_flag.png') }}" alt="Индия" class="flag_icon_sm"> Индия
                     </button>
                 </div>
 
                 <div class="form_group">
                     <label class="form_label" for="ship-city">Город доставки в России</label>
-                    <select id="ship-city" class="input_field price_section_select" onchange="calculate()">
+                    <select id="ship-city" class="input_field price_section_select">
                         <option value="0" selected>Москва</option>
                         <option value="50">Санкт-Петербург (+50 ₽)</option>
                         <option value="150">Екатеринбург (+150 ₽)</option>
@@ -85,11 +85,11 @@
                 <div class="price_section_calc_row">
                     <div class="form_group">
                         <label class="form_label" for="ship-weight">Вес посылки (кг)</label>
-                        <input type="number" id="ship-weight" class="input_field" value="1.5" min="0.1" max="31" step="0.1" oninput="calculate()">
+                        <input type="number" id="ship-weight" class="input_field" value="1.5" min="0.1" max="31" step="0.1">
                     </div>
                     <div class="form_group">
                         <label class="form_label" for="ship-speed">Скорость доставки</label>
-                        <select id="ship-speed" class="input_field price_section_select" onchange="calculate()">
+                        <select id="ship-speed" class="input_field price_section_select">
                             <option value="standard" selected>Стандартная авиа</option>
                             <option value="express">Экспресс авиа</option>
                         </select>
@@ -98,11 +98,11 @@
 
                 <div class="price_section_options_row">
                     <label class="radio_label price_section_option">
-                        <input type="checkbox" id="opt-insurance" checked onchange="calculate()">
+                        <input type="checkbox" id="opt-insurance" checked>
                         <span>Страховка посылки</span>
                     </label>
                     <label class="radio_label price_section_option">
-                        <input type="checkbox" id="opt-photo" checked onchange="calculate()">
+                        <input type="checkbox" id="opt-photo" checked>
                         <span>Фотоотчет при приемке (+150 ₽)</span>
                     </label>
                 </div>
@@ -254,40 +254,12 @@
 </footer>
 
 <script>
-let currentCountry = 'us';
-
-const countryData = {
-    us: {
-        currency: 'USD',
-        symbol: '$',
-        rate: 95.0,
-        basePrice: 20,
-        stepPrice: 6,
-        expressExtra: 10,
-        daysStandard: '12-16 дней',
-        daysExpress: '7-10 дней'
-    },
-    cn: {
-        currency: 'CNY',
-        symbol: '¥',
-        rate: 13.0,
-        basePrice: 70,
-        stepPrice: 25,
-        expressExtra: 35,
-        daysStandard: '10-14 дней',
-        daysExpress: '5-8 дней'
-    },
-    in: {
-        currency: 'INR',
-        symbol: '₹',
-        rate: 1.15,
-        basePrice: 1500,
-        stepPrice: 400,
-        expressExtra: 600,
-        daysStandard: '14-18 дней',
-        daysExpress: '8-12 дней'
-    }
+const rates = {
+    us: { base: 20, perKg: 7,  days: '10-16 дней', symbol: '$' },
+    cn: { base: 12, perKg: 10, days: '14-21 день', symbol: '$' },
+    in: { base: 18, perKg: 9,  days: '14-20 дней', symbol: '$' }
 };
+let currentCountry = 'us';
 
 function selectCountry(country) {
     currentCountry = country;
@@ -298,40 +270,52 @@ function selectCountry(country) {
 }
 
 function calculate() {
-    const data = countryData[currentCountry];
     let weight = parseFloat(document.getElementById('ship-weight').value);
-    if (isNaN(weight) || weight <= 0) {
-        weight = 1.0;
-    }
+    if (isNaN(weight) || weight < 0.1) weight = 0.1;
+    if (weight > 31) weight = 31;
+    document.getElementById('ship-weight').value = weight;
 
     const cityExtra = parseFloat(document.getElementById('ship-city').value) || 0;
     const isExpress = document.getElementById('ship-speed').value === 'express';
     const isInsurance = document.getElementById('opt-insurance').checked;
     const isPhoto = document.getElementById('opt-photo').checked;
 
-    let foreignTotal = data.basePrice;
-    if (weight > 1.0) {
-        const extraHalfKilos = Math.ceil((weight - 1.0) / 0.5);
-        foreignTotal += extraHalfKilos * data.stepPrice;
-    }
+    const data = rates[currentCountry];
+    let deliveryBase = data.base + (weight * data.perKg);
+    if (isExpress) deliveryBase *= 1.3;
+
+    let extraRub = cityExtra;
+    if (isPhoto) extraRub += 500;
+
+    const exchangeRate = 95;
+    let rubTotal = (deliveryBase * exchangeRate) + extraRub;
+    if (isInsurance) rubTotal += 500;
+
+    const foreignTotal = deliveryBase;
+    let days = data.days;
     if (isExpress) {
-        foreignTotal += data.expressExtra;
+        if (currentCountry === 'us') days = '7-10 дней';
+        if (currentCountry === 'cn') days = '10-14 дней';
+        if (currentCountry === 'in') days = '10-14 дней';
     }
-
-    let rubTotal = Math.round(foreignTotal * data.rate) + cityExtra;
-    if (isInsurance) {
-        rubTotal += Math.round(rubTotal * 0.02);
-    }
-    if (isPhoto) {
-        rubTotal += 150;
-    }
-
-    const days = isExpress ? data.daysExpress : data.daysStandard;
 
     document.getElementById('res-price').innerHTML = rubTotal.toLocaleString('ru-RU') + ' <span>₽</span>';
-    document.getElementById('res-sub').innerText = '≈ ' + data.symbol + foreignTotal.toFixed(2) + ' • Срок: ' + days;
+    document.getElementById('res-sub').innerText = '≈ ' + data.symbol + foreignTotal.toFixed(2) + ' + сборы: ' + days;
     document.getElementById('res-weight').innerText = weight.toFixed(1) + ' кг';
 }
+
+document.querySelectorAll('[data-country]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        selectCountry(btn.getAttribute('data-country'));
+    });
+});
+
+['ship-city','ship-speed','opt-insurance','opt-photo','ship-weight'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (!el) { return; }
+    var evt = (el.type === 'checkbox' || el.tagName === 'SELECT') ? 'change' : 'input';
+    el.addEventListener(evt, calculate);
+});
 
 calculate();
 </script>

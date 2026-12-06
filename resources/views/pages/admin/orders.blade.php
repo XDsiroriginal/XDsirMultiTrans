@@ -43,14 +43,14 @@
         @if (session('success'))
             <div class="admin_alert_success">
                 <span>{{ session('success') }}</span>
-                <button type="button" onclick="this.parentElement.style.display='none';" class="admin_alert_close_success">&times;</button>
+                <button type="button" data-close-alert="1" class="admin_alert_close_success">&times;</button>
             </div>
         @endif
 
         @if (session('error'))
             <div class="admin_alert_error">
                 <span>{{ session('error') }}</span>
-                <button type="button" onclick="this.parentElement.style.display='none';" class="admin_alert_close_error">&times;</button>
+                <button type="button" data-close-alert="1" class="admin_alert_close_error">&times;</button>
             </div>
         @endif
 
@@ -277,5 +277,12 @@
     </div>
 </footer>
 
+<script>
+document.querySelectorAll('[data-close-alert]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        if (btn.parentElement) { btn.parentElement.style.display = 'none'; }
+    });
+});
+</script>
 </body>
 </html>

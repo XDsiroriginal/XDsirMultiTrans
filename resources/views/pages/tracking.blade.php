@@ -111,7 +111,7 @@
 
                 <h3 class="tracking_section_card_title">Этапы выполнения</h3>
                 <div class="tracking_section_steps_bar">
-                    <div class="tracking_section_steps_bar_fill" style="width: {{ $currentStage['fill'] }};"></div>
+                    <div class="tracking_section_steps_bar_fill" data-fill="{{ $currentStage['fill'] }}"></div>
 
                     <div class="tracking_section_step_node {{ $currentStage['step'] >= 1 ? ($currentStage['step'] == 1 ? 'active' : 'done') : 'pending' }}">
                         <div class="tracking_section_step_circle">1</div>
@@ -201,6 +201,12 @@
             </div>
         @endif
     </div>
+<script>
+var trackingFill = document.querySelector('[data-fill]');
+if (trackingFill) {
+    trackingFill.style.width = trackingFill.getAttribute('data-fill');
+}
+</script>
 </main>
 
 <footer>

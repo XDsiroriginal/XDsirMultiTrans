@@ -55,26 +55,26 @@
 
         <section class="shop_section_filter_bar">
             <div class="shop_section_search_row">
-                <input type="text" id="shop-search-input" class="shop_section_search_input" placeholder="Поиск только по названию магазина (например: Amazon, Nike, eBay)..." oninput="filterStores()">
+                <input type="text" id="shop-search-input" class="shop_section_search_input" placeholder="Поиск только по названию магазина (например: Amazon, Nike, eBay)...">
                 <a href="{{ route('order') }}" class="shop_section_order_link_button">Заказать по ссылке</a>
             </div>
 
             <div class="shop_section_filter_pills_row">
-                <button type="button" class="shop_section_filter_pill active" data-filter-category="all" onclick="selectCategoryFilter(this)">Все категории</button>
-                <button type="button" class="shop_section_filter_pill" data-filter-category="marketplace" onclick="selectCategoryFilter(this)">Маркетплейсы</button>
-                <button type="button" class="shop_section_filter_pill" data-filter-category="clothing" onclick="selectCategoryFilter(this)">Одежда и Обувь</button>
-                <button type="button" class="shop_section_filter_pill" data-filter-category="electronics" onclick="selectCategoryFilter(this)">Электроника</button>
-                <button type="button" class="shop_section_filter_pill" data-filter-category="premium" onclick="selectCategoryFilter(this)">Премиум & Часы</button>
-                <button type="button" class="shop_section_filter_pill" data-filter-category="sport" onclick="selectCategoryFilter(this)">Спорт</button>
-                <button type="button" class="shop_section_filter_pill" data-filter-category="cosmetics" onclick="selectCategoryFilter(this)">Косметика и БАДы</button>
+                <button type="button" class="shop_section_filter_pill active" data-filter-category="all">Все категории</button>
+                <button type="button" class="shop_section_filter_pill" data-filter-category="marketplace">Маркетплейсы</button>
+                <button type="button" class="shop_section_filter_pill" data-filter-category="clothing">Одежда и Обувь</button>
+                <button type="button" class="shop_section_filter_pill" data-filter-category="electronics">Электроника</button>
+                <button type="button" class="shop_section_filter_pill" data-filter-category="premium">Премиум & Часы</button>
+                <button type="button" class="shop_section_filter_pill" data-filter-category="sport">Спорт</button>
+                <button type="button" class="shop_section_filter_pill" data-filter-category="cosmetics">Косметика и БАДы</button>
             </div>
 
             <div class="shop_section_filter_pills_row shop_section_filter_country_row">
                 <span class="shop_section_filter_country_label">Страна:</span>
-                <button type="button" class="shop_section_filter_pill active" data-filter-country="all" onclick="selectCountryFilter(this)">Все страны</button>
-                <button type="button" class="shop_section_filter_pill" data-filter-country="usa" onclick="selectCountryFilter(this)"><img src="{{ asset('img/america-flag.png') }}" class="flag_icon_sm" alt="США"> США</button>
-                <button type="button" class="shop_section_filter_pill" data-filter-country="china" onclick="selectCountryFilter(this)"><img src="{{ asset('img/china_price_flag.png') }}" class="flag_icon_sm" alt="Китай"> Китай</button>
-                <button type="button" class="shop_section_filter_pill" data-filter-country="india" onclick="selectCountryFilter(this)"><img src="{{ asset('img/india_price_flag.png') }}" class="flag_icon_sm" alt="Индия"> Индия</button>
+                <button type="button" class="shop_section_filter_pill active" data-filter-country="all">Все страны</button>
+                <button type="button" class="shop_section_filter_pill" data-filter-country="usa"><img src="{{ asset('img/america-flag.png') }}" class="flag_icon_sm" alt="США"> США</button>
+                <button type="button" class="shop_section_filter_pill" data-filter-country="china"><img src="{{ asset('img/china_price_flag.png') }}" class="flag_icon_sm" alt="Китай"> Китай</button>
+                <button type="button" class="shop_section_filter_pill" data-filter-country="india"><img src="{{ asset('img/india_price_flag.png') }}" class="flag_icon_sm" alt="Индия"> Индия</button>
             </div>
         </section>
 
@@ -484,7 +484,7 @@
         <div id="stores-empty-state" class="shop_section_empty_box">
             <h3 class="shop_section_empty_title">Магазины не найдены</h3>
             <p class="shop_section_empty_text">По выбранным параметрам поиска магазинов нет. Попробуйте изменить название или сбросить фильтры.</p>
-            <button type="button" class="shop_section_empty_reset_button" onclick="resetShopFilters()">Сбросить фильтры</button>
+            <button type="button" class="shop_section_empty_reset_button" id="shop-reset-filters">Сбросить фильтры</button>
         </div>
     </div>
 </main>
@@ -534,68 +534,95 @@
 </footer>
 
 <script>
-    function filterStores() {
-        const searchInput = document.getElementById('shop-search-input');
-        const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+let activeCategory = 'all';
+let activeCountry = 'all';
 
-        const activeCategoryBtn = document.querySelector('[data-filter-category].active');
-        const activeCategory = activeCategoryBtn ? activeCategoryBtn.getAttribute('data-filter-category') : 'all';
+function selectCategoryFilter(pillElem) {
+    document.querySelectorAll('[data-filter-category]').forEach(function(p) {
+        p.classList.remove('active');
+    });
+    pillElem.classList.add('active');
+    activeCategory = pillElem.getAttribute('data-filter-category') || 'all';
+    filterStores();
+}
 
-        const activeCountryBtn = document.querySelector('[data-filter-country].active');
-        const activeCountry = activeCountryBtn ? activeCountryBtn.getAttribute('data-filter-country') : 'all';
+function selectCountryFilter(pillElem) {
+    document.querySelectorAll('[data-filter-country]').forEach(function(p) {
+        p.classList.remove('active');
+    });
+    pillElem.classList.add('active');
+    activeCountry = pillElem.getAttribute('data-filter-country') || 'all';
+    filterStores();
+}
 
-        const cards = document.querySelectorAll('.shop_section_store_card');
-        let visibleCount = 0;
+function resetShopFilters() {
+    const searchInput = document.getElementById('shop-search-input');
+    if (searchInput) {
+        searchInput.value = '';
+    }
 
-        cards.forEach(card => {
-            const storeName = (card.getAttribute('data-name') || '').toLowerCase();
-            const cardCategory = card.getAttribute('data-category') || '';
-            const cardCountry = card.getAttribute('data-country') || '';
+    const allCategory = document.querySelector('[data-filter-category="all"]');
+    const allCountry = document.querySelector('[data-filter-country="all"]');
 
-            const matchesSearch = (query === '') || storeName.includes(query);
-            const matchesCategory = (activeCategory === 'all') || (cardCategory === activeCategory);
-            const matchesCountry = (activeCountry === 'all') || (cardCountry === activeCountry);
+    if (allCategory) {
+        selectCategoryFilter(allCategory);
+    }
 
-            if (matchesSearch && matchesCategory && matchesCountry) {
-                card.style.display = 'flex';
-                visibleCount++;
-            } else {
-                card.style.display = 'none';
-            }
-        });
+    if (allCountry) {
+        selectCountryFilter(allCountry);
+    }
+}
 
-        const emptyBox = document.getElementById('stores-empty-state');
-        if (emptyBox) {
-            emptyBox.style.display = visibleCount === 0 ? 'block' : 'none';
+function filterStores() {
+    const searchInput = document.getElementById('shop-search-input');
+    const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
+    const cards = document.querySelectorAll('.shop_section_store_card');
+    let visibleCount = 0;
+
+    cards.forEach(function(card) {
+        const cardName = (card.getAttribute('data-name') || '').toLowerCase();
+        const cardCategory = card.getAttribute('data-category') || '';
+        const cardCountry = card.getAttribute('data-country') || '';
+
+        const matchesSearch = !query || cardName.includes(query);
+        const matchesCategory = activeCategory === 'all' || cardCategory === activeCategory;
+        const matchesCountry = activeCountry === 'all' || cardCountry === activeCountry;
+
+        if (matchesSearch && matchesCategory && matchesCountry) {
+            card.style.display = 'flex';
+            visibleCount++;
+        } else {
+            card.style.display = 'none';
         }
+    });
+
+    const noResults = document.getElementById('no-results-message');
+    if (noResults) {
+        noResults.style.display = visibleCount === 0 ? 'block' : 'none';
     }
+}
 
-    function selectCategoryFilter(button) {
-        document.querySelectorAll('[data-filter-category]').forEach(btn => btn.classList.remove('active'));
-        button.classList.add('active');
-        filterStores();
-    }
+var shopSearch = document.getElementById('shop-search-input');
+if (shopSearch) {
+    shopSearch.addEventListener('input', filterStores);
+}
 
-    function selectCountryFilter(button) {
-        document.querySelectorAll('[data-filter-country]').forEach(btn => btn.classList.remove('active'));
-        button.classList.add('active');
-        filterStores();
-    }
+document.querySelectorAll('[data-filter-category]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        selectCategoryFilter(btn);
+    });
+});
 
-    function resetShopFilters() {
-        const searchInput = document.getElementById('shop-search-input');
-        if (searchInput) searchInput.value = '';
+document.querySelectorAll('[data-filter-country]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        selectCountryFilter(btn);
+    });
+});
 
-        document.querySelectorAll('[data-filter-category]').forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-filter-category') === 'all');
-        });
-
-        document.querySelectorAll('[data-filter-country]').forEach(btn => {
-            btn.classList.toggle('active', btn.getAttribute('data-filter-country') === 'all');
-        });
-
-        filterStores();
-    }
+var shopReset = document.getElementById('shop-reset-filters');
+if (shopReset) {
+    shopReset.addEventListener('click', resetShopFilters);
+}
 </script>
 
 </body>

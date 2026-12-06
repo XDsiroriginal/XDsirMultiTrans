@@ -77,7 +77,7 @@
                     <span class="profile_section_balance_amount">{{ number_format(Auth::user()->money, 2, '.', ' ') }} ₽</span>
                 </div>
                 <div class="profile_section_finance_actions">
-                    <button type="button" class="profile_section_topup_button" onclick="document.getElementById('topup-modal').style.display = 'flex';">+ Пополнить</button>
+                    <button type="button" class="profile_section_topup_button" data-open-topup="1">+ Пополнить</button>
                     <a href="{{ route('order') }}" class="profile_section_order_button">+ Заказать выкуп</a>
                 </div>
             </div>
@@ -104,7 +104,7 @@
                         </p>
                     </div>
                 </div>
-                <button type="button" class="profile_section_alert_warning_button" onclick="document.getElementById('topup-modal').style.display = 'flex'; document.getElementById('topup-amount').value = {{ ceil($shortage) }};">
+                <button type="button" class="profile_section_alert_warning_button" data-open-topup="{{ ceil($shortage) }}">
                     + Пополнить на {{ number_format($shortage, 2, '.', ' ') }} ₽
                 </button>
             </div>
@@ -134,16 +134,16 @@
             <div class="profile_section_parcels_panel">
                 <div class="profile_section_panel_top_row">
                     <div class="profile_section_tabs_nav">
-                        <button type="button" class="profile_section_tab_button active" id="tab-btn-orders" onclick="switchProfileTab('orders')">
+                        <button type="button" class="profile_section_tab_button active" id="tab-btn-orders" data-profile-tab="orders">
                             Заказы и посылки ({{ $orders->count() }})
                         </button>
-                        <button type="button" class="profile_section_tab_button" id="tab-btn-transactions" onclick="switchProfileTab('transactions')">
+                        <button type="button" class="profile_section_tab_button" id="tab-btn-transactions" data-profile-tab="transactions">
                             История операций ({{ $transactions->count() }})
                         </button>
                     </div>
                     <div class="profile_section_panel_actions">
                         <a href="{{ route('order') }}" class="profile_section_action_button" id="action-order-btn">+ Заявка на выкуп</a>
-                        <button type="button" class="profile_section_action_button profile_section_tab_action_hidden" id="action-topup-btn" onclick="document.getElementById('topup-modal').style.display = 'flex';">+ Пополнить</button>
+                        <button type="button" class="profile_section_action_button profile_section_tab_action_hidden" id="action-topup-btn" data-open-topup="1">+ Пополнить</button>
                     </div>
                 </div>
 
@@ -184,7 +184,7 @@
                                     <a href="{{ route('tracking', ['query' => 1000 + $order->id]) }}" class="profile_section_parcel_button profile_section_parcel_button_primary">Трекинг</a>
                                     <a href="{{ $order->product_url }}" target="_blank" rel="noopener noreferrer" class="profile_section_parcel_button profile_section_parcel_button_outline">Товар ↗</a>
                                     @if ($order->status === 'pending')
-                                        <form action="{{ route('order.cancel', $order) }}" method="POST" onsubmit="return confirm('Отменить заказ #{{ 1000 + $order->id }}?');" class="profile_section_parcel_form">
+                                        <form action="{{ route('order.cancel', $order) }}" method="POST" data-confirm="Отменить заказ #{{ 1000 + $order->id }}?" class="profile_section_parcel_form">
                                             @csrf
                                             <button type="submit" class="profile_section_parcel_button profile_section_parcel_button_outline profile_section_parcel_cancel">Отменить</button>
                                         </form>
@@ -239,7 +239,7 @@
                         <div class="profile_section_empty_card">
                             <p class="profile_section_empty_title">История операций пуста</p>
                             <p class="profile_section_empty_text">Здесь будут отображаться пополнения баланса через СБП и списания за выкуп товаров.</p>
-                            <button type="button" class="profile_section_empty_button_action" onclick="document.getElementById('topup-modal').style.display = 'flex';">Пополнить баланс</button>
+                            <button type="button" class="profile_section_empty_button_action" data-open-topup="1">Пополнить баланс</button>
                         </div>
                     @endforelse
                 </div>
@@ -330,25 +330,25 @@
         </section>
     </div>
 
-    <div id="topup-modal" class="profile_section_modal_backdrop profile_section_modal_backdrop_wrap" onclick="if(event.target === this) closeTopupModal();">
+    <div id="topup-modal" class="profile_section_modal_backdrop profile_section_modal_backdrop_wrap">
         <div class="profile_section_modal_card">
             <div class="profile_section_modal_header">
                 <h3 class="profile_section_modal_title" id="topup-modal-title">Пополнение баланса</h3>
-                <button type="button" class="profile_section_modal_close" onclick="closeTopupModal();">&times;</button>
+                <button type="button" class="profile_section_modal_close" id="topup-modal-close">&times;</button>
             </div>
 
             <div id="topup-form-step">
-                <form id="topup-form" onsubmit="handleTopupSubmit(event)">
+                <form id="topup-form">
                     @csrf
                     <div class="form_group profile_section_modal_form_group">
                         <label class="form_label" for="topup-amount">Сумма пополнения (₽)</label>
                         <input type="number" name="amount" id="topup-amount" class="input_field" value="1000" min="10" max="100000000" step="any" required>
                     </div>
                     <div class="profile_section_quick_amounts_row profile_section_modal_quick_amounts">
-                        <button type="button" class="profile_section_chip_button" onclick="document.getElementById('topup-amount').value = 1000;">1 000 ₽</button>
-                        <button type="button" class="profile_section_chip_button" onclick="document.getElementById('topup-amount').value = 3000;">3 000 ₽</button>
-                        <button type="button" class="profile_section_chip_button" onclick="document.getElementById('topup-amount').value = 5000;">5 000 ₽</button>
-                        <button type="button" class="profile_section_chip_button" onclick="document.getElementById('topup-amount').value = 10000;">10 000 ₽</button>
+                        <button type="button" class="profile_section_chip_button" data-topup-amount="1000">1 000 ₽</button>
+                        <button type="button" class="profile_section_chip_button" data-topup-amount="3000">3 000 ₽</button>
+                        <button type="button" class="profile_section_chip_button" data-topup-amount="5000">5 000 ₽</button>
+                        <button type="button" class="profile_section_chip_button" data-topup-amount="10000">10 000 ₽</button>
                     </div>
                     <div class="profile_section_payment_method_box profile_section_modal_payment_method">
                         <label class="radio_label profile_section_modal_radio">
@@ -378,7 +378,7 @@
                     <a id="qr-test-link" href="#" target="_blank" class="profile_section_modal_qr_link">
                         Перейти к оплате
                     </a>
-                    <button type="button" class="profile_section_modal_qr_reset" onclick="resetTopupModal()">
+                    <button type="button" class="profile_section_modal_qr_reset" id="topup-reset-btn">
                         Выбрать другую сумму
                     </button>
                 </div>
@@ -438,66 +438,73 @@
         resetTopupModal();
     }
 
-    function resetTopupModal() {
-        document.getElementById('topup-modal-title').innerText = 'Пополнение баланса';
-        document.getElementById('topup-form-step').style.display = 'block';
-        document.getElementById('topup-qr-step').style.display = 'none';
-        const btn = document.getElementById('topup-submit-btn');
-        if (btn) {
-            btn.disabled = false;
-            btn.innerText = 'Пополнить счёт';
+    function openTopupModal(amount) {
+        var modal = document.getElementById('topup-modal');
+        if (!modal) { return; }
+        modal.style.display = 'flex';
+        if (amount) {
+            var input = document.getElementById('topup-amount');
+            if (input) { input.value = amount; }
         }
     }
 
-    function handleTopupSubmit(event) {
-        event.preventDefault();
-        const amountInput = document.getElementById('topup-amount');
-        let amount = amountInput.value ? amountInput.value.toString().replace(/[\s\u00A0]+/g, '').replace(',', '.') : '';
-        const btn = document.getElementById('topup-submit-btn');
+    function resetTopupModal() {
+        document.getElementById('topup-form-step').style.display = 'block';
+        document.getElementById('topup-qr-step').style.display = 'none';
+        document.getElementById('topup-submit-btn').disabled = false;
+        document.getElementById('topup-submit-btn').innerText = 'Оплатить сейчас';
+        document.getElementById('topup-modal-title').innerText = 'Пополнение баланса';
+        document.getElementById('topup-amount').value = '1000';
+    }
 
-        if (!amount || parseFloat(amount) < 10) {
-            alert('Минимальная сумма пополнения — 10 ₽');
-            return;
-        }
+    function handleTopupSubmit(e) {
+        e.preventDefault();
+
+        const form = e.target;
+        const amount = document.getElementById('topup-amount').value;
+        const btn = document.getElementById('topup-submit-btn');
 
         btn.disabled = true;
         btn.innerText = 'Генерация QR-кода...';
 
-        fetch('{{ route("payment.create") }}', {
+        fetch('{{ route("balance.topup") }}', {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json',
+                'X-CSRF-TOKEN': '{{ csrf_token() }}',
                 'Accept': 'application/json',
-                'X-CSRF-TOKEN': '{{ csrf_token() }}'
+                'Content-Type': 'application/json'
             },
             body: JSON.stringify({ amount: amount })
         })
-        .then(async response => {
-            const data = await response.json().catch(() => ({}));
+        .then(async function(response) {
+            const data = await response.json();
+
             if (!response.ok) {
-                const message = data.message || (data.errors ? Object.values(data.errors).flat().join("\n") : 'Ошибка сервера');
-                throw new Error(message);
-            }
-            return data;
-        })
-        .then(data => {
-            if (data.success) {
-                document.getElementById('topup-modal-title').innerText = 'Оплата через СБП';
-                document.getElementById('topup-form-step').style.display = 'none';
-                document.getElementById('topup-qr-step').style.display = 'block';
-                document.getElementById('qr-amount-val').innerText = data.amount + ' ₽';
-                document.getElementById('qr-image').src = data.qr_url;
-                document.getElementById('qr-test-link').href = data.confirm_url;
-            } else {
-                alert(data.message || 'Ошибка генерации платежа');
+                let errorMsg = 'Ошибка при создании платежа.';
+                if (data && data.message) errorMsg = data.message;
+                if (data && data.errors) {
+                    errorMsg = Object.values(data.errors).flat().join('
+');
+                }
+                alert(errorMsg);
                 btn.disabled = false;
-                btn.innerText = 'Пополнить счёт';
+                btn.innerText = 'Оплатить сейчас';
+                return;
             }
+
+            const rubAmount = parseFloat(data.amount).toLocaleString('ru-RU', { minimumFractionDigits: 2 });
+            document.getElementById('qr-amount-val').innerText = rubAmount + ' ₽';
+            document.getElementById('qr-image').src = 'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encodeURIComponent(data.qr_payload);
+            document.getElementById('qr-test-link').href = data.confirm_url;
+
+            document.getElementById('topup-form-step').style.display = 'none';
+            document.getElementById('topup-qr-step').style.display = 'block';
+            document.getElementById('topup-modal-title').innerText = 'Оплата по СБП';
         })
-        .catch(error => {
-            alert(error.message || 'Ошибка связи с сервером');
+        .catch(function() {
+            alert('Сетевая ошибка. Попробуйте еще раз.');
             btn.disabled = false;
-            btn.innerText = 'Пополнить счёт';
+            btn.innerText = 'Оплатить сейчас';
         });
     }
 
@@ -512,6 +519,49 @@
         document.getElementById('action-order-btn').style.display = isOrders ? 'inline-flex' : 'none';
         document.getElementById('action-topup-btn').style.display = isOrders ? 'none' : 'inline-flex';
     }
+
+    document.querySelectorAll('[data-open-topup]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var val = btn.getAttribute('data-open-topup');
+            openTopupModal(val && val !== '1' ? val : null);
+        });
+    });
+
+    document.querySelectorAll('[data-profile-tab]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            switchProfileTab(btn.getAttribute('data-profile-tab'));
+        });
+    });
+
+    document.querySelectorAll('[data-topup-amount]').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var input = document.getElementById('topup-amount');
+            if (input) { input.value = btn.getAttribute('data-topup-amount'); }
+        });
+    });
+
+    var topupBackdrop = document.getElementById('topup-modal');
+    if (topupBackdrop) {
+        topupBackdrop.addEventListener('click', function(event) {
+            if (event.target === topupBackdrop) { closeTopupModal(); }
+        });
+    }
+
+    var topupClose = document.getElementById('topup-modal-close');
+    if (topupClose) { topupClose.addEventListener('click', closeTopupModal); }
+
+    var topupForm = document.getElementById('topup-form');
+    if (topupForm) { topupForm.addEventListener('submit', handleTopupSubmit); }
+
+    var topupReset = document.getElementById('topup-reset-btn');
+    if (topupReset) { topupReset.addEventListener('click', resetTopupModal); }
+
+    document.querySelectorAll('form[data-confirm]').forEach(function(form) {
+        form.addEventListener('submit', function(e) {
+            var msg = form.getAttribute('data-confirm') || 'Подтвердите действие';
+            if (!confirm(msg)) { e.preventDefault(); }
+        });
+    });
 </script>
 
 </body>

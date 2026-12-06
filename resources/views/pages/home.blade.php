@@ -86,7 +86,7 @@
 
         <section class="calc_widget">
             <h2 class="calc_widget_title">Быстрый расчет стоимости доставки</h2>
-            <form class="calc_widget_form" onsubmit="event.preventDefault();">
+            <form class="calc_widget_form" id="calc-widget-form">
                 <div class="calc_widget_field_group">
                     <label class="calc_widget_field_label" for="calc-country">Страна отправления</label>
                     <select id="calc-country" class="calc_widget_select">
@@ -369,6 +369,14 @@
             <a href="{{ route('register') }}" class="order-button promo_section_button">Зарегистрироваться</a>
         </section>
     </div>
+<script>
+var calcWidgetForm = document.getElementById('calc-widget-form');
+if (calcWidgetForm) {
+    calcWidgetForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+    });
+}
+</script>
 </main>
 
 <footer>
