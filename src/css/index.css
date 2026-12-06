@@ -530,6 +530,18 @@
     line-height: 1.6;
 }
 
+@media (max-width: 1762px) {
+    .page_container {
+        padding: 0 24px;
+    }
+}
+
+@media (max-width: 1440px) {
+    .page_container {
+        padding: 0 20px;
+    }
+}
+
 @media (max-width: 1280px) {
     .hero_section {
         grid-template-columns: 1fr;
@@ -571,6 +583,12 @@
         flex-direction: column;
         text-align: center;
         padding: 40px 24px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .page_container {
+        padding: 0 16px;
     }
 }
 
