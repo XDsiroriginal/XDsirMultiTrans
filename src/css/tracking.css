@@ -19,21 +19,18 @@
     margin-top: 28px;
     background: #FFFFFF;
     padding: 8px;
-    border-radius: 14px;
-    border: 1px solid #DFDFE3;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border-radius: 10px;
+    border: 1px solid #DFDFE3;
 }
 
 .tracking_search_form .input_field {
     border: none;
-    background: transparent;
-    box-shadow: none;
+    background: transparent;
     font-size: 16px;
     flex: 1;
 }
 
-.tracking_search_form .input_field:focus {
-    box-shadow: none;
+.tracking_search_form .input_field:focus {
 }
 
 .tracking_section_quick_tracks {
@@ -49,7 +46,7 @@
 
 .tracking_section_track_chip {
     padding: 4px 12px;
-    border-radius: 9999px;
+    border-radius: 10px;
     background: var(--color-dop);
     color: var(--color-dop-accent);
     cursor: pointer;
@@ -58,12 +55,12 @@
 }
 
 .tracking_section_track_chip:hover {
-    background: rgba(255, 119, 222, 0.12);
+    background: rgba(255, 0, 76, 0.12);
     color: var(--color-base-accent);
 }
 
 .tracking_section_result_container {
-    max-width: 1440px;
+    max-width: 1762px;
     margin: 0 auto 80px;
     padding: 0 40px;
     display: grid;
@@ -75,8 +72,7 @@
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
     border-radius: 20px;
-    padding: 40px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    padding: 40px;
 }
 
 .tracking_section_header_info {
@@ -130,7 +126,7 @@
     gap: 16px;
     background: #F8F8F9;
     padding: 20px;
-    border-radius: 14px;
+    border-radius: 10px;
     margin-bottom: 36px;
 }
 
@@ -210,8 +206,7 @@
 .tracking_section_step_node.active .tracking_section_step_circle {
     background: var(--color-base-accent);
     border-color: var(--color-base-accent);
-    color: #FFFFFF;
-    box-shadow: 0 0 0 6px rgba(255, 119, 222, 0.12);
+    color: #FFFFFF;
 }
 
 .tracking_section_step_name {
@@ -272,8 +267,7 @@
 
 .tracking_section_timeline_entry.tracking_section_timeline_entry_highlight::before {
     background: var(--color-base-accent);
-    border-color: var(--color-base-accent);
-    box-shadow: 0 0 0 4px rgba(255, 119, 222, 0.12);
+    border-color: var(--color-base-accent);
 }
 
 .tracking_section_entry_date {
@@ -303,9 +297,8 @@
 .tracking_section_contents_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
-    padding: 28px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border-radius: 10px;
+    padding: 28px;
 }
 
 .tracking_section_parcel_item {

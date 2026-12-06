@@ -4,8 +4,7 @@
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
     border-radius: 20px;
-    padding: 32px 40px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    padding: 32px 40px;
     margin: 40px 0 32px;
     display: flex;
     justify-content: space-between;
@@ -94,9 +93,8 @@
 .profile_section_stat_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
-    padding: 24px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border-radius: 10px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -124,8 +122,7 @@
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
     border-radius: 20px;
-    padding: 32px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    padding: 32px;
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -145,7 +142,7 @@
 
 .profile_section_parcel_item {
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 20px;
     display: flex;
     justify-content: space-between;
@@ -188,9 +185,8 @@
 .profile_section_warehouse_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
-    padding: 24px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border-radius: 10px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -209,7 +205,7 @@
 }
 
 .profile_section_copy_button:hover {
-    background-color: rgba(255, 119, 222, 0.12);
+    background-color: rgba(255, 0, 76, 0.12);
     color: var(--color-base-accent);
 }
 
@@ -297,7 +293,7 @@
 
 .profile_section_empty {
     background: #F8F8F9;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 28px;
     text-align: center;
     display: flex;

@@ -23,7 +23,7 @@
 }
 
 :root {
-    --color-base-accent: #FF77DE;
+    --color-base-accent: #FF004C;
     --color-dop-accent: #313131;
     --color-base: #FFFFFF;
     --color-dop: #F2F2F5;
@@ -53,7 +53,7 @@ a, a:hover, a:focus, a:active {
 
 header {
     width: 100%;
-    max-width: 1440px;
+    max-width: 1762px;
     height: 76px;
     margin: 0 auto;
     padding: 0 40px;
@@ -148,14 +148,12 @@ header {
     font-size: 14px;
     font-family: var(--font-semibold), sans-serif;
     color: #FFFFFF;
-    background-color: var(--color-base-accent);
-    box-shadow: 0 4px 14px rgba(255, 119, 222, 0.12);
+    background-color: var(--color-base-accent);
     transition: 0.3s;
 }
 
 .header_registration_button:hover {
-    background-color: #E861C7;
-    box-shadow: 0 6px 18px rgba(255, 119, 222, 0.25);
+    background-color: #CC003D;
     color: #FFFFFF;
 }
 
@@ -184,17 +182,15 @@ header {
     background-color: var(--color-base-accent);
     font-size: 18px;
     font-family: var(--font-bold), sans-serif;
-    cursor: pointer;
-    box-shadow: 0 8px 24px rgba(255, 119, 222, 0.12);
+    cursor: pointer;
     transition: 0.3s;
 }
 
 .order-button:hover,
 .order-button:focus,
 .faq_section_support_button:hover, .login_section_button:hover, .order_section_submit:hover, .preview_section_button:hover, .profile_section_button:hover, .profile_section_button_small:hover, .registration_section_button:hover, .shop_section_catalog_button:hover, .tracking_section_search_button:hover {
-    background-color: #E861C7;
-    color: #FFFFFF;
-    box-shadow: 0 12px 28px rgba(255, 119, 222, 0.25);
+    background-color: #CC003D;
+    color: #FFFFFF;
 }
 
 .profile_section_empty_button {
@@ -226,7 +222,7 @@ header {
     height: 56px;
     padding: 0 30px;
     border-radius: 10px;
-    border: 1px solid 1px solid #DFDFE3;
+    border: 1px solid #DFDFE3;
     background: transparent;
     color: var(--color-dop-accent);
     font-size: 16px;
@@ -283,8 +279,7 @@ header {
 .input-field:focus {
     outline: none;
     background-color: #FFFFFF;
-    border-color: var(--color-base-accent);
-    box-shadow: 0 0 0 3px rgba(255, 119, 222, 0.12);
+    border-color: var(--color-base-accent);
 }
 
 .input_field::placeholder,
@@ -317,8 +312,7 @@ header {
 
 .radio_label input:checked {
     border-color: var(--color-base-accent);
-    background-color: var(--color-base-accent);
-    box-shadow: inset 0 0 0 3px #FFFFFF;
+    background-color: var(--color-base-accent);
 }
 
 .faq_section_badge, .order_section_badge, .price_header_badge, .price_section_result_badge, .profile_section_parcel_badge, .profile_section_status, .profile_section_status_neutral, .shop_section_badge, .tracking_section_badge, .tracking_section_count_badge, .tracking_section_status, .warehouses_section_badge, .warehouses_section_card_badge, .warehouses_section_cta_badge {
@@ -326,13 +320,13 @@ header {
     align-items: center;
     gap: 6px;
     padding: 6px 14px;
-    border-radius: 9999px;
+    border-radius: 10px;
     font-size: 13px;
     font-family: var(--font-semibold), sans-serif;
 }
 
 .countries_section_card_tag, .faq_section_badge, .order_section_badge, .price_header_badge, .profile_section_badge, .profile_section_parcel_badge, .shop_section_badge, .tracking_section_badge, .tracking_section_status, .warehouses_section_badge, .warehouses_section_card_badge, .warehouses_section_cta_badge {
-    background-color: rgba(255, 119, 222, 0.12);
+    background-color: rgba(255, 0, 76, 0.12);
     color: var(--color-base-accent);
 }
 
@@ -344,18 +338,16 @@ header {
 .order_section_form, .order_section_help, .order_section_info, .tracking_section_help, .tracking_section_info, .warehouses_section_action {
     background-color: var(--color-base);
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
-    padding: 28px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    border-radius: 10px;
+    padding: 28px;
     transition: 0.3s;
 }
 
-.order_section_form:hover, .order_section_help:hover, .order_section_info:hover, .tracking_section_help:hover, .tracking_section_info:hover, .warehouses_section_action:hover {
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+.order_section_form:hover, .order_section_help:hover, .order_section_info:hover, .tracking_section_help:hover, .tracking_section_info:hover, .warehouses_section_action:hover {
 }
 
 .page_container {
-    max-width: 1440px;
+    max-width: 1762px;
     margin: 0 auto;
     padding: 0 40px;
     width: 100%;
@@ -397,7 +389,7 @@ footer {
 }
 
 .footer_container {
-    max-width: 1440px;
+    max-width: 1762px;
     margin: 0 auto;
     padding: 0 40px;
     display: flex;

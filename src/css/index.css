@@ -1,7 +1,7 @@
 
 
 .page_container {
-    max-width: 1440px;
+    max-width: 1762px;
     margin: 0 auto;
     padding: 0 40px;
 }
@@ -26,8 +26,8 @@
     align-items: center;
     gap: 8px;
     padding: 6px 14px;
-    background-color: rgba(255, 119, 222, 0.12);
-    border-radius: 9999px;
+    background-color: rgba(255, 0, 76, 0.12);
+    border-radius: 10px;
     font-size: 13px;
     font-family: var(--font-semibold), sans-serif;
     color: var(--color-base-accent);
@@ -163,19 +163,17 @@
 .countries_section_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 28px;
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    gap: 20px;
     transition: 0.3s;
     position: relative;
     overflow: hidden;
 }
 
-.countries_section_card:hover {
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+.countries_section_card:hover {
     border-color: #D8D8DE;
 }
 
@@ -189,15 +187,14 @@
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    object-fit: cover;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    object-fit: cover;
 }
 
 .countries_section_card_tag {
     font-size: 12px;
     font-family: var(--font-semibold), sans-serif;
     padding: 4px 10px;
-    border-radius: 9999px;
+    border-radius: 10px;
     background: var(--color-dop);
     color: var(--color-dop-accent);
 }
@@ -235,8 +232,7 @@
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
     border-radius: 20px;
-    padding: 32px 40px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    padding: 32px 40px;
     margin-bottom: 90px;
 }
 
@@ -301,7 +297,7 @@
 .advantages_section_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 36px 30px;
     display: flex;
     flex-direction: column;
@@ -309,8 +305,7 @@
     transition: 0.3s;
 }
 
-.advantages_section_card:hover {
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+.advantages_section_card:hover {
 }
 
 .advantages_section_card_icon_wrap {
@@ -351,7 +346,7 @@
 .compare_section_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 24px;
     display: flex;
     flex-direction: column;
@@ -359,8 +354,7 @@
     transition: 0.3s;
 }
 
-.compare_section_card:hover {
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+.compare_section_card:hover {
 }
 
 .compare_section_card_img_box {
@@ -440,7 +434,7 @@
 .steps_section_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 32px 28px;
     display: flex;
     flex-direction: column;
@@ -476,7 +470,7 @@
 .shops_section_pill {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 20px;
     display: flex;
     align-items: center;
@@ -485,8 +479,7 @@
 }
 
 .shops_section_pill:hover {
-    border-color: var(--color-dop-accent);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border-color: var(--color-dop-accent);
 }
 
 .shops_section_pill img {
