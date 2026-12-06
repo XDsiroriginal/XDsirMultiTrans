@@ -56,7 +56,7 @@
             </div>
             <div class="warehouses_section_suite_box">
                 <span>Suite #MT-84920</span>
-                <button class="warehouses_section_copy_button" onclick="navigator.clipboard.writeText('Suite #MT-84920'); alert('Suite ID скопирован!');">Копировать</button>
+                <button class="warehouses_section_copy_button" data-copy-text="Suite #MT-84920" data-copy-alert="Suite ID скопирован!">Копировать</button>
             </div>
         </div>
 
@@ -76,7 +76,7 @@
                         <span class="warehouses_section_address_label">First / Last Name</span>
                         <span class="warehouses_section_address_val" id="us-name">Ivan Ivanov (ваше имя)</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('us-name')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="us-name">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -84,7 +84,7 @@
                         <span class="warehouses_section_address_label">Address Line 1</span>
                         <span class="warehouses_section_address_val" id="us-addr1">1515 N DuPont Hwy</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('us-addr1')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="us-addr1">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -92,7 +92,7 @@
                         <span class="warehouses_section_address_label">Address Line 2 (Suite)</span>
                         <span class="warehouses_section_address_val" id="us-addr2">Suite #MT-84920</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('us-addr2')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="us-addr2">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -100,7 +100,7 @@
                         <span class="warehouses_section_address_label">City</span>
                         <span class="warehouses_section_address_val" id="us-city">New Castle</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('us-city')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="us-city">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -108,7 +108,7 @@
                         <span class="warehouses_section_address_label">State</span>
                         <span class="warehouses_section_address_val" id="us-state">Delaware (DE)</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('us-state')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="us-state">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -116,7 +116,7 @@
                         <span class="warehouses_section_address_label">ZIP Code</span>
                         <span class="warehouses_section_address_val" id="us-zip">19720</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('us-zip')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="us-zip">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -124,7 +124,7 @@
                         <span class="warehouses_section_address_label">Phone</span>
                         <span class="warehouses_section_address_val" id="us-phone">+1 (302) 414-8890</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('us-phone')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="us-phone">Копировать</button>
                 </div>
             </div>
 
@@ -149,7 +149,7 @@
                         <span class="warehouses_section_address_label">收件人 (Получатель)</span>
                         <span class="warehouses_section_address_val" id="cn-name">MultiTrans (MT-84920) 罗德里</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('cn-name')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="cn-name">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -157,7 +157,7 @@
                         <span class="warehouses_section_address_label">所在地区 (Провинция/Город)</span>
                         <span class="warehouses_section_address_val" id="cn-region">广东省 广州市 白云区</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('cn-region')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="cn-region">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -165,7 +165,7 @@
                         <span class="warehouses_section_address_label">详细地址 (Улица, дом, ячейка)</span>
                         <span class="warehouses_section_address_val" id="cn-addr">鹤龙街道鹤边路88号 MultiTrans #MT-84920</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('cn-addr')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="cn-addr">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -173,7 +173,7 @@
                         <span class="warehouses_section_address_label">邮政编码 (ZIP Code)</span>
                         <span class="warehouses_section_address_val" id="cn-zip">510440</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('cn-zip')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="cn-zip">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -181,7 +181,7 @@
                         <span class="warehouses_section_address_label">电话号码 (Телефон)</span>
                         <span class="warehouses_section_address_val" id="cn-phone">+86 138 2619 4482</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('cn-phone')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="cn-phone">Копировать</button>
                 </div>
             </div>
 
@@ -206,7 +206,7 @@
                         <span class="warehouses_section_address_label">Full Name</span>
                         <span class="warehouses_section_address_val" id="in-name">Ivan Ivanov / MultiTrans MT-84920</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('in-name')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="in-name">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -214,7 +214,7 @@
                         <span class="warehouses_section_address_label">Address Line 1</span>
                         <span class="warehouses_section_address_val" id="in-addr1">Unit 402, Trade World B-Wing</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('in-addr1')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="in-addr1">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -222,7 +222,7 @@
                         <span class="warehouses_section_address_label">Address Line 2 (Suite)</span>
                         <span class="warehouses_section_address_val" id="in-addr2">Senapati Bapat Marg, Suite #MT-84920</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('in-addr2')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="in-addr2">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -230,7 +230,7 @@
                         <span class="warehouses_section_address_label">City / State</span>
                         <span class="warehouses_section_address_val" id="in-city">Mumbai, Maharashtra</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('in-city')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="in-city">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -238,7 +238,7 @@
                         <span class="warehouses_section_address_label">PIN Code</span>
                         <span class="warehouses_section_address_val" id="in-zip">400013</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('in-zip')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="in-zip">Копировать</button>
                 </div>
 
                 <div class="warehouses_section_address_item">
@@ -246,7 +246,7 @@
                         <span class="warehouses_section_address_label">Phone</span>
                         <span class="warehouses_section_address_val" id="in-phone">+91 22 6123 9000</span>
                     </div>
-                    <button class="warehouses_section_copy_button" onclick="copyText('in-phone')">Копировать</button>
+                    <button class="warehouses_section_copy_button" data-copy-id="in-phone">Копировать</button>
                 </div>
             </div>
 
@@ -361,10 +361,23 @@
 
 <script>
 function copyText(elemId) {
-    var text = document.getElementById(elemId).innerText;
+    var el = document.getElementById(elemId);
+    if (!el) { return; }
+    var text = el.innerText;
     navigator.clipboard.writeText(text);
     alert('Скопировано: ' + text);
 }
+document.querySelectorAll('[data-copy-id]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        copyText(btn.getAttribute('data-copy-id'));
+    });
+});
+document.querySelectorAll('[data-copy-text]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        navigator.clipboard.writeText(btn.getAttribute('data-copy-text') || '');
+        alert(btn.getAttribute('data-copy-alert') || 'Скопировано!');
+    });
+});
 </script>
 
 </body>

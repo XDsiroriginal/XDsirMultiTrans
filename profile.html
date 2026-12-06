@@ -142,7 +142,7 @@
                         City: Wilmington, DE 19801<br>
                         Phone: +1 (302) 555-0199
                     </p>
-                    <button type="button" class="profile_section_copy_button" onclick="alert('Адрес скопирован в буфер обмена!');">Скопировать адрес</button>
+                    <button type="button" class="profile_section_copy_button" data-copy-demo="1">Скопировать адрес</button>
                 </div>
 
                 <div class="profile_section_warehouse_card">
@@ -155,11 +155,18 @@
                         广东省 广州市 白云区 88 Logistics Rd<br>
                         Postcode: 510000 • Tel: 138-0000-8492
                     </p>
-                    <button type="button" class="profile_section_copy_button" onclick="alert('Адрес скопирован в буфер обмена!');">Скопировать адрес</button>
+                    <button type="button" class="profile_section_copy_button" data-copy-demo="1">Скопировать адрес</button>
                 </div>
             </div>
         </section>
     </div>
+<script>
+document.querySelectorAll('[data-copy-demo]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+        alert('Адрес скопирован в буфер обмена!');
+    });
+});
+</script>
 </main>
 
 <footer>

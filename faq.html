@@ -48,26 +48,26 @@
                 <span class="faq_section_search_icon">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
                 </span>
-                <input type="text" id="faq-search" class="faq_section_search_input" placeholder="Поиск по вопросам: например, пошлина, лимит, выкуп картой, запрещенные товары..." oninput="filterFaq()">
+                <input type="text" id="faq-search" class="faq_section_search_input" placeholder="Поиск по вопросам: например, пошлина, лимит, выкуп картой, запрещенные товары...">
             </div>
         </div>
     </section>
 
     <div class="faq_section_container">
         <div class="faq_section_nav_pills">
-            <span class="faq_section_pill active" onclick="setCategory('all', this)">Все вопросы</span>
-            <span class="faq_section_pill" onclick="setCategory('customs', this)">Таможня и пошлины</span>
-            <span class="faq_section_pill" onclick="setCategory('buyout', this)">Выкуп и оплата</span>
-            <span class="faq_section_pill" onclick="setCategory('shipping', this)">Сроки и трекинг</span>
-            <span class="faq_section_pill" onclick="setCategory('prohibited', this)">Ограничения</span>
-            <span class="faq_section_pill" onclick="setCategory('warehouse', this)">Склад и упаковка</span>
+            <span class="faq_section_pill active" data-category="all">Все вопросы</span>
+            <span class="faq_section_pill" data-category="customs">Таможня и пошлины</span>
+            <span class="faq_section_pill data-category="buyout"">Выкуп и оплата</span>
+            <span class="faq_section_pill data-category="shipping"">Сроки и трекинг</span>
+            <span class="faq_section_pill" data-category="prohibited">Ограничения</span>
+            <span class="faq_section_pill" data-category="warehouse">Склад и упаковка</span>
         </div>
     </div>
 
     <div class="faq_section_list" id="faq-list">
         
         <div class="faq_section_card faq_section_card_open" data-category="customs">
-            <div class="faq_section_question" onclick="toggleFaq(this)">
+            <div class="faq_section_question">
                 <span class="faq_section_question_text">Какой беспошлинный лимит действует на посылки в 2026 году?</span>
                 <span class="faq_section_chevron">▼</span>
             </div>
@@ -82,7 +82,7 @@
         </div>
 
         <div class="faq_section_card" data-category="buyout">
-            <div class="faq_section_question" onclick="toggleFaq(this)">
+            <div class="faq_section_question">
                 <span class="faq_section_question_text">Как оплатить товар, если зарубежный магазин не принимает карты РФ?</span>
                 <span class="faq_section_chevron">▼</span>
             </div>
@@ -100,7 +100,7 @@
         </div>
 
         <div class="faq_section_card" data-category="shipping">
-            <div class="faq_section_question" onclick="toggleFaq(this)">
+            <div class="faq_section_question">
                 <span class="faq_section_question_text">Сколько времени занимает доставка из США, Китая и Индии?</span>
                 <span class="faq_section_chevron">▼</span>
             </div>
@@ -116,7 +116,7 @@
         </div>
 
         <div class="faq_section_card" data-category="prohibited">
-            <div class="faq_section_question" onclick="toggleFaq(this)">
+            <div class="faq_section_question">
                 <span class="faq_section_question_text">Какие товары запрещено отправлять через сервис?</span>
                 <span class="faq_section_chevron">▼</span>
             </div>
@@ -135,7 +135,7 @@
         </div>
 
         <div class="faq_section_card" data-category="warehouse">
-            <div class="faq_section_question" onclick="toggleFaq(this)">
+            <div class="faq_section_question">
                 <span class="faq_section_question_text">Сколько времени посылки могут храниться на складе?</span>
                 <span class="faq_section_chevron">▼</span>
             </div>
@@ -150,7 +150,7 @@
         </div>
 
         <div class="faq_section_card" data-category="warehouse">
-            <div class="faq_section_question" onclick="toggleFaq(this)">
+            <div class="faq_section_question">
                 <span class="faq_section_question_text">Как проверить качество и размер до отправки в Россию?</span>
                 <span class="faq_section_chevron">▼</span>
             </div>
@@ -165,7 +165,7 @@
         </div>
 
         <div class="faq_section_card" data-category="shipping">
-            <div class="faq_section_question" onclick="toggleFaq(this)">
+            <div class="faq_section_question">
                 <span class="faq_section_question_text">Что будет, если посылка потеряется или повредится в пути?</span>
                 <span class="faq_section_chevron">▼</span>
             </div>
@@ -235,39 +235,39 @@
 </footer>
 
 <script>
-function toggleFaq(questionElem) {
-    var card = questionElem.parentElement;
-    card.classList.toggle('faq_section_card_open');
-}
+var faqCards = document.querySelectorAll('.faq_section_card');
+var faqPills = document.querySelectorAll('.faq_section_pill');
+var faqSearch = document.getElementById('faq-search');
 
-function setCategory(category, pillElem) {
-    var pills = document.querySelectorAll('.faq_section_pill');
-    pills.forEach(function(p) { p.classList.remove('active'); });
-    pillElem.classList.add('active');
-
-    var cards = document.querySelectorAll('.faq_section_card');
-    cards.forEach(function(card) {
-        if (category === 'all' || card.getAttribute('data-category') === category) {
-            card.style.display = 'block';
-        } else {
-            card.style.display = 'none';
-        }
+document.querySelectorAll('.faq_section_question').forEach(function(el) {
+    el.addEventListener('click', function() {
+        el.closest('.faq_section_card').classList.toggle('faq_section_card_open');
     });
-}
+});
 
-function filterFaq() {
-    var query = document.getElementById('faq-search').value.toLowerCase().trim();
-    var cards = document.querySelectorAll('.faq_section_card');
-    cards.forEach(function(card) {
-        var text = card.innerText.toLowerCase();
-        if (!query || text.indexOf(query) !== -1) {
-            card.style.display = 'block';
-            if (query) {
+faqPills.forEach(function(pill) {
+    pill.addEventListener('click', function() {
+        faqPills.forEach(function(p) { p.classList.remove('active'); });
+        pill.classList.add('active');
+        var cat = pill.getAttribute('data-category') || 'all';
+        faqCards.forEach(function(card) {
+            var catMatch = (cat === 'all' || card.getAttribute('data-category') === cat);
+            card.style.display = catMatch ? '' : 'none';
+        });
+    });
+});
+
+if (faqSearch) {
+    faqSearch.addEventListener('input', function() {
+        var query = faqSearch.value.toLowerCase().trim();
+        faqCards.forEach(function(card) {
+            var text = card.innerText.toLowerCase();
+            var show = (query === '' || text.indexOf(query) !== -1);
+            card.style.display = show ? '' : 'none';
+            if (query !== '' && show) {
                 card.classList.add('faq_section_card_open');
             }
-        } else {
-            card.style.display = 'none';
-        }
+        });
     });
 }
 </script>

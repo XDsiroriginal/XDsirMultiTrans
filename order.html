@@ -49,7 +49,7 @@
             <div class="order_section_form">
                 <h2 class="order_section_form_title">Данные о товаре</h2>
 
-                <form class="order_section_form_body" onsubmit="event.preventDefault(); alert('Заявка на выкуп успешно создана! Оператор проверит наличие в течение 30 минут.');">
+                <form class="order_section_form_body" id="order-form">
                     <div class="form_group">
                         <label class="form_label" for="order-url">Ссылка на товар в магазине *</label>
                         <input type="url" id="order-url" class="input_field" placeholder="https://www.nike.com/t/air-max-1-..." required>
@@ -147,6 +147,15 @@
             </div>
         </div>
     </div>
+<script>
+var orderForm = document.getElementById('order-form');
+if (orderForm) {
+    orderForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        alert('Заявка на выкуп успешно создана! Менеджер проверит наличие в течение 30 минут.');
+    });
+}
+</script>
 </main>
 
 <footer>

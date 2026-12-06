@@ -44,16 +44,16 @@
                 Введите номер отправления MultiTrans или входящий трек зарубежной службы доставки (USPS, FedEx, UPS, DHL, SF Express).
             </p>
 
-            <form class="tracking_search_form" onsubmit="event.preventDefault(); document.getElementById('tracking-result').scrollIntoView({behavior: 'smooth'});">
+            <form class="tracking_search_form" id="tracking-form">
                 <input type="text" id="track-input" class="input_field" value="MT84920US" placeholder="Например: MT84920US или 9400111899223344" required>
                 <button type="submit" class="tracking_section_search_button">Найти</button>
             </form>
 
             <div class="tracking_section_quick_tracks">
                 <span>Быстрый просмотр примеров:</span>
-                <span class="tracking_section_track_chip" onclick="document.getElementById('track-input').value = 'MT84920US';"><img src="src/img/america-flag.png" class="flag_icon_sm" alt="США"> MT84920US (США)</span>
-                <span class="tracking_section_track_chip" onclick="document.getElementById('track-input').value = 'CN55291RU';"><img src="src/img/china_price_flag.png" class="flag_icon_sm" alt="Китай"> CN55291RU (Китай)</span>
-                <span class="tracking_section_track_chip" onclick="document.getElementById('track-input').value = 'IN10482RU';"><img src="src/img/india_price_flag.png" class="flag_icon_sm" alt="Индия"> IN10482RU (Индия)</span>
+                <span class="tracking_section_track_chip" data-track="MT84920US"><img src="src/img/america-flag.png" class="flag_icon_sm" alt="США"> MT84920US (США)</span>
+                <span class="tracking_section_track_chip" data-track="CN55291RU"><img src="src/img/china_price_flag.png" class="flag_icon_sm" alt="Китай"> CN55291RU (Китай)</span>
+                <span class="tracking_section_track_chip" data-track="IN10482RU"><img src="src/img/india_price_flag.png" class="flag_icon_sm" alt="Индия"> IN10482RU (Индия)</span>
             </div>
         </div>
     </section>
@@ -66,7 +66,7 @@
                     <div class="tracking_section_title_sub">Номер отправления</div>
                     <div class="tracking_section_code">
                         <span>MT84920US</span>
-                        <button class="tracking_section_copy_button" onclick="navigator.clipboard.writeText('MT84920US'); alert('Трек-номер скопирован в буфер обмена!');">Копировать</button>
+                        <button class="tracking_section_copy_button" id="tracking-copy-button" data-copy="MT84920US">Копировать</button>
                     </div>
                 </div>
 
@@ -230,6 +230,29 @@
             </div>
         </div>
     </div>
+<script>
+var trackingForm = document.getElementById('tracking-form');
+if (trackingForm) {
+    trackingForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        var result = document.getElementById('tracking-result');
+        if (result) { result.scrollIntoView({behavior: 'smooth'}); }
+    });
+}
+document.querySelectorAll('[data-track]').forEach(function(el) {
+    el.addEventListener('click', function() {
+        var input = document.getElementById('track-input');
+        if (input) { input.value = el.getAttribute('data-track'); }
+    });
+});
+var copyBtn = document.getElementById('tracking-copy-button');
+if (copyBtn) {
+    copyBtn.addEventListener('click', function() {
+        navigator.clipboard.writeText(copyBtn.getAttribute('data-copy') || '');
+        alert('Трек-номер скопирован в буфер обмена!');
+    });
+}
+</script>
 </main>
 
 <footer>
