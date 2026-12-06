@@ -209,7 +209,7 @@
     color: var(--color-base-accent);
 }
 
-@media (max-width: 1140px) {
+@media (max-width: 1280px) {
     .dashboard_main_grid {
         grid-template-columns: 1fr;
     }

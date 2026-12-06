@@ -518,7 +518,7 @@ footer {
     opacity: 1;
 }
 
-@media (max-width: 1140px) {
+@media (max-width: 1280px) {
     header,
     .footer_container {
         padding: 0 24px;
