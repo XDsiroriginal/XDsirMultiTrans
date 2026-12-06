@@ -533,6 +533,30 @@ footer {
     opacity: 1;
 }
 
+@media (max-width: 1762px) {
+    header,
+    .footer_container {
+        max-width: 100%;
+        padding: 0 24px;
+    }
+
+    .page_container,
+    .page_header_banner {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 1440px) {
+    header,
+    .footer_container {
+        padding: 0 24px;
+    }
+
+    .footer_links-block {
+        gap: 40px;
+    }
+}
+
 @media (max-width: 1280px) {
     header,
     .footer_container {
@@ -550,7 +574,7 @@ footer {
     }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     header {
         height: 64px;
         padding: 0 20px;
@@ -564,6 +588,13 @@ footer {
 
     .burger {
         display: block;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        height: 60px;
+        padding: 0 15px;
     }
 
     .order-button,
