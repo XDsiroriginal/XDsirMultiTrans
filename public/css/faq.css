@@ -19,8 +19,7 @@
     padding: 0 24px 0 52px;
     background: #FFFFFF;
     border: 1px solid #DFDFE3;
-    border-radius: 14px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border-radius: 10px;
     font-size: 15px;
     color: #1A1A1A;
     transition: 0.3s;
@@ -29,7 +28,6 @@
 .faq_section_search_input:focus {
     outline: none;
     border-color: var(--color-base-accent);
-    box-shadow: 0 0 0 3px rgba(255, 119, 222, 0.12);
 }
 
 .faq_section_search_icon {
@@ -51,7 +49,7 @@
 
 .faq_section_pill {
     padding: 8px 18px;
-    border-radius: 9999px;
+    border-radius: 10px;
     background: var(--color-dop);
     color: #6E6E73;
     font-size: 14px;
@@ -84,14 +82,12 @@
 .faq_section_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    border-radius: 10px;
     overflow: hidden;
     transition: 0.3s;
 }
 
 .faq_section_card:hover {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     border-color: #DFDFE3;
 }
 
@@ -128,7 +124,7 @@
 
 .faq_section_card.faq_section_card_open .faq_section_chevron {
     transform: rotate(180deg);
-    background: rgba(255, 119, 222, 0.12);
+    background: rgba(255, 0, 76, 0.12);
     color: var(--color-base-accent);
 }
 
@@ -174,7 +170,7 @@
 }
 
 .faq_section_header_container {
-    max-width: 1440px;
+    max-width: 1762px;
     margin: 0 auto;
     padding: 0 40px;
     text-align: center;
@@ -196,7 +192,7 @@
 }
 
 .faq_section_container {
-    max-width: 1440px;
+    max-width: 1762px;
     margin: 0 auto;
     padding: 0 40px;
 }

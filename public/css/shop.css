@@ -13,7 +13,6 @@
     border: 1px solid #EAEAEA;
     border-radius: 20px;
     padding: 24px 32px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     margin-bottom: 40px;
     display: flex;
     flex-direction: column;
@@ -67,7 +66,6 @@
     border-radius: 20px;
     padding: 60px 24px;
     text-align: center;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     margin-top: 20px;
 }
 
@@ -89,7 +87,6 @@
 .shop_section_search_input:focus {
     background: #FFFFFF;
     border-color: var(--color-base-accent);
-    box-shadow: 0 0 0 3px rgba(255, 119, 222, 0.12);
 }
 
 .shop_section_filter_pills_row {
@@ -100,7 +97,7 @@
 
 .shop_section_filter_pill {
     padding: 8px 18px;
-    border-radius: 9999px;
+    border-radius: 10px;
     font-size: 13px;
     font-family: var(--font-semibold), sans-serif;
     background: var(--color-dop);
@@ -130,18 +127,16 @@
 .shop_section_store_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 28px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     gap: 20px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     transition: 0.3s;
 }
 
 .shop_section_store_card:hover {
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
 
 .shop_section_store_header {

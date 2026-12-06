@@ -12,7 +12,7 @@
     box-sizing: border-box;
     background: var(--color-dop-accent);
     color: #FFFFFF;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 24px 32px;
     display: flex;
     justify-content: space-between;
@@ -53,7 +53,6 @@
     border: 1px solid #EAEAEA;
     border-radius: 20px;
     padding: 36px 32px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     position: relative;
@@ -61,7 +60,6 @@
 }
 
 .warehouses_section_card:hover {
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
     border-color: #D8D8DE;
 }
 
@@ -133,7 +131,7 @@
 
 .warehouses_section_copy_button {
     background: #FFFFFF;
-    border: 1px solid 1px solid #DFDFE3;
+    border: 1px solid #DFDFE3;
     border-radius: 6px;
     padding: 4px 10px;
     font-size: 11px;
@@ -182,7 +180,7 @@
 }
 
 .guide_container {
-    max-width: 1440px;
+    max-width: 1762px;
     margin: 0 auto;
     padding: 0 40px;
 }
@@ -196,10 +194,9 @@
 
 .warehouses_section_guide_card {
     background: #FFFFFF;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 28px;
     border: 1px solid #EAEAEA;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
 .warehouses_section_guide_num {

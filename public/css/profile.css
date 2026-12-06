@@ -5,7 +5,6 @@
     border: 1px solid #EAEAEA;
     border-radius: 20px;
     padding: 32px 40px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     margin: 40px 0 32px;
     display: flex;
     justify-content: space-between;
@@ -94,9 +93,8 @@
 .profile_section_stat_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 24px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -125,7 +123,6 @@
     border: 1px solid #EAEAEA;
     border-radius: 20px;
     padding: 32px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -145,7 +142,7 @@
 
 .profile_section_parcel_item {
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 20px;
     display: flex;
     justify-content: space-between;
@@ -188,9 +185,8 @@
 .profile_section_warehouse_card {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 24px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     gap: 14px;
@@ -209,7 +205,7 @@
 }
 
 .profile_section_copy_button:hover {
-    background-color: rgba(255, 119, 222, 0.12);
+    background-color: rgba(255, 0, 76, 0.12);
     color: var(--color-base-accent);
 }
 
@@ -220,10 +216,8 @@
     font-family: var(--font-semibold), sans-serif;
     font-weight: 500;
     border-radius: 6px;
-    box-shadow: none;
 }
 .profile_section_action_button:hover {
-    box-shadow: 0 4px 12px rgba(255, 119, 222, 0.12);
 }
 
 .profile_section_parcel_actions_right {
@@ -273,7 +267,7 @@
 .profile_section_parcel_button_outline {
     background-color: transparent;
     color: var(--color-dop-accent) !important;
-    border: 1px solid 1px solid #DFDFE3;
+    border: 1px solid #DFDFE3;
 }
 
 .profile_section_parcel_button_outline:hover {
@@ -284,7 +278,7 @@
 }
 
 .profile_section_status_pending {
-    background: rgba(255, 119, 222, 0.12);
+    background: rgba(255, 0, 76, 0.12);
     color: var(--color-base-accent);
 }
 
@@ -300,7 +294,7 @@
 
 .profile_section_empty_card {
     background: #F8F8F9;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 32px;
     text-align: center;
     margin-bottom: 20px;
@@ -349,7 +343,7 @@
 }
 
 .profile_section_topup_button:hover {
-    background: #E861C7;
+    background: #CC003D;
     transform: translateY(-1px);
 }
 
@@ -392,7 +386,6 @@
 .profile_section_modal_card {
     background: #FFFFFF;
     border-radius: 20px;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
     max-width: 440px;
     width: 100%;
     padding: 32px;
@@ -435,7 +428,7 @@
 .profile_section_chip_button {
     padding: 8px 12px;
     background: var(--color-dop);
-    border: 1px solid 1px solid #DFDFE3;
+    border: 1px solid #DFDFE3;
     border-radius: 8px;
     font-size: 13px;
     font-family: var(--font-semibold), sans-serif;
@@ -503,7 +496,7 @@
 
 .profile_section_promo_card {
     background: #F8F8F9;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 28px;
     text-align: center;
     display: flex;
@@ -544,7 +537,7 @@
     padding: 18px 20px;
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
+    border-radius: 10px;
     margin-bottom: 12px;
     box-sizing: border-box;
     transition: 0.3s;
@@ -552,7 +545,6 @@
 
 .profile_section_tx_item:hover {
     transform: translateY(-1px);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
 .profile_section_tx_info_left {
@@ -664,7 +656,7 @@
     border: 1px solid #C8E6C9;
     padding: 16px 20px;
     margin-bottom: 24px;
-    border-radius: 14px;
+    border-radius: 10px;
     color: #2E7D32;
     font-size: 14px;
 }
@@ -674,7 +666,7 @@
     border: 1px solid #FFCDD2;
     padding: 16px 20px;
     margin-bottom: 24px;
-    border-radius: 14px;
+    border-radius: 10px;
     color: #C62828;
     font-size: 14px;
 }
@@ -684,7 +676,7 @@
     border: 1px solid #FFE082;
     padding: 22px 28px;
     margin-bottom: 24px;
-    border-radius: 14px;
+    border-radius: 10px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -887,8 +879,8 @@
 
 .profile_section_modal_qr_box {
     background: #FFFFFF;
-    border: 1px solid 1px solid #DFDFE3;
-    border-radius: 14px;
+    border: 1px solid #DFDFE3;
+    border-radius: 10px;
     padding: 16px;
     display: inline-block;
     margin-bottom: 16px;

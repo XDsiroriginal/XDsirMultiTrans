@@ -20,7 +20,6 @@
     border: 1px solid #EAEAEA;
     border-radius: 20px;
     padding: 36px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     display: flex;
     flex-direction: column;
     gap: 24px;
@@ -50,7 +49,6 @@
 .price_section_tab_btn.active {
     background: #FFFFFF;
     color: var(--color-dop-accent);
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
 .price_section_result_card {
@@ -83,9 +81,8 @@
     border-collapse: collapse;
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
+    border-radius: 10px;
     overflow: hidden;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
 .price_section_rates_table_table th {
@@ -119,17 +116,15 @@
 .price_section_service_item {
     background: #FFFFFF;
     border: 1px solid #EAEAEA;
-    border-radius: 14px;
+    border-radius: 10px;
     padding: 24px;
     display: flex;
     flex-direction: column;
     gap: 14px;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
     transition: 0.3s;
 }
 
 .price_section_service_item:hover {
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
 }
 
 .price_section_service_price {
